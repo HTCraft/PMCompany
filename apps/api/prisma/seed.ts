@@ -1,0 +1,300 @@
+import { PrismaClient, GroupMemberRole } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
+
+const prisma = new PrismaClient();
+
+// ============================================================
+// Права
+// ============================================================
+const PERMISSIONS: Array<{ name: string; displayName: string }> = [
+  // RBAC
+  { name: 'rbac.role.view', displayName: 'Просмотр ролей' },
+  { name: 'rbac.role.create', displayName: 'Создание ролей' },
+  { name: 'rbac.role.update', displayName: 'Редактирование ролей' },
+  { name: 'rbac.role.delete', displayName: 'Удаление ролей' },
+  { name: 'rbac.permission.view', displayName: 'Просмотр прав' },
+  { name: 'rbac.permission.create', displayName: 'Создание прав' },
+  { name: 'rbac.permission.update', displayName: 'Редактирование прав' },
+  { name: 'rbac.permission.delete', displayName: 'Удаление прав' },
+  { name: 'rbac.group.view', displayName: 'Просмотр групп' },
+  { name: 'rbac.group.create', displayName: 'Создание групп' },
+  { name: 'rbac.group.update', displayName: 'Редактирование групп' },
+  { name: 'rbac.group.delete', displayName: 'Удаление групп' },
+  {
+    name: 'rbac.group.member.manage',
+    displayName: 'Управление участниками групп',
+  },
+  {
+    name: 'rbac.user.role.manage',
+    displayName: 'Назначение ролей пользователям',
+  },
+
+  // Users
+  { name: 'users.view', displayName: 'Просмотр пользователей' },
+  { name: 'users.create', displayName: 'Создание пользователей' },
+  { name: 'users.update', displayName: 'Редактирование пользователей' },
+  { name: 'users.delete', displayName: 'Удаление пользователей' },
+
+  // Pages
+  { name: 'pages.view', displayName: 'Просмотр страниц' },
+  { name: 'pages.create', displayName: 'Создание страниц' },
+  { name: 'pages.update', displayName: 'Редактирование страниц' },
+  { name: 'pages.delete', displayName: 'Удаление страниц' },
+
+  // Classifieds
+  { name: 'classifieds.view', displayName: 'Просмотр объявлений' },
+  { name: 'classifieds.create', displayName: 'Создание объявлений' },
+  {
+    name: 'classifieds.update.own',
+    displayName: 'Редактирование своих объявлений',
+  },
+  {
+    name: 'classifieds.update.any',
+    displayName: 'Редактирование любых объявлений',
+  },
+  {
+    name: 'classifieds.delete.own',
+    displayName: 'Удаление своих объявлений',
+  },
+  {
+    name: 'classifieds.delete.any',
+    displayName: 'Удаление любых объявлений',
+  },
+  { name: 'classifieds.moderate', displayName: 'Модерация объявлений' },
+
+  // Forum
+  { name: 'forum.view', displayName: 'Просмотр форума' },
+  { name: 'forum.topic.create', displayName: 'Создание тем' },
+  {
+    name: 'forum.topic.update.own',
+    displayName: 'Редактирование своих тем',
+  },
+  {
+    name: 'forum.topic.update.any',
+    displayName: 'Редактирование любых тем',
+  },
+  { name: 'forum.topic.delete.own', displayName: 'Удаление своих тем' },
+  { name: 'forum.topic.delete.any', displayName: 'Удаление любых тем' },
+  { name: 'forum.post.create', displayName: 'Создание постов' },
+  {
+    name: 'forum.post.update.own',
+    displayName: 'Редактирование своих постов',
+  },
+  {
+    name: 'forum.post.update.any',
+    displayName: 'Редактирование любых постов',
+  },
+  { name: 'forum.post.delete.own', displayName: 'Удаление своих постов' },
+  { name: 'forum.post.delete.any', displayName: 'Удаление любых постов' },
+  { name: 'forum.moderate', displayName: 'Модерация форума' },
+
+  // Chat
+  { name: 'chat.view', displayName: 'Просмотр чата' },
+  { name: 'chat.message.create', displayName: 'Отправка сообщений' },
+  {
+    name: 'chat.message.delete.own',
+    displayName: 'Удаление своих сообщений',
+  },
+  {
+    name: 'chat.message.delete.any',
+    displayName: 'Удаление любых сообщений',
+  },
+  { name: 'chat.room.manage', displayName: 'Управление комнатами' },
+  { name: 'chat.moderate', displayName: 'Модерация чата' },
+];
+
+// ============================================================
+// Роли и их права
+// ============================================================
+const ROLES: Array<{
+  name: string;
+  displayName: string;
+  description: string;
+  isSystem: boolean;
+  permissions: string[];
+}> = [
+  {
+    name: 'admin',
+    displayName: 'Администратор',
+    description: 'Полный доступ ко всем разделам',
+    isSystem: true,
+    permissions: PERMISSIONS.map((p) => p.name),
+  },
+  {
+    name: 'moderator',
+    displayName: 'Модератор',
+    description: 'Модерация контента',
+    isSystem: true,
+    permissions: [
+      'users.view',
+      'classifieds.view',
+      'classifieds.moderate',
+      'classifieds.delete.any',
+      'forum.view',
+      'forum.moderate',
+      'forum.topic.delete.any',
+      'forum.post.delete.any',
+      'chat.view',
+      'chat.moderate',
+      'chat.message.delete.any',
+    ],
+  },
+  {
+    name: 'user',
+    displayName: 'Пользователь',
+    description: 'Базовые права зарегистрированного пользователя',
+    isSystem: true,
+    permissions: [
+      'classifieds.view',
+      'classifieds.create',
+      'classifieds.update.own',
+      'classifieds.delete.own',
+      'forum.view',
+      'forum.topic.create',
+      'forum.topic.update.own',
+      'forum.topic.delete.own',
+      'forum.post.create',
+      'forum.post.update.own',
+      'forum.post.delete.own',
+      'chat.view',
+      'chat.message.create',
+      'chat.message.delete.own',
+    ],
+  },
+];
+
+// ============================================================
+// Группы
+// ============================================================
+const GROUPS: Array<{
+  name: string;
+  displayName: string;
+  description: string;
+  isSystem: boolean;
+}> = [
+  {
+    name: 'everyone',
+    displayName: 'Все пользователи',
+    description: 'Системная группа, в которую входят все',
+    isSystem: true,
+  },
+];
+
+// ============================================================
+// Основная функция seed
+// ============================================================
+async function main() {
+  console.log('Начинаю seeding...');
+
+  // 1. Права
+  for (const p of PERMISSIONS) {
+    await prisma.permission.upsert({
+      where: { name: p.name },
+      create: p,
+      update: { displayName: p.displayName },
+    });
+  }
+  console.log(`Права: ${PERMISSIONS.length}`);
+
+  // 2. Роли и их права
+  for (const r of ROLES) {
+    const role = await prisma.role.upsert({
+      where: { name: r.name },
+      create: {
+        name: r.name,
+        displayName: r.displayName,
+        description: r.description,
+        isSystem: r.isSystem,
+      },
+      update: {
+        displayName: r.displayName,
+        description: r.description,
+      },
+    });
+
+    const permissions = await prisma.permission.findMany({
+      where: { name: { in: r.permissions } },
+    });
+
+    await prisma.rolePermission.deleteMany({ where: { roleId: role.id } });
+    await prisma.rolePermission.createMany({
+      data: permissions.map((p) => ({
+        roleId: role.id,
+        permissionId: p.id,
+      })),
+    });
+  }
+  console.log(`Роли: ${ROLES.length}`);
+
+  // 3. Группы
+  for (const g of GROUPS) {
+    await prisma.group.upsert({
+      where: { name: g.name },
+      create: g,
+      update: {
+        displayName: g.displayName,
+        description: g.description,
+      },
+    });
+  }
+  console.log(`Группы: ${GROUPS.length}`);
+
+  // 4. Первый администратор
+  const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@example.com';
+  const adminPassword = process.env.ADMIN_PASSWORD ?? 'ChangeMe123!';
+
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: adminEmail },
+  });
+
+  if (!existingAdmin) {
+    const passwordHash = await bcrypt.hash(adminPassword, 10);
+    const admin = await prisma.user.create({
+      data: {
+        email: adminEmail,
+        passwordHash,
+        firstName: 'Администратор',
+      },
+    });
+
+    const adminRole = await prisma.role.findUnique({
+      where: { name: 'admin' },
+    });
+    if (adminRole) {
+      await prisma.userRole.create({
+        data: { userId: admin.id, roleId: adminRole.id },
+      });
+    }
+
+    const everyoneGroup = await prisma.group.findUnique({
+      where: { name: 'everyone' },
+    });
+    if (everyoneGroup) {
+      await prisma.groupMember.create({
+        data: {
+          userId: admin.id,
+          groupId: everyoneGroup.id,
+          role: GroupMemberRole.OWNER,
+        },
+      });
+    }
+
+    console.log(`Администратор создан: ${adminEmail}`);
+    console.log(
+      `Пароль: ${adminPassword} (смените после первого входа!)`,
+    );
+  } else {
+    console.log(`Администратор уже существует: ${adminEmail}`);
+  }
+
+  console.log('Seeding завершён.');
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

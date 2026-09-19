@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// RBAC: пользователи, роли, права
+// ============================================================
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Опциональные поля профиля
+  phoneNumber String?
+  firstName   String?
+  middleName  String?
+  lastName    String?
+  dateOfBirth DateTime? @db.Date
+
+  // Связи RBAC
+  roles       UserRole[]
+  groupMember GroupMember[]
+
+  // Связи Auth и Profile
+  refreshTokens RefreshToken[]
+  address       Address?
+
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique          // машинное имя: "admin", "moderator"
+  displayName String                     // человекочитаемое: "Администратор"
+  description String?
+  isSystem    Boolean  @default(false)  // системные роли нельзя удалять
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique          // "forum.topic.create", "chat.room.join"
+  displayName String
+  description String?
+  createdAt   DateTime @default(now())
+
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  userId String @db.Uuid
+  roleId String @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  assignedAt DateTime @default(now())
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// ============================================================
+// Группы пользователей (для разграничения видимости чата)
+// ============================================================
+
+model Group {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique           // машинное имя
+  displayName String                      // человекочитаемое
+  description String?
+  isSystem    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  members GroupMember[]
+
+  @@map("groups")
+}
+
+model GroupMember {
+  userId  String @db.Uuid
+  groupId String @db.Uuid
+  role    GroupMemberRole @default(MEMBER)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+  joinedAt DateTime @default(now())
+
+  @@id([userId, groupId])
+  @@map("group_members")
+}
+
+enum GroupMemberRole {
+  MEMBER
+  MODERATOR
+  OWNER
+}
+
+// ============================================================
+// Refresh-токены (гибридная схема: HttpOnly cookie)
+// ============================================================
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique          // SHA-256 от самого токена
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  // Метаданные для аудита и управления сессиями
+  userAgent String?
+  ipAddress String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// ============================================================
+// Адрес пользователя (связь 1-1)
+// ============================================================
+
+model Address {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  region    String?
+  province  String?
+  locality  String?
+  street    String?
+  house     String?
+  building  String?
+  structure String?
+  apartment String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("addresses")
+}
