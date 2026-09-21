@@ -9,6 +9,9 @@ import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import configuration from './config/configuration';
 import { PagesModule } from './modules/pages/pages.module';
 import { ForumModule } from './modules/forum/forum.module';
+import { ClassifiedsModule } from './modules/classifieds/classifieds.module';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 
 @Module({
   imports: [
@@ -17,12 +20,21 @@ import { ForumModule } from './modules/forum/forum.module';
       envFilePath: '.env',
       load: [configuration],
     }),
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), 'uploads'),
+      serveRoot: '/uploads',           // URL-префикс
+      serveStaticOptions: {
+        index: false,                   // не отдавать index.html
+        fallthrough: true,              // пропускать несуществующие файлы дальше
+      },
+    }),
     PrismaModule,
     RbacModule,
     AuthModule,
     UsersModule,
     PagesModule,
     ForumModule,
+    ClassifiedsModule,
   ],
   providers: [
     {

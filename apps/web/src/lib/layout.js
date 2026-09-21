@@ -129,6 +129,13 @@ function renderSidebar(activeMenu, user) {
 
   const items = [
     {
+      key: 'forum',
+      href: '/forum.html',
+      icon: 'bi-chat-square-text',
+      label: 'Форум',
+      show: true,   // видно всем, включая гостей
+    },
+    {
       key: 'profile',
       href: '/profile.html',
       icon: 'bi-person',

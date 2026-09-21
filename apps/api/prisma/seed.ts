@@ -239,6 +239,53 @@ async function main() {
   }
   console.log(`Группы: ${GROUPS.length}`);
 
+    // 6. Категории доски объявлений
+  const LISTING_CATEGORIES = [
+    {
+      slug: 'realty',
+      title: 'Недвижимость',
+      description: 'Квартиры, дома, коммерческая недвижимость',
+      position: 10,
+    },
+    {
+      slug: 'transport',
+      title: 'Транспорт',
+      description: 'Автомобили, мотоциклы, запчасти',
+      position: 20,
+    },
+    {
+      slug: 'electronics',
+      title: 'Электроника',
+      description: 'Компьютеры, телефоны, бытовая техника',
+      position: 30,
+    },
+    {
+      slug: 'services',
+      title: 'Услуги',
+      description: 'Ремонт, обучение, консультации',
+      position: 40,
+    },
+    {
+      slug: 'jobs',
+      title: 'Работа',
+      description: 'Вакансии и резюме',
+      position: 50,
+    },
+  ];
+
+  for (const cat of LISTING_CATEGORIES) {
+    await prisma.listingCategory.upsert({
+      where: { slug: cat.slug },
+      create: cat,
+      update: {
+        title: cat.title,
+        description: cat.description,
+        position: cat.position,
+      },
+    });
+  }
+  console.log(`Категорий объявлений: ${LISTING_CATEGORIES.length}`);
+
   // 4. Первый администратор
   const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@example.com';
   const adminPassword = process.env.ADMIN_PASSWORD ?? 'ChangeMe123!';
@@ -321,6 +368,9 @@ async function main() {
     });
   }
   console.log(`Категорий форума: ${FORUM_CATEGORIES.length}`);
+
+
+
 
   console.log('Seeding завершён.');
 }
