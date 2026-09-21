@@ -6,3 +6,6 @@ import 'admin-lte/dist/css/adminlte.min.css';
 // JS
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import 'admin-lte/dist/js/adminlte.min.js';
+
+// MD
+import './styles/markdown.css';

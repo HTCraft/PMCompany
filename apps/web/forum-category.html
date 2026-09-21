@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Категория — Проект</title>
+</head>
+<body class="layout-fixed bg-body-tertiary">
+  <nav class="navbar navbar-expand-lg bg-body border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="/"><strong>Проект</strong></a>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="/forum.html">Форум</a></li>
+      </ul>
+      <ul class="navbar-nav" id="auth-nav"></ul>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/forum.html">Форум</a></li>
+        <li class="breadcrumb-item active" id="breadcrumb-category">...</li>
+      </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-1" id="category-title">Загрузка...</h1>
+        <p class="text-muted mb-0" id="category-description"></p>
+      </div>
+      <button type="button" id="new-topic-btn" class="btn btn-primary" style="display: none;">
+        <i class="bi bi-plus-lg me-1"></i> Новая тема
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <input type="search" id="search-input" class="form-control form-control-sm"
+               placeholder="Поиск по темам..." />
+      </div>
+      <div id="topics-container">
+        <div class="text-center text-muted py-5">
+          <div class="spinner-border" role="status"></div>
+        </div>
+      </div>
+      <div class="card-footer" id="pagination-container"></div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-5">
+    <div class="container text-center text-muted small">
+      &copy; 2026 Проект.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/forum-category.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новая тема — Проект</title>
+</head>
+<body class="layout-fixed bg-body-tertiary">
+  <nav class="navbar navbar-expand-lg bg-body border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="/"><strong>Проект</strong></a>
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="/forum.html">Форум</a></li>
+      </ul>
+      <ul class="navbar-nav" id="auth-nav"></ul>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/forum.html">Форум</a></li>
+        <li class="breadcrumb-item"><a href="#" id="breadcrumb-category">...</a></li>
+        <li class="breadcrumb-item active">Новая тема</li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title mb-0">
+              <i class="bi bi-plus-circle me-2"></i> Новая тема
+            </h4>
+          </div>
+          <form id="topic-form">
+            <div class="card-body">
+              <div class="mb-3">
+                <label for="title" class="form-label">
+                  Заголовок темы <span class="text-danger">*</span>
+                </label>
+                <input type="text" id="title" class="form-control"
+                       maxlength="200" required
+                       placeholder="Кратко опишите суть вопроса или обсуждения" />
+              </div>
+
+              <div class="mb-0">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="content" class="form-label mb-0">
+                    Первое сообщение <span class="text-danger">*</span>
+                  </label>
+                  <ul class="nav nav-pills nav-sm" id="editor-tabs">
+                    <li class="nav-item">
+                      <button type="button" class="nav-link active" data-tab="edit">Редактор</button>
+                    </li>
+                    <li class="nav-item">
+                      <button type="button" class="nav-link" data-tab="preview">Предпросмотр</button>
+                    </li>
+                  </ul>
+                </div>
+
+                <div id="tab-edit">
+                  <textarea id="content" class="form-control font-monospace"
+                            rows="14" required
+                            placeholder="Подробно опишите тему. Поддерживается Markdown."></textarea>
+                  <div class="form-text">
+                    Поддерживается <a href="https://www.markdownguide.org/cheat-sheet/"
+                    target="_blank" rel="noopener">Markdown</a>:
+                    заголовки, списки, ссылки, код, цитаты.
+                  </div>
+                </div>
+
+                <div id="tab-preview" class="d-none">
+                  <div class="border rounded p-3 markdown-content" id="preview-content"
+                       style="min-height: 300px; background: var(--bs-body-bg);">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+              <a href="#" id="cancel-link" class="btn btn-outline-secondary">
+                Отмена
+              </a>
+              <button type="submit" id="create-btn" class="btn btn-primary">
+                <i class="bi bi-send me-1"></i> Создать тему
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-5">
+    <div class="container text-center text-muted small">
+      &copy; 2026 Проект.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/forum-new-topic.js"></script>
+</body>
+</html>

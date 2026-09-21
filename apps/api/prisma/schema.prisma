@@ -8,43 +8,50 @@ datasource db {
 }
 
 // ============================================================
-// RBAC: пользователи, роли, права
+// Пользователи
 // ============================================================
 
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   email        String   @unique
-  passwordHash String
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  passwordHash String   @map("password_hash")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
 
-  // Опциональные поля профиля
-  phoneNumber String?
-  firstName   String?
-  middleName  String?
-  lastName    String?
-  dateOfBirth DateTime? @db.Date
+  phoneNumber String?   @map("phone_number")
+  firstName   String?   @map("first_name")
+  middleName  String?   @map("middle_name")
+  lastName    String?   @map("last_name")
+  dateOfBirth DateTime? @map("date_of_birth") @db.Date
 
-  // Связи RBAC
-  roles       UserRole[]
-  groupMember GroupMember[]
-
-  // Связи Auth и Profile
+  roles         UserRole[]
+  groupMember   GroupMember[]
   refreshTokens RefreshToken[]
   address       Address?
+  pages Page[]
+
+  // Форум
+  forumTopics       ForumTopic[] @relation("ForumTopicAuthor")
+  forumTopicsLastPost ForumTopic[] @relation("ForumTopicLastPostAuthor")
+  forumPosts        ForumPost[]  @relation("ForumPostAuthor")
+  forumPostsDeleted ForumPost[]  @relation("ForumPostDeletedBy")
 
   @@map("users")
 }
 
+// ============================================================
+// RBAC: роли, права
+// ============================================================
+
 model Role {
   id          String   @id @default(uuid()) @db.Uuid
-  name        String   @unique          // машинное имя: "admin", "moderator"
-  displayName String                     // человекочитаемое: "Администратор"
+  name        String   @unique
+  displayName String   @map("display_name")
   description String?
-  isSystem    Boolean  @default(false)  // системные роли нельзя удалять
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
   users       UserRole[]
   permissions RolePermission[]
@@ -54,32 +61,32 @@ model Role {
 
 model Permission {
   id          String   @id @default(uuid()) @db.Uuid
-  name        String   @unique          // "forum.topic.create", "chat.room.join"
-  displayName String
+  name        String   @unique
+  displayName String   @map("display_name")
   description String?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime @default(now()) @map("created_at")
 
-  roles       RolePermission[]
+  roles RolePermission[]
 
   @@map("permissions")
 }
 
 model UserRole {
-  userId String @db.Uuid
-  roleId String @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  roleId String @map("role_id") @db.Uuid
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   role Role @relation(fields: [roleId], references: [id], onDelete: Restrict)
 
-  assignedAt DateTime @default(now())
+  assignedAt DateTime @default(now()) @map("assigned_at")
 
   @@id([userId, roleId])
   @@map("user_roles")
 }
 
 model RolePermission {
-  roleId       String @db.Uuid
-  permissionId String @db.Uuid
+  roleId       String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
 
   role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
   permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
@@ -89,17 +96,17 @@ model RolePermission {
 }
 
 // ============================================================
-// Группы пользователей (для разграничения видимости чата)
+// Группы пользователей
 // ============================================================
 
 model Group {
   id          String   @id @default(uuid()) @db.Uuid
-  name        String   @unique           // машинное имя
-  displayName String                      // человекочитаемое
+  name        String   @unique
+  displayName String   @map("display_name")
   description String?
-  isSystem    Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
   members GroupMember[]
 
@@ -107,14 +114,14 @@ model Group {
 }
 
 model GroupMember {
-  userId  String @db.Uuid
-  groupId String @db.Uuid
+  userId  String          @map("user_id") @db.Uuid
+  groupId String          @map("group_id") @db.Uuid
   role    GroupMemberRole @default(MEMBER)
 
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   group Group @relation(fields: [groupId], references: [id], onDelete: Restrict)
 
-  joinedAt DateTime @default(now())
+  joinedAt DateTime @default(now()) @map("joined_at")
 
   @@id([userId, groupId])
   @@map("group_members")
@@ -127,20 +134,19 @@ enum GroupMemberRole {
 }
 
 // ============================================================
-// Refresh-токены (гибридная схема: HttpOnly cookie)
+// Refresh-токены
 // ============================================================
 
 model RefreshToken {
-  id        String   @id @default(uuid()) @db.Uuid
-  userId    String   @db.Uuid
-  tokenHash String   @unique          // SHA-256 от самого токена
-  expiresAt DateTime
-  revokedAt DateTime?
-  createdAt DateTime @default(now())
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
 
-  // Метаданные для аудита и управления сессиями
-  userAgent String?
-  ipAddress String?
+  userAgent String? @map("user_agent")
+  ipAddress String? @map("ip_address")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -150,13 +156,12 @@ model RefreshToken {
 }
 
 // ============================================================
-// Адрес пользователя (связь 1-1)
+// Адрес пользователя
 // ============================================================
 
 model Address {
   id     String @id @default(uuid()) @db.Uuid
-  userId String @unique @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique @map("user_id") @db.Uuid
 
   region    String?
   province  String?
@@ -167,8 +172,122 @@ model Address {
   structure String?
   apartment String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("addresses")
+}
+
+// ============================================================
+// Информационные страницы (CMS)
+// ============================================================
+
+model Page {
+  id          String      @id @default(uuid()) @db.Uuid
+  slug        String      @unique
+  title       String
+  content     String      @db.Text
+  excerpt     String?     @db.Text
+  status      PageStatus  @default(DRAFT)
+
+  // SEO
+  metaTitle       String? @map("meta_title")
+  metaDescription String? @map("meta_description") @db.Text
+  ogImage         String? @map("og_image")
+
+  // Аудит
+  authorId  String?   @map("author_id") @db.Uuid
+  author    User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([publishedAt])
+  @@map("pages")
+}
+
+enum PageStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ============================================================
+// Форум
+// ============================================================
+
+model ForumCategory {
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique
+  title       String
+  description String?  @db.Text
+  position    Int      @default(0)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  topics ForumTopic[]
+
+  @@index([position])
+  @@map("forum_categories")
+}
+
+model ForumTopic {
+  id         String   @id @default(uuid()) @db.Uuid
+  categoryId String   @map("category_id") @db.Uuid
+  authorId   String   @map("author_id") @db.Uuid
+
+  title      String
+  slug       String   @unique
+  isPinned   Boolean  @default(false) @map("is_pinned")
+  isLocked   Boolean  @default(false) @map("is_locked")
+  viewsCount Int      @default(0) @map("views_count")
+
+  // Денормализация для быстрого вывода списка тем
+  postsCount     Int       @default(0) @map("posts_count")
+  lastPostAt     DateTime? @map("last_post_at")
+  lastPostId     String?   @map("last_post_id") @db.Uuid
+  lastPostAuthorId String? @map("last_post_author_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  category       ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  author         User          @relation("ForumTopicAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  lastPostAuthor User?         @relation("ForumTopicLastPostAuthor", fields: [lastPostAuthorId], references: [id], onDelete: SetNull)
+  posts          ForumPost[]
+
+  @@index([categoryId])
+  @@index([authorId])
+  @@index([lastPostAt])
+  @@index([isPinned])
+  @@map("forum_topics")
+}
+
+model ForumPost {
+  id        String @id @default(uuid()) @db.Uuid
+  topicId   String @map("topic_id") @db.Uuid
+  authorId  String @map("author_id") @db.Uuid
+  content   String @db.Text
+
+  // Модерация
+  isDeleted Boolean   @default(false) @map("is_deleted")
+  deletedAt DateTime? @map("deleted_at")
+  deletedById String? @map("deleted_by_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  topic     ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  author    User       @relation("ForumPostAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  deletedBy User?      @relation("ForumPostDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+
+  @@index([topicId])
+  @@index([authorId])
+  @@index([createdAt])
+  @@map("forum_posts")
 }

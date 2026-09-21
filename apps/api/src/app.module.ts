@@ -7,6 +7,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
 import configuration from './config/configuration';
+import { PagesModule } from './modules/pages/pages.module';
+import { ForumModule } from './modules/forum/forum.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import configuration from './config/configuration';
     RbacModule,
     AuthModule,
     UsersModule,
+    PagesModule,
+    ForumModule,
   ],
   providers: [
     {

@@ -3,25 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Проект</title>
+  <title>Проект — Главная</title>
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-  <div class="app-wrapper">
-    <nav class="app-header navbar navbar-expand bg-body">
-      <div class="container-fluid">
-        <span class="navbar-brand">Проект</span>
+<body class="layout-fixed bg-body-tertiary">
+  <nav class="navbar navbar-expand-lg bg-body border-bottom">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <strong>Проект</strong>
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-public-link>Объявления</a></li>
+          <li class="nav-item"><a class="nav-link" href="/forum.html" data-public-link>Форум</a></li>
+        </ul>
+        <ul class="navbar-nav" id="auth-nav">
+          <!-- Заполняется из JS -->
+        </ul>
       </div>
-    </nav>
-    <main class="app-main">
-      <div class="container-fluid py-4">
-        <div class="card">
-          <div class="card-body">
-            AdminLTE 4 работает
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="mb-3">Добро пожаловать в Проект</h1>
+        <p class="lead">
+          Информационный сайт, доска объявлений, форум и чат с разграничением доступа
+          по группам пользователей.
+        </p>
+
+        <div class="row g-3 mt-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="bi bi-megaphone me-2 text-primary"></i>
+                  Доска объявлений
+                </h5>
+                <p class="card-text small text-muted">
+                  Публикуйте и находите объявления по категориям.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="bi bi-chat-square-text me-2 text-success"></i>
+                  Форум
+                </h5>
+                <p class="card-text small text-muted">
+                  Обсуждайте темы, задавайте вопросы, делитесь опытом.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="bi bi-chat-dots me-2 text-info"></i>
+                  Чат
+                </h5>
+                <p class="card-text small text-muted">
+                  Общайтесь в реальном времени в группах по интересам.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </main>
-  </div>
+
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Быстрый старт</h5>
+          </div>
+          <div class="card-body" id="quick-start">
+            <!-- Заполняется из JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-5">
+    <div class="container text-center text-muted small">
+      &copy; 2026 Проект. Все права защищены.
+    </div>
+  </footer>
+
   <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/home.js"></script>
 </body>
 </html>

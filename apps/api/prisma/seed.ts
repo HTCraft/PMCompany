@@ -287,6 +287,41 @@ async function main() {
     console.log(`Администратор уже существует: ${adminEmail}`);
   }
 
+    // 5. Стартовые категории форума
+  const FORUM_CATEGORIES = [
+    {
+      slug: 'general',
+      title: 'Общее',
+      description: 'Общие обсуждения, не попавшие в другие разделы',
+      position: 10,
+    },
+    {
+      slug: 'help',
+      title: 'Помощь',
+      description: 'Вопросы и ответы по работе с проектом',
+      position: 20,
+    },
+    {
+      slug: 'news',
+      title: 'Новости проекта',
+      description: 'Анонсы и обновления',
+      position: 30,
+    },
+  ];
+
+  for (const cat of FORUM_CATEGORIES) {
+    await prisma.forumCategory.upsert({
+      where: { slug: cat.slug },
+      create: cat,
+      update: {
+        title: cat.title,
+        description: cat.description,
+        position: cat.position,
+      },
+    });
+  }
+  console.log(`Категорий форума: ${FORUM_CATEGORIES.length}`);
+
   console.log('Seeding завершён.');
 }
 
