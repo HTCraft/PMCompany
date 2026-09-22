@@ -16,6 +16,7 @@ import { toast, withLoading } from '../lib/ui.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { promptDialog } from '../lib/prompt.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 const state = {
   slug: null,
@@ -29,6 +30,7 @@ const state = {
 };
 
 (async function init() {
+  await renderPublicNav({ active: 'forum-topic' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   state.slug = params.get('slug');
 
@@ -36,7 +38,7 @@ const state = {
     showFatal('Не указана тема');
     return;
   }
-
+/*
   // Восстанавливаем сессию
   const refreshed = await tryRefresh();
   if (refreshed && !getCurrentUser()) {
@@ -47,15 +49,15 @@ const state = {
       // игнорируем
     }
   }
-
-  renderAuthNav();
+*/
+  //renderAuthNav();
   await loadTopic();
 })();
 
 // ============================================================
 // Навигация
 // ============================================================
-
+/*
 function renderAuthNav() {
   const nav = document.getElementById('auth-nav');
 
@@ -87,7 +89,7 @@ function renderAuthNav() {
     `;
   }
 }
-
+*/
 // ============================================================
 // Загрузка темы
 // ============================================================

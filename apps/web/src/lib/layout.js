@@ -1,4 +1,4 @@
-import { getCurrentUser } from './auth.js';
+import { getCurrentUser, isAuthenticated } from './auth.js';
 import { apiPost } from './api.js';
 import { toast } from './ui.js';
 import { Dropdown } from 'bootstrap';
@@ -134,6 +134,20 @@ function renderSidebar(activeMenu, user) {
       icon: 'bi-chat-square-text',
       label: 'Форум',
       show: true,   // видно всем, включая гостей
+    },
+    {
+      key: 'classifieds',
+      href: '/classifieds.html',
+      icon: 'bi-megaphone',
+      label: 'Объявления',
+      show: true,
+    },
+    {
+      key: 'my-listings',
+      href: '/my-listings.html',
+      icon: 'bi-card-list',
+      label: 'Мои объявления',
+      show: isAuthenticated(),
     },
     {
       key: 'profile',

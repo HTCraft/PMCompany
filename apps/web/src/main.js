@@ -9,3 +9,9 @@ import 'admin-lte/dist/js/adminlte.min.js';
 
 // MD
 import './styles/markdown.css';
+
+// Theme
+import { initTheme, initThemeToggle } from './lib/theme.js';
+
+initTheme();
+document.addEventListener('DOMContentLoaded', initThemeToggle);

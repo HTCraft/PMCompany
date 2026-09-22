@@ -1,8 +1,10 @@
 import { apiGet } from '../lib/api.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { escapeHtml } from '../lib/ui.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 (async function init() {
+  await renderPublicNav({ active: 'page' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('slug');
 

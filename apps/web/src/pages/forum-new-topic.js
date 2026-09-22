@@ -7,6 +7,7 @@ import {
 } from '../lib/auth.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { toast, withLoading } from '../lib/ui.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 const state = {
   categorySlug: null,
@@ -14,6 +15,7 @@ const state = {
 };
 
 (async function init() {
+  await renderPublicNav({ active: 'forum-new-topic' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   state.categorySlug = params.get('category');
 
@@ -22,6 +24,7 @@ const state = {
     return;
   }
 
+  /*
   // Восстанавливаем сессию
   const refreshed = await tryRefresh();
   if (refreshed && !getCurrentUser()) {
@@ -32,8 +35,8 @@ const state = {
       // игнорируем
     }
   }
-
-  renderAuthNav();
+*/
+  //renderAuthNav();
 
   // Проверка прав
   if (!isAuthenticated()) {
@@ -61,6 +64,7 @@ const state = {
   bindPreviewToggle();
 })();
 
+/*
 function renderAuthNav() {
   const nav = document.getElementById('auth-nav');
   const user = getCurrentUser();
@@ -82,7 +86,7 @@ function renderAuthNav() {
     </li>
   `;
 }
-
+*/
 function renderBreadcrumbs() {
   const el = document.getElementById('breadcrumb-category');
   el.textContent = state.category.title;

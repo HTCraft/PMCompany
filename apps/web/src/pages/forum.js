@@ -1,7 +1,9 @@
 import { apiGet, tryRefresh } from '../lib/api.js';
 import { getCurrentUser, isAuthenticated, setCurrentUser } from '../lib/auth.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 (async function init() {
+  await renderPublicNav({ active: 'forum' });   // или 'forum', 'home'
   // Пробуем восстановить сессию, если есть cookie
   const refreshed = await tryRefresh();
   if (refreshed && !getCurrentUser()) {
@@ -17,6 +19,7 @@ import { getCurrentUser, isAuthenticated, setCurrentUser } from '../lib/auth.js'
   await loadCategories();
 })();
 
+/*
 function renderAuthNav() {
   const nav = document.getElementById('auth-nav');
 
@@ -49,6 +52,7 @@ function renderAuthNav() {
     `;
   }
 }
+*/
 
 async function loadCategories() {
   const container = document.getElementById('categories-container');

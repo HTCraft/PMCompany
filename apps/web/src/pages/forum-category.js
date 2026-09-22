@@ -1,5 +1,6 @@
 import { apiGet, tryRefresh } from '../lib/api.js';
 import { getCurrentUser, isAuthenticated, hasPermission, setCurrentUser } from '../lib/auth.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 const state = {
   categorySlug: null,
@@ -10,6 +11,7 @@ const state = {
 };
 
 (async function init() {
+  await renderPublicNav({ active: 'forum-category' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   state.categorySlug = params.get('slug');
 
@@ -18,6 +20,7 @@ const state = {
     return;
   }
 
+  /*
   // Восстанавливаем сессию, если есть cookie
   const refreshed = await tryRefresh();
   if (refreshed && !getCurrentUser()) {
@@ -28,14 +31,15 @@ const state = {
       // игнорируем
     }
   }
-
-  renderAuthNav();
+*/
+ // renderAuthNav();
   bindSearch();
   updateNewTopicButton();
 
   await loadTopics();
 })();
 
+/*
 function renderAuthNav() {
   const nav = document.getElementById('auth-nav');
 
@@ -67,6 +71,7 @@ function renderAuthNav() {
     `;
   }
 }
+*/
 
 function bindSearch() {
   const searchInput = document.getElementById('search-input');

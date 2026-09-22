@@ -2,8 +2,10 @@ import { tryRefresh } from '../lib/api.js';
 import { getCurrentUser, isAuthenticated } from '../lib/auth.js';
 import { apiGet } from '../lib/api.js';
 import { setCurrentUser } from '../lib/auth.js';
+import { renderPublicNav } from '../lib/public-nav.js';
 
 (async function init() {
+  await renderPublicNav({ active: 'home' });   // или 'forum', 'home'
   // Пробуем восстановить сессию, если есть cookie
   const wasRefreshed = await tryRefresh();
   if (wasRefreshed && !getCurrentUser()) {
@@ -19,6 +21,7 @@ import { setCurrentUser } from '../lib/auth.js';
   renderQuickStart();
 })();
 
+/*
 function renderAuthNav() {
   const nav = document.getElementById('auth-nav');
   if (isAuthenticated()) {
@@ -51,7 +54,7 @@ function renderAuthNav() {
     `;
   }
 }
-
+*/
 function renderQuickStart() {
   const box = document.getElementById('quick-start');
 
