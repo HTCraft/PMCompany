@@ -1,4 +1,4 @@
-import { apiGet, tryRefresh } from '../lib/api.js';
+import { apiGet } from '../lib/api.js';
 import {
   getCurrentUser,
   isAuthenticated,
@@ -29,18 +29,7 @@ const state = {
     return;
   }
 
-  // Восстанавливаем сессию
-  const refreshed = await tryRefresh();
-  if (refreshed && !getCurrentUser()) {
-    try {
-      const me = await apiGet('/auth/me');
-      setCurrentUser(me);
-    } catch {
-      // игнорируем
-    }
-  }
-
-  renderAuthNav();
+  await renderPublicNav({ active: 'classifieds' });
 
   try {
     state.listing = await apiGet(

@@ -1,4 +1,4 @@
-import { apiGet, tryRefresh } from '../lib/api.js';
+import { apiGet } from '../lib/api.js';
 import { getCurrentUser, isAuthenticated, hasPermission, setCurrentUser } from '../lib/auth.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 
@@ -11,7 +11,6 @@ const state = {
 };
 
 (async function init() {
-  await renderPublicNav({ active: 'forum-category' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   state.categorySlug = params.get('slug');
 
@@ -20,58 +19,12 @@ const state = {
     return;
   }
 
-  /*
-  // Восстанавливаем сессию, если есть cookie
-  const refreshed = await tryRefresh();
-  if (refreshed && !getCurrentUser()) {
-    try {
-      const me = await apiGet('/auth/me');
-      setCurrentUser(me);
-    } catch {
-      // игнорируем
-    }
-  }
-*/
- // renderAuthNav();
+  await renderPublicNav({ active: 'forum-category' });
+
   bindSearch();
   updateNewTopicButton();
-
   await loadTopics();
 })();
-
-/*
-function renderAuthNav() {
-  const nav = document.getElementById('auth-nav');
-
-  if (isAuthenticated()) {
-    const user = getCurrentUser();
-    const displayName =
-      [user?.firstName, user?.lastName].filter(Boolean).join(' ') ||
-      user?.email;
-
-    nav.innerHTML = `
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" role="button"
-           data-bs-toggle="dropdown">
-          ${escapeHtml(displayName)}
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="/profile.html">Профиль</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="/login.html">Выйти</a></li>
-        </ul>
-      </li>
-    `;
-  } else {
-    nav.innerHTML = `
-      <li class="nav-item"><a class="nav-link" href="/login.html">Войти</a></li>
-      <li class="nav-item">
-        <a class="btn btn-primary ms-2" href="/register.html">Регистрация</a>
-      </li>
-    `;
-  }
-}
-*/
 
 function bindSearch() {
   const searchInput = document.getElementById('search-input');

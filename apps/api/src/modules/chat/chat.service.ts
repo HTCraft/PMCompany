@@ -95,27 +95,42 @@ export class ChatService {
    * Используется и в REST, и в WebSocket-шлюзе.
    */
   async checkUserAccessToRoom(
-    room: { id: string; isSystem: boolean; groupId: string | null },
-    userId: string,
-  ): Promise<boolean> {
-    // Системные комнаты — доступны всем
-    if (room.isSystem) return true;
+  room: { id: string; isSystem: boolean; groupId: string | null },
+  userId: string,
+): Promise<boolean> {
+  // Системные комнаты — доступны всем
+  if (room.isSystem) return true;
 
-    // Комната привязана к группе — проверяем членство в группе
-    if (room.groupId) {
-      const membership = await this.prisma.groupMember.findUnique({
-        where: { userId_groupId: { userId, groupId: room.groupId } },
-      });
-      if (membership) return true;
-    }
+  // Администраторы чата — доступ ко всем комнатам
+  const canManage = await this.prisma.userRole.findFirst({
+    where: {
+      userId,
+      role: {
+        permissions: {
+          some: {
+            permission: { name: 'chat.room.manage' },
+          },
+        },
+      },
+    },
+  });
+  if (canManage) return true;
 
-    // Проверяем прямое членство в комнате
-    const roomMember = await this.prisma.chatRoomMember.findUnique({
-      where: { roomId_userId: { roomId: room.id, userId } },
+  // Комната привязана к группе — проверяем членство
+  if (room.groupId) {
+    const membership = await this.prisma.groupMember.findUnique({
+      where: { userId_groupId: { userId, groupId: room.groupId } },
     });
-
-    return roomMember !== null;
+    if (membership) return true;
   }
+
+  // Прямое членство в комнате
+  const roomMember = await this.prisma.chatRoomMember.findUnique({
+    where: { roomId_userId: { roomId: room.id, userId } },
+  });
+
+  return roomMember !== null;
+}
 
   // ============================================================
   // Сообщения

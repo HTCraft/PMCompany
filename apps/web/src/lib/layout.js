@@ -128,77 +128,99 @@ function renderSidebar(activeMenu, user) {
   const hasPermission = (p) => user?.permissions?.includes(p);
 
   const items = [
-    {
-      key: 'forum',
-      href: '/forum.html',
-      icon: 'bi-chat-square-text',
-      label: 'Форум',
-      show: true,   // видно всем, включая гостей
-    },
-    {
-      key: 'classifieds',
-      href: '/classifieds.html',
-      icon: 'bi-megaphone',
-      label: 'Объявления',
-      show: true,
-    },
-    {
-      key: 'my-listings',
-      href: '/my-listings.html',
-      icon: 'bi-card-list',
-      label: 'Мои объявления',
-      show: isAuthenticated(),
-    },
-    {
-      key: 'chat',
-      href: '/chat.html',
-      icon: 'bi-chat-dots',
-      label: 'Чат',
-      show: hasPermission('chat.view'),
-    },
-    {
-      key: 'profile',
-      href: '/profile.html',
-      icon: 'bi-person',
-      label: 'Профиль',
-      show: true,
-    },
-    {
-      key: 'pages',
-      href: '/admin/pages.html',
-      icon: 'bi-file-earmark-text',
-      label: 'Страницы',
-      show: hasPermission('pages.view'),
-    },
-    {
-      key: 'forum-categories',
-      href: '/admin/forum-categories.html',
-      icon: 'bi-chat-square-text',
-      label: 'Категории форума',
-      show: hasPermission('forum.moderate'),
-    },
-    {
-      key: 'users',
-      href: '/admin/users.html',
-      icon: 'bi-people',
-      label: 'Пользователи',
-      show: hasPermission('users.view'),
-    },
-    {
-      key: 'roles',
-      href: '/admin/roles.html',
-      icon: 'bi-shield-lock',
-      label: 'Роли и права',
-      show: hasPermission('rbac.role.view'),
-    },
-    {
-      key: 'groups',
-      href: '/admin/groups.html',
-      icon: 'bi-people-fill',
-      label: 'Группы',
-      show: hasPermission('rbac.group.view'),
-    },
-  ];
+  {
+    key: 'forum',
+    href: '/forum.html',
+    icon: 'bi-chat-square-text',
+    label: 'Форум',
+    show: true,
+  },
+  {
+    key: 'classifieds',
+    href: '/classifieds.html',
+    icon: 'bi-megaphone',
+    label: 'Объявления',
+    show: true,
+  },
+  {
+    key: 'my-listings',
+    href: '/my-listings.html',
+    icon: 'bi-card-list',
+    label: 'Мои объявления',
+    show: isAuthenticated(),
+  },
+  {
+    key: 'chat',
+    href: '/chat.html',
+    icon: 'bi-chat-dots',
+    label: 'Чат',
+    show: hasPermission('chat.view'),
+  },
+  {
+    key: 'profile',
+    href: '/profile.html',
+    icon: 'bi-person',
+    label: 'Профиль',
+    show: true,
+  },
+  // ===== Админские =====
+  {
+    key: 'pages',
+    href: '/admin/pages.html',
+    icon: 'bi-file-earmark-text',
+    label: 'Страницы',
+    show: hasPermission('pages.view'),
+  },
+  {
+    key: 'forum-categories',
+    href: '/admin/forum-categories.html',
+    icon: 'bi-tags',
+    label: 'Категории форума',
+    show: hasPermission('forum.moderate'),
+  },
+  {
+    key: 'classifieds-moderation',
+    href: '/admin/classifieds.html',
+    icon: 'bi-shield-check',
+    label: 'Модерация объявлений',
+    show: hasPermission('classifieds.moderate'),
+  },
+  {
+    key: 'classifieds-categories',
+    href: '/admin/classifieds-categories.html',
+    icon: 'bi-tags-fill',
+    label: 'Категории объявлений',
+    show: hasPermission('classifieds.moderate'),
+  },
+  {
+    key: 'chat-rooms',
+    href: '/admin/chat-rooms.html',
+    icon: 'bi-chat-square-text',
+    label: 'Комнаты чата',
+    show: hasPermission('chat.room.manage'),
+  },
+  {
+    key: 'users',
+    href: '/admin/users.html',
+    icon: 'bi-people',
+    label: 'Пользователи',
+    show: hasPermission('users.view'),
+  },
+  {
+    key: 'roles',
+    href: '/admin/roles.html',
+    icon: 'bi-shield-lock',
+    label: 'Роли и права',
+    show: hasPermission('rbac.role.view'),
+  },
+  {
+    key: 'groups',
+    href: '/admin/groups.html',
+    icon: 'bi-people-fill',
+    label: 'Группы',
+    show: hasPermission('rbac.group.view'),
+  },
+];
 
   const visibleItems = items.filter((i) => i.show);
 

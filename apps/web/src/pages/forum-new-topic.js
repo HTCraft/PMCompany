@@ -1,4 +1,4 @@
-import { apiGet, apiPost, tryRefresh } from '../lib/api.js';
+import { apiGet, apiPost } from '../lib/api.js';
 import {
   getCurrentUser,
   isAuthenticated,
@@ -15,8 +15,7 @@ const state = {
 };
 
 (async function init() {
-  await renderPublicNav({ active: 'forum-new-topic' });   // или 'forum', 'home'
-  const params = new URLSearchParams(window.location.search);
+ const params = new URLSearchParams(window.location.search);
   state.categorySlug = params.get('category');
 
   if (!state.categorySlug) {
@@ -24,19 +23,7 @@ const state = {
     return;
   }
 
-  /*
-  // Восстанавливаем сессию
-  const refreshed = await tryRefresh();
-  if (refreshed && !getCurrentUser()) {
-    try {
-      const me = await apiGet('/auth/me');
-      setCurrentUser(me);
-    } catch {
-      // игнорируем
-    }
-  }
-*/
-  //renderAuthNav();
+  await renderPublicNav({ active: 'forum-new-topic' });
 
   // Проверка прав
   if (!isAuthenticated()) {
@@ -64,29 +51,6 @@ const state = {
   bindPreviewToggle();
 })();
 
-/*
-function renderAuthNav() {
-  const nav = document.getElementById('auth-nav');
-  const user = getCurrentUser();
-  const displayName =
-    [user?.firstName, user?.lastName].filter(Boolean).join(' ') ||
-    user?.email;
-
-  nav.innerHTML = `
-    <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="#" role="button"
-         data-bs-toggle="dropdown">
-        ${escapeHtml(displayName)}
-      </a>
-      <ul class="dropdown-menu dropdown-menu-end">
-        <li><a class="dropdown-item" href="/profile.html">Профиль</a></li>
-        <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item" href="/login.html">Выйти</a></li>
-      </ul>
-    </li>
-  `;
-}
-*/
 function renderBreadcrumbs() {
   const el = document.getElementById('breadcrumb-category');
   el.textContent = state.category.title;

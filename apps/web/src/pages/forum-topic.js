@@ -3,7 +3,6 @@ import {
   apiPost,
   apiPatch,
   apiDelete,
-  tryRefresh,
 } from '../lib/api.js';
 import {
   getCurrentUser,
@@ -30,66 +29,23 @@ const state = {
 };
 
 (async function init() {
-  await renderPublicNav({ active: 'forum-topic' });   // или 'forum', 'home'
   const params = new URLSearchParams(window.location.search);
   state.slug = params.get('slug');
+
+  await renderPublicNav({ active: 'forum-topic' });
 
   if (!state.slug) {
     showFatal('Не указана тема');
     return;
   }
-/*
-  // Восстанавливаем сессию
-  const refreshed = await tryRefresh();
-  if (refreshed && !getCurrentUser()) {
-    try {
-      const me = await apiGet('/auth/me');
-      setCurrentUser(me);
-    } catch {
-      // игнорируем
-    }
-  }
-*/
-  //renderAuthNav();
+
   await loadTopic();
 })();
 
 // ============================================================
 // Навигация
 // ============================================================
-/*
-function renderAuthNav() {
-  const nav = document.getElementById('auth-nav');
 
-  if (isAuthenticated()) {
-    const user = getCurrentUser();
-    const displayName =
-      [user?.firstName, user?.lastName].filter(Boolean).join(' ') ||
-      user?.email;
-
-    nav.innerHTML = `
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" role="button"
-           data-bs-toggle="dropdown">
-          ${escapeHtml(displayName)}
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li><a class="dropdown-item" href="/profile.html">Профиль</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item" href="/login.html">Выйти</a></li>
-        </ul>
-      </li>
-    `;
-  } else {
-    nav.innerHTML = `
-      <li class="nav-item"><a class="nav-link" href="/login.html">Войти</a></li>
-      <li class="nav-item">
-        <a class="btn btn-primary ms-2" href="/register.html">Регистрация</a>
-      </li>
-    `;
-  }
-}
-*/
 // ============================================================
 // Загрузка темы
 // ============================================================
