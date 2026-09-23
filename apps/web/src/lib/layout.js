@@ -150,6 +150,13 @@ function renderSidebar(activeMenu, user) {
       show: isAuthenticated(),
     },
     {
+      key: 'chat',
+      href: '/chat.html',
+      icon: 'bi-chat-dots',
+      label: 'Чат',
+      show: hasPermission('chat.view'),
+    },
+    {
       key: 'profile',
       href: '/profile.html',
       icon: 'bi-person',

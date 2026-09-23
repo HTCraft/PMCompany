@@ -11,6 +11,7 @@ import { Logger, UseGuards } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 import { ChatService } from './chat.service';
 import { RbacService } from '../rbac/rbac.service';
+import { RedisService } from '../../redis/redis.service';
 import { WsJwtGuard } from './ws-jwt.guard';
 import { CreateMessageDto } from './dto/create-message.dto';
 
@@ -21,6 +22,7 @@ interface AuthenticatedSocket extends Socket {
       email: string;
     };
     rooms?: string[];
+    heartbeat?: NodeJS.Timeout;
   };
 }
 
@@ -40,6 +42,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly chat: ChatService,
     private readonly rbac: RbacService,
+    private readonly redis: RedisService,
     private readonly wsJwt: WsJwtGuard,
   ) {}
 
@@ -66,18 +69,60 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     }
     client.data.rooms = roomIds;
 
+    // Помечаем онлайн
+    await this.redis.setOnline(userId, client.id);
+
     // Уведомляем клиента о готовности
     client.emit('connected', {
       userId,
       rooms: roomIds,
     });
+
+    // Уведомляем остальных о появлении пользователя онлайн
+    this.broadcastUserStatus(userId, true);
+
+    // Heartbeat: продлеваем TTL каждые 30 секунд
+    client.data.heartbeat = setInterval(() => {
+      this.redis.refreshOnline(userId, client.id).catch(() => {
+        // игнорируем
+      });
+    }, 30_000);
   }
 
-  handleDisconnect(client: AuthenticatedSocket) {
+  async handleDisconnect(client: AuthenticatedSocket) {
     const userId = client.data?.user?.sub;
+
+    // Останавливаем heartbeat
+    if (client.data?.heartbeat) {
+      clearInterval(client.data.heartbeat);
+    }
+
+    if (userId) {
+      await this.redis.setOffline(userId, client.id);
+
+      // Проверяем, остался ли пользователь онлайн (в других вкладках)
+      const stillOnline = await this.redis.isOnline(userId);
+      if (!stillOnline) {
+        this.broadcastUserStatus(userId, false);
+      }
+    }
+
     this.logger.log(
       `Отключён пользователь ${userId ?? 'unknown'} (socket ${client.id})`,
     );
+  }
+
+  /**
+   * Рассылает событие user:online / user:offline во все комнаты,
+   * где состоит пользователь.
+   */
+  private async broadcastUserStatus(userId: string, online: boolean) {
+    const roomIds = await this.chat.getUserAccessibleRoomIds(userId);
+    const event = online ? 'user:online' : 'user:offline';
+
+    for (const roomId of roomIds) {
+      this.server.to(`room:${roomId}`).emit(event, { userId, roomId });
+    }
   }
 
   // ============================================================
@@ -88,23 +133,16 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @SubscribeMessage('message:send')
   async onMessageSend(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody()
-    payload: {
-      roomId: string;
-      content: string;
-    },
+    @MessageBody() payload: { roomId: string; content: string },
   ) {
     const userId = client.data.user.sub;
 
     try {
       if (!payload?.roomId || !payload?.content) {
-        client.emit('message:error', {
-          message: 'Не указан roomId или content',
-        });
+        client.emit('message:error', { message: 'Не указан roomId или content' });
         return;
       }
 
-      // Проверяем право на отправку
       const canSend = await this.rbac.hasPermission(
         userId,
         'chat.message.create',
@@ -116,7 +154,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         return;
       }
 
-      // Создаём сообщение через сервис
       const dto: CreateMessageDto = { content: payload.content };
       const message = await this.chat.createMessage(
         payload.roomId,
@@ -124,7 +161,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         userId,
       );
 
-      // Рассылаем всем в комнате
       this.server.to(`room:${payload.roomId}`).emit('message:new', {
         roomId: payload.roomId,
         message,
@@ -133,7 +169,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       return { ok: true, messageId: message.id };
     } catch (e) {
       this.logger.error(
-        `Ошибка отправки сообщения: ${e instanceof Error ? e.message : e}`,
+        `Ошибка отправки: ${e instanceof Error ? e.message : e}`,
       );
       client.emit('message:error', {
         message:
@@ -143,18 +179,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   // ============================================================
-  // Редактирование сообщения
+  // Редактирование
   // ============================================================
 
   @UseGuards(WsJwtGuard)
   @SubscribeMessage('message:edit')
   async onMessageEdit(
     @ConnectedSocket() client: AuthenticatedSocket,
-    @MessageBody()
-    payload: {
-      messageId: string;
-      content: string;
-    },
+    @MessageBody() payload: { messageId: string; content: string },
   ) {
     const userId = client.data.user.sub;
 
@@ -165,7 +197,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         userId,
       );
 
-      // Рассылаем всем в комнате
       this.server.to(`room:${message.roomId}`).emit('message:updated', {
         roomId: message.roomId,
         message,
@@ -181,7 +212,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   // ============================================================
-  // Удаление сообщения
+  // Удаление
   // ============================================================
 
   @UseGuards(WsJwtGuard)
@@ -227,10 +258,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!payload?.roomId) return;
 
     try {
-      // Проверяем доступ к комнате
       await this.chat.findRoomById(payload.roomId, userId);
-
-      // Отправляем всем в комнате, кроме самого отправителя
       client.to(`room:${payload.roomId}`).emit('room:typing', {
         roomId: payload.roomId,
         userId,
@@ -238,12 +266,12 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         isTyping: !!payload.isTyping,
       });
     } catch {
-      // игнорируем — пользователь без доступа просто не сможет отправлять
+      // игнорируем
     }
   }
 
   // ============================================================
-  // Пометить комнату прочитанной (через WebSocket)
+  // Пометить комнату прочитанной
   // ============================================================
 
   @UseGuards(WsJwtGuard)
@@ -264,13 +292,34 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   // ============================================================
+  // Список онлайн-пользователей в комнате
+  // ============================================================
+
+  @UseGuards(WsJwtGuard)
+  @SubscribeMessage('room:online-members')
+  async onOnlineMembers(
+    @ConnectedSocket() client: AuthenticatedSocket,
+    @MessageBody() payload: { roomId: string },
+  ) {
+    const userId = client.data.user.sub;
+    if (!payload?.roomId) return;
+
+    try {
+      await this.chat.findRoomById(payload.roomId, userId);
+      const members = await this.chat.findRoomMembers(payload.roomId);
+      const memberIds = members.map((m) => m.userId);
+      const online = await this.redis.filterOnline(memberIds);
+
+      return { ok: true, onlineUserIds: online };
+    } catch {
+      return { ok: false, onlineUserIds: [] };
+    }
+  }
+
+  // ============================================================
   // Публичный метод для внешних сервисов
   // ============================================================
 
-  /**
-   * Отправить уведомление в комнату из другого модуля.
-   * Например, при создании объявления — уведомить модераторов в чате.
-   */
   emitToRoom(roomId: string, event: string, payload: unknown) {
     this.server.to(`room:${roomId}`).emit(event, payload);
   }
