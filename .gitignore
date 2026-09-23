@@ -9,5 +9,7 @@ z_archives/
 coverage/
 .idea/
 .vscode/
-prisma/migrations/dev.db*
+PMCompany.txt
+prisma/migrations/
 apps/api/uploads/
+apps/api/prisma/migrations/

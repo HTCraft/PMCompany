@@ -12,6 +12,8 @@ import { ForumModule } from './modules/forum/forum.module';
 import { ClassifiedsModule } from './modules/classifieds/classifieds.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { ChatModule } from './modules/chat/chat.module';
+import { RedisModule } from './redis/redis.module';
 
 @Module({
   imports: [
@@ -29,12 +31,14 @@ import { join } from 'path';
       },
     }),
     PrismaModule,
+    RedisModule,
     RbacModule,
     AuthModule,
     UsersModule,
     PagesModule,
     ForumModule,
     ClassifiedsModule,
+    ChatModule,
   ],
   providers: [
     {

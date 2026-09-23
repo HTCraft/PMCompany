@@ -41,6 +41,12 @@ model User {
   listings          Listing[] @relation("ListingAuthor")
   listingsModerated Listing[] @relation("ListingModeratedBy")
 
+  // Чат
+  chatRoomsCreated    ChatRoom[]       @relation("ChatRoomCreator")
+  chatRoomMemberships ChatRoomMember[]
+  chatMessages        ChatMessage[]    @relation("ChatMessageAuthor")
+  chatMessagesDeleted ChatMessage[]    @relation("ChatMessageDeletedBy")
+
   @@map("users")
 }
 
@@ -113,6 +119,8 @@ model Group {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   members GroupMember[]
+
+  chatRoom ChatRoom?
 
   @@map("groups")
 }
@@ -384,4 +392,87 @@ enum ListingStatus {
   REJECTED
   SOLD
   ARCHIVED
+}
+
+// ============================================================
+// Чат
+// ============================================================
+
+model ChatRoom {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @unique // машинное имя
+  displayName String       @map("display_name") // человекочитаемое
+  description String?      @db.Text
+  type        ChatRoomType @default(GROUP)
+  isSystem    Boolean      @default(false) @map("is_system")
+  isActive    Boolean      @default(true) @map("is_active")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  // Опциональная привязка к группе пользователей
+  groupId String? @unique @map("group_id") @db.Uuid
+  group   Group?  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  creatorId String? @map("creator_id") @db.Uuid
+  creator   User?   @relation("ChatRoomCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+
+  members  ChatRoomMember[]
+  messages ChatMessage[]
+
+  @@index([isActive])
+  @@map("chat_rooms")
+}
+
+model ChatRoomMember {
+  roomId String         @map("room_id") @db.Uuid
+  userId String         @map("user_id") @db.Uuid
+  role   ChatMemberRole @default(MEMBER)
+
+  room ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Для отслеживания непрочитанных
+  lastReadAt DateTime? @map("last_read_at")
+  joinedAt   DateTime  @default(now()) @map("joined_at")
+
+  @@id([roomId, userId])
+  @@index([userId])
+  @@map("chat_room_members")
+}
+
+model ChatMessage {
+  id       String @id @default(uuid()) @db.Uuid
+  roomId   String @map("room_id") @db.Uuid
+  authorId String @map("author_id") @db.Uuid
+
+  content String @db.Text
+
+  // Мягкое удаление
+  isDeleted   Boolean   @default(false) @map("is_deleted")
+  deletedAt   DateTime? @map("deleted_at")
+  deletedById String?   @map("deleted_by_id") @db.Uuid
+
+  // Редактирование
+  editedAt DateTime? @map("edited_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  room      ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  author    User     @relation("ChatMessageAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  deletedBy User?    @relation("ChatMessageDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+
+  @@index([roomId, createdAt])
+  @@index([authorId])
+  @@map("chat_messages")
+}
+
+enum ChatRoomType {
+  GROUP // групповая комната (привязана к группе пользователей или создана вручную)
+  DIRECT // личный чат 1-на-1 (на будущее)
+}
+
+enum ChatMemberRole {
+  MEMBER
+  MODERATOR
+  OWNER
 }

@@ -286,6 +286,74 @@ async function main() {
   }
   console.log(`Категорий объявлений: ${LISTING_CATEGORIES.length}`);
 
+    // 7. Системные комнаты чата
+  // Общая комната — доступна всем
+  const generalRoom = await prisma.chatRoom.upsert({
+    where: { name: 'general' },
+    create: {
+      name: 'general',
+      displayName: 'Общий чат',
+      description: 'Общая комната для всех пользователей',
+      type: 'GROUP',
+      isSystem: true,
+      isActive: true,
+    },
+    update: {
+      displayName: 'Общий чат',
+      description: 'Общая комната для всех пользователей',
+    },
+  });
+
+  // Комната для группы "everyone"
+  const everyoneGroup = await prisma.group.findUnique({
+    where: { name: 'everyone' },
+  });
+
+  if (everyoneGroup) {
+    await prisma.chatRoom.upsert({
+      where: { name: 'everyone' },
+      create: {
+        name: 'everyone',
+        displayName: 'Все пользователи',
+        description: 'Комната системной группы «Все пользователи»',
+        type: 'GROUP',
+        isSystem: true,
+        isActive: true,
+        groupId: everyoneGroup.id,
+      },
+      update: {
+        displayName: 'Все пользователи',
+        groupId: everyoneGroup.id,
+      },
+    });
+  }
+
+  // Комнаты для остальных существующих групп (если есть)
+  const groups = await prisma.group.findMany({
+    where: { name: { not: 'everyone' } },
+  });
+
+  for (const group of groups) {
+    await prisma.chatRoom.upsert({
+      where: { name: `group-${group.name}` },
+      create: {
+        name: `group-${group.name}`,
+        displayName: group.displayName,
+        description: group.description,
+        type: 'GROUP',
+        isSystem: true,
+        isActive: true,
+        groupId: group.id,
+      },
+      update: {
+        displayName: group.displayName,
+        groupId: group.id,
+      },
+    });
+  }
+
+  console.log(`Системных комнат чата: ${1 + (everyoneGroup ? 1 : 0) + groups.length}`);
+
   // 4. Первый администратор
   const adminEmail = process.env.ADMIN_EMAIL ?? 'admin@example.com';
   const adminPassword = process.env.ADMIN_PASSWORD ?? 'ChangeMe123!';
@@ -293,6 +361,8 @@ async function main() {
   const existingAdmin = await prisma.user.findUnique({
     where: { email: adminEmail },
   });
+
+    let adminId: string;
 
   if (!existingAdmin) {
     const passwordHash = await bcrypt.hash(adminPassword, 10);
@@ -303,16 +373,17 @@ async function main() {
         firstName: 'Администратор',
       },
     });
+    adminId = admin.id;
 
-    const adminRole = await prisma.role.findUnique({
-      where: { name: 'admin' },
-    });
+    // роль admin
+    const adminRole = await prisma.role.findUnique({ where: { name: 'admin' } });
     if (adminRole) {
       await prisma.userRole.create({
         data: { userId: admin.id, roleId: adminRole.id },
       });
     }
 
+    // группа everyone
     const everyoneGroup = await prisma.group.findUnique({
       where: { name: 'everyone' },
     });
@@ -327,12 +398,29 @@ async function main() {
     }
 
     console.log(`Администратор создан: ${adminEmail}`);
-    console.log(
-      `Пароль: ${adminPassword} (смените после первого входа!)`,
-    );
+    console.log(`Пароль: ${adminPassword} (смените после первого входа!)`);
   } else {
+    adminId = existingAdmin.id;
     console.log(`Администратор уже существует: ${adminEmail}`);
   }
+
+  // Добавляем админа во все системные комнаты (выполняется ВСЕГДА)
+  const systemRooms = await prisma.chatRoom.findMany({
+    where: { isSystem: true },
+  });
+
+  for (const room of systemRooms) {
+    await prisma.chatRoomMember.upsert({
+      where: { roomId_userId: { roomId: room.id, userId: adminId } },
+      create: {
+        roomId: room.id,
+        userId: adminId,
+        role: 'OWNER',
+      },
+      update: {},
+    });
+  }
+  console.log(`Администратор добавлен в ${systemRooms.length} системных комнат`);
 
     // 5. Стартовые категории форума
   const FORUM_CATEGORIES = [
