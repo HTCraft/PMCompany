@@ -46,6 +46,7 @@ model User {
   chatRoomMemberships ChatRoomMember[]
   chatMessages        ChatMessage[]    @relation("ChatMessageAuthor")
   chatMessagesDeleted ChatMessage[]    @relation("ChatMessageDeletedBy")
+  notifications       Notification[]
 
   @@map("users")
 }
@@ -475,4 +476,49 @@ enum ChatMemberRole {
   MEMBER
   MODERATOR
   OWNER
+}
+
+enum NotificationType {
+  // Чат
+  CHAT_MESSAGE // новое сообщение в комнате
+  CHAT_MENTION // упоминание @username
+
+  // Форум
+  FORUM_REPLY // ответ в теме, где вы автор
+  FORUM_TOPIC_CREATED // новая тема в категории, на которую вы подписаны
+
+  // Объявления
+  LISTING_APPROVED // объявление одобрено модератором
+  LISTING_REJECTED // объявление отклонено
+  LISTING_SOLD // объявление помечено как проданное
+  LISTING_EXPIRED // срок объявления истёк
+
+  // Системные
+  SYSTEM // общее системное уведомление
+}
+
+model Notification {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+
+  type  NotificationType
+  title String
+  body  String?          @db.Text
+  link  String?
+
+  metadata Json?
+
+  isRead      Boolean   @default(false) @map("is_read")
+  readAt      DateTime? @map("read_at")
+  sentByEmail Boolean   @default(false) @map("sent_by_email")
+  emailSentAt DateTime? @map("email_sent_at")
+  emailError  String?   @map("email_error")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([userId, createdAt])
+  @@map("notifications")
 }

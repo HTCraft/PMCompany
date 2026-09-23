@@ -15,6 +15,7 @@ import { join } from 'path';
 import { ChatModule } from './modules/chat/chat.module';
 import { RedisModule } from './redis/redis.module';
 import { MailModule } from './mail/mail.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { MailModule } from './mail/mail.module';
     ForumModule,
     ClassifiedsModule,
     ChatModule,
+    NotificationsModule,
   ],
   providers: [
     {

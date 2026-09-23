@@ -13,6 +13,11 @@ export default defineConfig({
         target: 'http://localhost:3500',
         changeOrigin: true,
       },
+      '/socket.io': {
+        target: 'http://localhost:3500',
+        changeOrigin: true,
+        ws: true,       // ← ключевое для WebSocket
+      },
     },
   },
 });
