@@ -3,6 +3,7 @@ import { apiGet, apiPost, tryRefresh } from './api.js';
 import { escapeHtml } from './format.js';
 import { initThemeToggle } from './theme.js';
 import { Dropdown } from 'bootstrap';
+import { renderNotificationsBell, initNotificationsWidget  } from './notifications-widget.js';
 
 /**
  * Возвращает HTML верхнего header.
@@ -63,6 +64,7 @@ export function buildHeaderHtml({
               <i class="bi bi-moon-stars-fill"></i>
             </a>
           </li>
+          ${renderNotificationsBell()}
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button"
                data-bs-toggle="dropdown" data-bs-strategy="fixed">
@@ -150,6 +152,13 @@ export async function bindHeaderEvents(root = document) {
       true,
     );
   });
+
+  // Колокольчик уведомлений
+  try {
+    await initNotificationsWidget();
+  } catch (e) {
+    console.warn('Не удалось инициализировать уведомления:', e);
+  }
 }
 
 /**
