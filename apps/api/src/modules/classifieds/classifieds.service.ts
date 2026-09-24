@@ -3,8 +3,9 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  Logger,
 } from '@nestjs/common';
-import { ListingStatus, Prisma } from '@prisma/client';
+import { ListingStatus, NotificationType, Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
@@ -13,10 +14,16 @@ import { UpdateListingDto } from './dto/update-listing.dto';
 import { ModerateListingDto } from './dto/moderate-listing.dto';
 import { QueryListingsDto } from './dto/query-listings.dto';
 import { QueryMyListingsDto } from './dto/query-my-listings.dto';
+import { NotificationsService } from '../notifications/notifications.service';
+
 
 @Injectable()
 export class ClassifiedsService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(ClassifiedsService.name);
+  constructor(
+  private readonly prisma: PrismaService,
+  private readonly notifications: NotificationsService,
+) {}
 
   // ============================================================
   // Категории
@@ -536,58 +543,99 @@ export class ClassifiedsService {
     });
   }
 
-    async moderateListing(
-    id: string,
-    dto: ModerateListingDto,
-    moderatorId: string,
-  ) {
-    const listing = await this.prisma.listing.findUnique({ where: { id } });
-    if (!listing) {
-      throw new NotFoundException('Объявление не найдено');
-    }
-
-    if (listing.status !== ListingStatus.PENDING) {
-      throw new BadRequestException(
-        'Модерировать можно только объявления на проверке',
-      );
-    }
-
-    const allowed: ListingStatus[] = [
-      ListingStatus.PUBLISHED,
-      ListingStatus.REJECTED,
-    ];
-    if (!allowed.includes(dto.status)) {
-      throw new BadRequestException(
-        'Модератор может установить только PUBLISHED или REJECTED',
-      );
-    }
-
-    const data: Prisma.ListingUpdateInput = {
-      status: dto.status,
-      moderatedAt: new Date(),
-      moderatedBy: { connect: { id: moderatorId } },
-      moderationNote: dto.moderationNote ?? null,
-    };
-
-    if (dto.status === ListingStatus.PUBLISHED) {
-      data.publishedAt = listing.publishedAt ?? new Date();
-      // Срок жизни — 60 дней с момента публикации
-      const expires = new Date();
-      expires.setDate(expires.getDate() + 60);
-      data.expiresAt = expires;
-    }
-
-    return this.prisma.listing.update({
-      where: { id },
-      data,
-      include: {
-        category: true,
-        author: {
-          select: { id: true, email: true, firstName: true, lastName: true },
-        },
-      },
-    });
+async moderateListing(
+  id: string,
+  dto: ModerateListingDto,
+  moderatorId: string,
+) {
+  const listing = await this.prisma.listing.findUnique({ where: { id } });
+  if (!listing) {
+    throw new NotFoundException('Объявление не найдено');
   }
+
+  if (listing.status !== ListingStatus.PENDING) {
+    throw new BadRequestException(
+      'Модерировать можно только объявления на проверке',
+    );
+  }
+
+  const allowed: ListingStatus[] = [
+    ListingStatus.PUBLISHED,
+    ListingStatus.REJECTED,
+  ];
+  if (!allowed.includes(dto.status)) {
+    throw new BadRequestException(
+      'Модератор может установить только PUBLISHED или REJECTED',
+    );
+  }
+
+  const data: Prisma.ListingUpdateInput = {
+    status: dto.status,
+    moderatedAt: new Date(),
+    moderatedBy: { connect: { id: moderatorId } },
+    moderationNote: dto.moderationNote ?? null,
+  };
+
+  if (dto.status === ListingStatus.PUBLISHED) {
+    data.publishedAt = listing.publishedAt ?? new Date();
+    const expires = new Date();
+    expires.setDate(expires.getDate() + 60);
+    data.expiresAt = expires;
+  }
+
+  const updated = await this.prisma.listing.update({
+    where: { id },
+    data,
+    include: {
+      category: true,
+      author: {
+        select: { id: true, email: true, firstName: true, lastName: true },
+      },
+    },
+  });
+
+  // Уведомляем автора (если модератор — не сам автор)
+  if (updated.authorId !== moderatorId) {
+    try {
+      const isApproved = dto.status === ListingStatus.PUBLISHED;
+
+      const title = isApproved
+        ? `Объявление «${updated.title}» одобрено`
+        : `Объявление «${updated.title}» отклонено`;
+
+      const body = isApproved
+        ? 'Ваше объявление опубликовано и доступно другим пользователям.'
+        : dto.moderationNote
+          ? `Причина: ${dto.moderationNote}`
+          : 'Модератор отклонил объявление без указания причины.';
+
+      await this.notifications.create({
+        userId: updated.authorId,
+        type: isApproved
+          ? NotificationType.LISTING_APPROVED
+          : NotificationType.LISTING_REJECTED,
+        title,
+        body,
+        link: isApproved
+          ? `/classifieds-listing.html?slug=${updated.slug}`
+          : `/my-listings-edit.html?id=${updated.id}`,
+        metadata: {
+          listingId: updated.id,
+          listingSlug: updated.slug,
+          moderatorId,
+          moderationNote: dto.moderationNote ?? null,
+        },
+      });
+    } catch (e) {
+      this.logger.error(
+        `Не удалось создать уведомление объявления: ${e instanceof Error ? e.message : e}`,
+        e instanceof Error ? e.stack : undefined,
+      );
+    }
+  }
+
+  return updated;
+}
 
     async markAsSold(id: string, userId: string) {
     const listing = await this.prisma.listing.findUnique({ where: { id } });
@@ -723,6 +771,8 @@ export class ClassifiedsService {
         }),
       ),
     );
+
+
   }
 
 
@@ -775,4 +825,41 @@ export class ClassifiedsService {
       .replace(/^-|-$/g, '')
       .slice(0, 80);
   }
+
+    /**
+   * Возвращает любое объявление по id — для администраторов/модераторов.
+   * Авторство не проверяется.
+   */
+  async findAnyById(id: string) {
+    const listing = await this.prisma.listing.findUnique({
+      where: { id },
+      include: {
+        category: true,
+        author: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+        moderatedBy: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+          },
+        },
+        images: { orderBy: { position: 'asc' } },
+      },
+    });
+
+    if (!listing) {
+      throw new NotFoundException('Объявление не найдено');
+    }
+
+    return listing;
+  }
+
 }

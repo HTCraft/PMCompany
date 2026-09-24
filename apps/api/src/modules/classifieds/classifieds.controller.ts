@@ -294,6 +294,14 @@ export class ClassifiedsController {
   }
 
   @ApiBearerAuth()
+  @Get('admin/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('classifieds.moderate')
+  findAnyById(@Param('id') id: string) {
+    return this.classifieds.findAnyById(id);
+  }
+
+  @ApiBearerAuth()
   @Post('admin/:id/moderate')
   @UseGuards(PermissionsGuard)
   @Permissions('classifieds.moderate')

@@ -549,7 +549,7 @@ async function openPreview(id) {
   state.previewModal.show();
 
   try {
-    const listing = await apiGet(`/classifieds/my/${id}`);
+    const listing = await apiGet(`/classifieds/admin/${id}`);
     state.previewListing = listing;
     titleEl.textContent = listing.title;
     renderPreview(listing);
