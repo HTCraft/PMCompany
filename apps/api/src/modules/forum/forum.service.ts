@@ -3,6 +3,7 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RbacService } from '../rbac/rbac.service';
@@ -14,12 +15,17 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { UpdatePostDto } from './dto/update-post.dto';
 import { QueryTopicsDto } from './dto/query-topics.dto';
 import { QueryPostsDto } from './dto/query-posts.dto';
+import { NotificationsService } from '../notifications/notifications.service';
+import { NotificationType } from '@prisma/client';
+
 
 @Injectable()
 export class ForumService {
+  private readonly logger = new Logger(ForumService.name);
   constructor(
     private readonly prisma: PrismaService,
     private readonly rbac: RbacService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   // ============================================================
@@ -378,8 +384,8 @@ export class ForumService {
       throw new ForbiddenException('Тема закрыта для новых сообщений');
     }
 
-    return this.prisma.$transaction(async (tx) => {
-      const post = await tx.forumPost.create({
+    const post = await this.prisma.$transaction(async (tx) => {
+      const created = await tx.forumPost.create({
         data: {
           topicId: topic.id,
           authorId,
@@ -396,16 +402,58 @@ export class ForumService {
         where: { id: topic.id },
         data: {
           postsCount: { increment: 1 },
-          lastPostAt: post.createdAt,
-          lastPostId: post.id,
+          lastPostAt: created.createdAt,
+          lastPostId: created.id,
           lastPostAuthorId: authorId,
         },
       });
 
-      return post;
+      return created;
     });
-  }
 
+    this.logger.log(
+      `[createPost] CHECK: topic.authorId=${topic.authorId}, authorId=${authorId}, different=${topic.authorId !== authorId}`,
+    );
+    // Уведомляем автора темы (если он не сам отвечает)
+    if (topic.authorId !== authorId) {
+      this.logger.log(`[createPost] Creating notification for ${topic.authorId}`);
+
+      try {
+        const authorName =
+          [post.author.firstName, post.author.lastName].filter(Boolean).join(' ') ||
+          post.author.email;
+
+        const shortBody =
+          dto.content.length > 120 ? dto.content.slice(0, 120) + '…' : dto.content;
+
+        await this.notifications.create({
+          userId: topic.authorId,
+          type: NotificationType.FORUM_REPLY,
+          title: `${authorName} ответил в теме «${topic.title}»`,
+          body: shortBody,
+          link: `/forum-topic.html?slug=${topic.slug}`,
+          metadata: {
+            topicId: topic.id,
+            topicSlug: topic.slug,
+            postId: post.id,
+            authorId,
+          },
+        });
+
+        this.logger.log(`[createPost] Notification created successfully`);
+      } catch (e) {
+        this.logger.error(
+          `[createPost] NOTIFICATION ERROR: ${e instanceof Error ? e.message : e}`,
+          e instanceof Error ? e.stack : undefined,
+        );
+      }
+    }
+
+    this.logger.log(`createPost: topic.authorId=${topic.authorId}, authorId=${authorId}`);
+    this.logger.log(`Условие: ${topic.authorId !== authorId}`);
+
+    return post;
+  }
   async updatePost(
     id: string,
     dto: UpdatePostDto,

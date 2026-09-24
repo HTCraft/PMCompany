@@ -27,6 +27,8 @@ export class NotificationsService {
    * 3. Асинхронно отправляет email
    */
   async create(dto: CreateNotificationDto) {
+    this.logger.log(`[NotificationsService] create: userId=${dto.userId}, type=${dto.type}`);
+
     const notification = await this.prisma.notification.create({
       data: {
         userId: dto.userId,
@@ -37,6 +39,8 @@ export class NotificationsService {
         metadata: (dto.metadata ?? undefined) as Prisma.InputJsonValue,
       },
     });
+
+    this.logger.log(`[NotificationsService] create OK: id=${notification.id}`);
 
     // WebSocket — моментально, если пользователь онлайн
     this.gateway.sendToUser(dto.userId, 'notification:new', notification);
