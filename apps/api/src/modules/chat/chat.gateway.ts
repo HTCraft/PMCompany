@@ -14,6 +14,8 @@ import { RbacService } from '../rbac/rbac.service';
 import { RedisService } from '../../redis/redis.service';
 import { WsJwtGuard } from './ws-jwt.guard';
 import { CreateMessageDto } from './dto/create-message.dto';
+import { NotificationsService } from '../notifications/notifications.service';
+import { NotificationType } from '@prisma/client';
 
 interface AuthenticatedSocket extends Socket {
   data: {
@@ -44,6 +46,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly rbac: RbacService,
     private readonly redis: RedisService,
     private readonly wsJwt: WsJwtGuard,
+    private readonly notifications: NotificationsService,
   ) {}
 
   // ============================================================
@@ -164,6 +167,15 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       this.server.to(`room:${payload.roomId}`).emit('message:new', {
         roomId: payload.roomId,
         message,
+      });
+
+      // Асинхронно уведомляем офлайн-участников
+      this.notifyOfflineMembers(payload.roomId, userId, message).catch((e) => {
+        this.logger.warn(
+          `Не удалось отправить уведомления: ${
+            e instanceof Error ? e.message : e
+          }`,
+        );
       });
 
       return { ok: true, messageId: message.id };
@@ -322,5 +334,77 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   emitToRoom(roomId: string, event: string, payload: unknown) {
     this.server.to(`room:${roomId}`).emit(event, payload);
+  }
+
+    /**
+   * Отправляет уведомления участникам комнаты, которых нет онлайн.
+   * Автор сообщения исключается.
+   */
+  private async notifyOfflineMembers(
+    roomId: string,
+    authorId: string,
+    message: { id: string; content: string },
+  ): Promise<void> {
+    // 1. Получаем всех участников комнаты (явных + по группе + системных)
+    const memberIds = await this.getRoomMemberIds(roomId);
+    if (!memberIds.length) return;
+
+    // 2. Исключаем автора
+    const targetIds = memberIds.filter((id) => id !== authorId);
+    if (!targetIds.length) return;
+
+    // 3. Определяем, кто онлайн
+    const onlineIds = await this.redis.filterOnline(targetIds);
+    const onlineSet = new Set(onlineIds);
+
+    // 4. Оставляем только офлайн-пользователей
+    const offlineIds = targetIds.filter((id) => !onlineSet.has(id));
+    if (!offlineIds.length) return;
+
+    // 5. Получаем информацию о комнате и авторе для текста уведомления
+    const room = await this.chat.findRoomById(roomId, authorId);
+    const author = await this.chat.getAuthorBasicInfo(authorId);
+
+    const authorName =
+      [author?.firstName, author?.lastName].filter(Boolean).join(' ') ||
+      author?.email ||
+      'Кто-то';
+
+    const shortMessage =
+      message.content.length > 120
+        ? message.content.slice(0, 120) + '…'
+        : message.content;
+
+    // 6. Массово создаём уведомления
+    await this.notifications.notifyUsers(offlineIds, {
+      type: NotificationType.CHAT_MESSAGE,
+      title: `${authorName} в «${room.displayName}»`,
+      body: shortMessage,
+      link: `/chat.html?room=${roomId}`,
+      metadata: {
+        roomId,
+        messageId: message.id,
+        authorId,
+      },
+    });
+  }
+
+  /**
+   * Возвращает список ID всех участников комнаты:
+   * явных участников + участников привязанной группы.
+   */
+  private async getRoomMemberIds(roomId: string): Promise<string[]> {
+    // Явные участники
+    const members = await this.chat.findRoomMembers(roomId);
+    const explicitIds = new Set(members.map((m) => m.userId));
+
+    // Если комната привязана к группе — добавляем её участников
+    const room = await this.chat.getRoomBasicInfo(roomId);
+    if (room?.groupId) {
+      const groupMembers = await this.chat.getGroupMemberIds(room.groupId);
+      groupMembers.forEach((id) => explicitIds.add(id));
+    }
+
+    return Array.from(explicitIds);
   }
 }

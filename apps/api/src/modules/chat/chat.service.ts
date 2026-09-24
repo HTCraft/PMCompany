@@ -529,4 +529,40 @@ export class ChatService {
 
     return rooms.map((r) => r.id);
   }
+
+    // ============================================================
+  // Вспомогательные методы для уведомлений
+  // ============================================================
+
+  /**
+   * Возвращает базовую информацию о комнате без проверки доступа.
+   * Используется для внутренних уведомлений.
+   */
+  async getRoomBasicInfo(roomId: string) {
+    return this.prisma.chatRoom.findUnique({
+      where: { id: roomId },
+      select: { id: true, name: true, displayName: true, groupId: true },
+    });
+  }
+
+  /**
+   * Возвращает краткую информацию об авторе (для текста уведомления).
+   */
+  async getAuthorBasicInfo(userId: string) {
+    return this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, email: true, firstName: true, lastName: true },
+    });
+  }
+
+  /**
+   * Возвращает список ID участников группы.
+   */
+  async getGroupMemberIds(groupId: string): Promise<string[]> {
+    const members = await this.prisma.groupMember.findMany({
+      where: { groupId },
+      select: { userId: true },
+    });
+    return members.map((m) => m.userId);
+  }
 }
