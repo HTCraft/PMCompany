@@ -1,5 +1,4 @@
 import { apiGet } from '../lib/api.js';
-import { getCurrentUser, isAuthenticated, setCurrentUser } from '../lib/auth.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 
 (async function init() {

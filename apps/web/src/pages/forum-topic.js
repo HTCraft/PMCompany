@@ -8,7 +8,6 @@ import {
   getCurrentUser,
   isAuthenticated,
   hasPermission,
-  setCurrentUser,
 } from '../lib/auth.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { toast, withLoading } from '../lib/ui.js';

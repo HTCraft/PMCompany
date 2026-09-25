@@ -2,7 +2,6 @@ import { apiGet } from '../lib/api.js';
 import {
   getCurrentUser,
   isAuthenticated,
-  setCurrentUser,
 } from '../lib/auth.js';
 import {
   formatPrice,

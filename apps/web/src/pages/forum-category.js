@@ -1,5 +1,5 @@
 import { apiGet } from '../lib/api.js';
-import { getCurrentUser, isAuthenticated, hasPermission, setCurrentUser } from '../lib/auth.js';
+import { isAuthenticated, hasPermission } from '../lib/auth.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 
 const state = {

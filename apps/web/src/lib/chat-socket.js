@@ -26,19 +26,19 @@ export function connectChatSocket() {
   });
 
   socket.on('connect', () => {
-    console.log('[chat] подключён', socket.id);
+    if (import.meta.env.DEV) console.log('[chat] подключён', socket.id);
   });
 
   socket.on('connect_error', (err) => {
-    console.warn('[chat] ошибка подключения:', err.message);
+    if (import.meta.env.DEV) console.warn('[chat] ошибка подключения:', err.message);
   });
 
   socket.on('disconnect', (reason) => {
-    console.log('[chat] отключён:', reason);
+    if (import.meta.env.DEV) console.log('[chat] отключён:', reason);
   });
 
   socket.on('auth:error', (data) => {
-    console.error('[chat] ошибка авторизации:', data.message);
+    if (import.meta.env.DEV) console.error('[chat] ошибка авторизации:', data.message);
   });
 
   return socket;

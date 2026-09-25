@@ -319,7 +319,13 @@ function bindAddressForm() {
   );
 
   clearBtn.addEventListener('click', async () => {
-    if (!confirm('Удалить адрес?')) return;
+    const ok = await confirmDialog({
+      title: 'Удаление адреса',
+      message: 'Удалить адрес из профиля?',
+      confirmText: 'Удалить',
+      variant: 'danger',
+    });
+    if (!ok) return;
 
     try {
       await apiDelete('/users/me/address');

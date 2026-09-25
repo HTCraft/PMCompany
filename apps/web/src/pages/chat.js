@@ -683,7 +683,6 @@ function renderTypingIndicator() {
 
 function setupSocketListeners() {
   on('connected', (data) => {
-    console.log('[chat] сервер подтвердил подключение:', data);
     // Запрашиваем онлайн-статус для текущей комнаты
     if (state.currentRoomId) {
       emit('room:online-members', { roomId: state.currentRoomId })

@@ -57,7 +57,7 @@ const state = {
     bindToolbar();
     await loadListings();
   } catch (e) {
-    console.error(e);
+    console.error('[admin-classifieds] ошибка инициализации:', e);
   }
 })();
 

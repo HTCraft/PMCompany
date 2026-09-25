@@ -26,15 +26,15 @@ export function connectNotificationsSocket() {
   });
 
   socket.on('connect', () => {
-    console.log('[notifications] подключён', socket.id);
+    if (import.meta.env.DEV) console.log('[notifications] подключён', socket.id);
   });
 
   socket.on('connect_error', (err) => {
-    console.warn('[notifications] ошибка подключения:', err.message);
+    if (import.meta.env.DEV) console.warn('[notifications] ошибка подключения:', err.message);
   });
 
   socket.on('disconnect', (reason) => {
-    console.log('[notifications] отключён:', reason);
+    if (import.meta.env.DEV) console.log('[notifications] отключён:', reason);
   });
 
   socket.on('auth:error', (data) => {

@@ -2,6 +2,7 @@ import { getCurrentUser, isAuthenticated } from './auth.js';
 import { apiPost } from './api.js';
 import { toast } from './ui.js';
 import { Dropdown } from 'bootstrap';
+import { initNotificationsWidget, renderNotificationsBell } from './notifications-widget.js';
 
 /**
  * Рендерит общий layout AdminLTE: header + sidebar + main.
@@ -96,6 +97,7 @@ function renderHeader(title, user) {
         </ul>
         <ul class="navbar-nav ms-auto">
           <li class="nav-item dropdown">
+            ${renderNotificationsBell()}
             <a class="nav-link dropdown-toggle" href="#" role="button"
                data-bs-toggle="dropdown" aria-expanded="false">
               <span class="badge text-bg-primary rounded-circle me-1"
@@ -263,7 +265,13 @@ function renderFooter() {
   `;
 }
 
-function bindHeaderEvents() {
+async function bindHeaderEvents() {
+  try {
+      await initNotificationsWidget();
+    } catch (e) {
+      console.warn('Не удалось инициализировать уведомления:', e);
+    }
+
   const logoutBtn = document.getElementById('logout-btn');
   if (!logoutBtn) return;
 
