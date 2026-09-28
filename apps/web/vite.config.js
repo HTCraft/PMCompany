@@ -20,4 +20,7 @@ export default defineConfig({
       },
     },
   },
+  optimizeDeps: {
+    force: true,   // пересобирать зависимости при старте
+  },
 });

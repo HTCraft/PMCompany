@@ -4,6 +4,7 @@ import { setCurrentUser, getCurrentUser } from '../lib/auth.js';
 import { toast, withLoading } from '../lib/ui.js';
 import { renderLayout, escapeHtml } from '../lib/layout.js';
 import { confirmDialog } from '../lib/confirm.js';
+import { formatDate } from '../lib/format.js';
 
 (async function init() {
   try {
@@ -11,7 +12,15 @@ import { confirmDialog } from '../lib/confirm.js';
     const me = await apiGet('/users/me'); // полный профиль с адресом
     setCurrentUser(me);
 
-    const contentHtml = renderProfileContent(me);
+    // Загружаем подразделения пользователя
+    let myUnits = [];
+    try {
+      myUnits = await apiGet('/organizations/my');
+    } catch {
+      myUnits = [];
+    }
+
+    const contentHtml = renderProfileContent(me, myUnits);
     renderLayout({
       title: 'Профиль',
       activeMenu: 'profile',
@@ -25,7 +34,7 @@ import { confirmDialog } from '../lib/confirm.js';
   }
 })();
 
-function renderProfileContent(user) {
+function renderProfileContent(user, myUnits = []) {
   return `
     <div class="row g-4">
             <div class="col-lg-8">
@@ -199,6 +208,17 @@ function renderProfileContent(user) {
           </div>
         </div>
 
+        <div class="card card-info card-outline mt-4">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="bi bi-diagram-3 me-2"></i> Мои подразделения
+            </h3>
+          </div>
+          <div class="card-body">
+            ${renderMyUnits(myUnits)}
+          </div>
+        </div>
+
         <div class="card card-danger card-outline mt-4">
           <div class="card-header">
             <h3 class="card-title">
@@ -347,4 +367,82 @@ function bindAddressForm() {
       toast(e.message || 'Не удалось удалить адрес', 'error');
     }
   });
+}
+// ============================================================
+// Мои подразделения
+// ============================================================
+
+function renderMyUnits(units) {
+  if (!units || units.length === 0) {
+    return `
+      <p class="text-muted small mb-0">
+        Вы не назначены ни в одно подразделение.
+      </p>
+    `;
+  }
+
+  return `
+    <div class="vstack gap-2">
+      ${units.map(renderMyUnitItem).join('')}
+    </div>
+  `;
+}
+
+function renderMyUnitItem(item) {
+  const unit = item.unit;
+  const role = item.role;
+  const company = unit.company;
+
+  const icon = getUnitIcon(unit.type?.name);
+
+  const companyLine =
+    company && company.id !== unit.id
+      ? `<div class="text-muted" style="font-size: 11px;">
+           <i class="bi bi-building me-1"></i>${escapeHtml(company.displayName)}
+         </div>`
+      : '';
+
+  return `
+    <a href="/admin/organizations.html?unit=${unit.id}"
+       class="d-flex align-items-start p-2 rounded text-decoration-none text-body border">
+      <div class="me-2 text-primary" style="font-size: 1.2rem; line-height: 1;">
+        <i class="bi ${icon}"></i>
+      </div>
+      <div class="flex-grow-1 min-width-0">
+        <div class="small fw-medium text-truncate">
+          ${escapeHtml(unit.displayName)}
+        </div>
+        <div class="text-muted" style="font-size: 11px;">
+          ${escapeHtml(unit.type?.displayName ?? 'Подразделение')}
+          · уровень ${unit.level}
+        </div>
+        ${companyLine}
+        <div class="mt-1">
+          <span class="badge text-bg-primary" style="font-size: 10px;">
+            ${escapeHtml(role.displayName)}
+          </span>
+          <span class="text-muted" style="font-size: 10px; margin-left: 4px;">
+            с ${formatDate(item.joinedAt)}
+          </span>
+        </div>
+      </div>
+    </a>
+  `;
+}
+
+function getUnitIcon(typeName) {
+  switch (typeName) {
+    case 'company':
+      return 'bi-building';
+    case 'department':
+      return 'bi-diagram-2';
+    case 'division':
+      return 'bi-diagram-3';
+    case 'departmental':
+      return 'bi-folder2';
+    case 'team':
+      return 'bi-people';
+    default:
+      return 'bi-folder';
+  }
 }

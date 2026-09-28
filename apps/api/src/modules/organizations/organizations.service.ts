@@ -15,7 +15,8 @@ import { UpdateUnitDto } from './dto/update-unit.dto';
 import { MoveUnitDto } from './dto/move-unit.dto';
 import { AddMemberDto } from './dto/add-member.dto';
 import { UpdateUnitMemberDto } from './dto/update-unit-member.dto';
-import { QueryUnitsDto } from './dto/query-units.dto';
+//import { QueryUnitsDto } from './dto/query-units.dto';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class OrganizationsService {
@@ -416,7 +417,9 @@ export class OrganizationsService {
    *
    * Тип проверяется на совпадение с defaultLevel (мягкое предупреждение, не ошибка).
    */
-  async createUnit(dto: CreateUnitDto, userId: string, permissions: string[]) {
+
+
+     async createUnit(dto: CreateUnitDto, userId: string, permissions: string[]) {
     // 1. Проверяем право
     if (!permissions.includes('organizations.create')) {
       throw new ForbiddenException('Недостаточно прав для создания подразделений');
@@ -448,6 +451,9 @@ export class OrganizationsService {
     let level = 0;
     let companyId: string;
 
+    // Генерируем id заранее — это решает проблему с FK для корневого узла
+    const newId = randomUUID();
+
     if (dto.parentId) {
       parent = await this.prisma.organizationUnit.findUnique({
         where: { id: dto.parentId },
@@ -458,36 +464,26 @@ export class OrganizationsService {
       level = parent.level + 1;
       companyId = parent.companyId;
     } else {
-      // Корневой узел — пока companyId не известен (это будет собственный id после создания)
-      companyId = '';
+      // Корневой узел — companyId = собственный id
+      companyId = newId;
     }
 
-    // 5. Создаём. Для корня сначала создаём с пустым companyId, потом обновляем.
-    const created = await this.prisma.organizationUnit.create({
+    // 5. Создаём узел с явно указанным id
+    return this.prisma.organizationUnit.create({
       data: {
+        id: newId,
         name: dto.name,
         displayName: dto.displayName,
         description: dto.description ?? null,
         parentId: dto.parentId ?? null,
         level,
-        companyId: companyId || dto.typeId, // временное значение, обновим ниже
+        companyId,
         typeId: dto.typeId,
         position: dto.position ?? 0,
         isActive: dto.isActive ?? true,
       },
       include: { type: true },
     });
-
-    // Если это корень — устанавливаем companyId = собственный id
-    if (!dto.parentId) {
-      return this.prisma.organizationUnit.update({
-        where: { id: created.id },
-        data: { companyId: created.id },
-        include: { type: true },
-      });
-    }
-
-    return created;
   }
 
   /**
