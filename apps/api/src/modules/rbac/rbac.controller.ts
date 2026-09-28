@@ -7,7 +7,10 @@ import {
   Body,
   Param,
   ConflictException,
+  NotFoundException,
   UseGuards,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { RbacService } from './rbac.service';
@@ -22,6 +25,7 @@ import { AddGroupMemberDto } from './dto/add-group-member.dto';
 import { PermissionsGuard } from '../../common/guards/permissions.guard';
 import { Permissions } from '../../common/decorators/permissions.decorator';
 import { isPrismaError } from '../../common/utils/prisma-error.util';
+import { AssignRoleDto } from './dto/assign-role.dto';
 
 @ApiTags('RBAC')
 @ApiBearerAuth()
@@ -202,5 +206,49 @@ export class RbacController {
     @Param('userId') userId: string,
   ) {
     return this.rbac.removeFromGroup(userId, name);
+  }
+
+    // ============================================================
+  // Роли пользователей
+  // ============================================================
+
+  @ApiBearerAuth()
+  @Get('users/:userId/roles')
+  @UseGuards(PermissionsGuard)
+  @Permissions('rbac.user.role.manage')
+  async getUserRoles(@Param('userId') userId: string) {
+    const roles = await this.rbac.getUserRoles(userId);
+    return { roles };
+  }
+
+  @ApiBearerAuth()
+  @Post('users/:userId/roles')
+  @UseGuards(PermissionsGuard)
+  @Permissions('rbac.user.role.manage')
+  async assignRole(
+    @Param('userId') userId: string,
+    @Body() dto: AssignRoleDto,
+  ) {
+    try {
+      await this.rbac.assignRole(userId, dto.roleName);
+      return { ok: true };
+    } catch (e) {
+      if (e instanceof NotFoundException) {
+        throw e;
+      }
+      throw e;
+    }
+  }
+
+  @ApiBearerAuth()
+  @Delete('users/:userId/roles/:roleName')
+  @UseGuards(PermissionsGuard)
+  @Permissions('rbac.user.role.manage')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async revokeRole(
+    @Param('userId') userId: string,
+    @Param('roleName') roleName: string,
+  ) {
+    await this.rbac.revokeRole(userId, roleName);
   }
 }

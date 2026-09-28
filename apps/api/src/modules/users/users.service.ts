@@ -8,7 +8,7 @@ import { RbacService } from '../rbac/rbac.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
 import { AddressDto } from './dto/address.dto';
-import { isPrismaError } from '../../common/utils/prisma-error.util';
+import { isForeignKeyViolation } from '../../common/utils/prisma-error.util';
 
 @Injectable()
 export class UsersService {
@@ -219,23 +219,22 @@ export class UsersService {
   }
 
   async remove(id: string) {
-    const user = await this.prisma.user.findUnique({ where: { id } });
-    if (!user) {
-      throw new NotFoundException('Пользователь не найден');
-    }
-
-    try {
-      await this.prisma.user.delete({ where: { id } });
-    } catch (e) {
-      if (isPrismaError(e, 'P2003')) {
-        throw new ForbiddenException(
-          'Нельзя удалить пользователя: с ним связаны записи в других таблицах',
-        );
-      }
-      throw e;
-    }
+  const user = await this.prisma.user.findUnique({ where: { id } });
+  if (!user) {
+    throw new NotFoundException('Пользователь не найден');
   }
 
+  try {
+    await this.prisma.user.delete({ where: { id } });
+  } catch (e) {
+    if (isForeignKeyViolation(e)) {
+      throw new ForbiddenException(
+        'Нельзя удалить пользователя: с ним связаны объявления, сообщения форума, чата или другие записи',
+      );
+    }
+    throw e;
+  }
+}
   // ============================================================
   // Вспомогательные методы
   // ============================================================

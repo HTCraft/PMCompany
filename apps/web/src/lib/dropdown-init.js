@@ -29,9 +29,8 @@ export function initDropdowns(root = document) {
     // Куда вставлять меню при открытии
     let placeholder = null;
 
-    el.addEventListener(
-      'click',
-      (e) => {
+    el.addEventListener('click', (e) => {
+        if (menu && menu.contains(e.target)) return;
         e.preventDefault();
         e.stopPropagation();
         dd.toggle();

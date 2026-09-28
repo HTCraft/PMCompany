@@ -282,4 +282,15 @@ export class OrganizationsController {
   getMyUnits(@CurrentUser('sub') userId: string) {
     return this.organizations.getUserUnits(userId);
   }
+
+  @Get('users/:userId/units')
+  @UseGuards(PermissionsGuard)
+  @Permissions('organizations.member.manage')
+  getUserUnits(
+    @Param('userId') targetUserId: string,
+    @CurrentUser('sub') currentUserId: string,
+  ) {
+    // Здесь можно добавить проверку, что HR смотрит только свою компанию
+    return this.organizations.getUserUnits(targetUserId);
+  }
 }
