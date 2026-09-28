@@ -101,6 +101,25 @@ const PERMISSIONS: Array<{ name: string; displayName: string }> = [
   },
   { name: 'chat.room.manage', displayName: 'Управление комнатами' },
   { name: 'chat.moderate', displayName: 'Модерация чата' },
+  // Organizations
+  { name: 'organizations.view', displayName: 'Просмотр организационной структуры' },
+  { name: 'organizations.create', displayName: 'Создание подразделений' },
+  { name: 'organizations.update', displayName: 'Редактирование подразделений' },
+  { name: 'organizations.delete', displayName: 'Удаление подразделений' },
+  { name: 'organizations.move', displayName: 'Перемещение подразделений' },
+  {
+    name: 'organizations.member.manage',
+    displayName: 'Управление составом подразделений',
+  },
+  {
+    name: 'organizations.types.manage',
+    displayName: 'Управление типами подразделений',
+  },
+  {
+    name: 'organizations.roles.manage',
+    displayName: 'Управление ролями в подразделениях',
+  },
+
 ];
 
 // ============================================================
@@ -137,6 +156,30 @@ const ROLES: Array<{
       'chat.view',
       'chat.moderate',
       'chat.message.delete.any',
+    ],
+  },
+    {
+    name: 'hr',
+    displayName: 'HR-менеджер',
+    description: 'Управление пользователями и назначение на подразделения',
+    isSystem: true,
+    permissions: [
+      'organizations.view',
+      'organizations.member.manage',
+      'users.view',
+      'users.update',
+    ],
+  },
+    {
+    name: 'moderator',
+    displayName: 'Модератор',
+    description: 'Модерация контента',
+    isSystem: true,
+    permissions: [
+      'users.view',
+      'organizations.view',   // ← добавить
+      'classifieds.view',
+      // ... остальные без изменений
     ],
   },
   {
@@ -457,7 +500,48 @@ async function main() {
   }
   console.log(`Категорий форума: ${FORUM_CATEGORIES.length}`);
 
+  // 8. Типы подразделений
+  const UNIT_TYPES = [
+    { name: 'company', displayName: 'Компания', defaultLevel: 0, position: 10, isSystem: true },
+    { name: 'department', displayName: 'Департамент', defaultLevel: 1, position: 20, isSystem: true },
+    { name: 'division', displayName: 'Подразделение', defaultLevel: 2, position: 30, isSystem: true },
+    { name: 'departmental', displayName: 'Отдел', defaultLevel: 3, position: 40, isSystem: true },
+    { name: 'team', displayName: 'Группа', defaultLevel: 4, position: 50, isSystem: true },
+    { name: 'other', displayName: 'Другое', defaultLevel: null, position: 100, isSystem: true },
+  ];
 
+  for (const t of UNIT_TYPES) {
+    await prisma.organizationUnitType.upsert({
+      where: { name: t.name },
+      create: t,
+      update: {
+        displayName: t.displayName,
+        defaultLevel: t.defaultLevel,
+        position: t.position,
+      },
+    });
+  }
+  console.log(`Типов подразделений: ${UNIT_TYPES.length}`);
+
+  // 9. Роли в подразделениях
+  const MEMBER_ROLES = [
+    { name: 'member', displayName: 'Сотрудник', position: 10, isSystem: true },
+    { name: 'manager', displayName: 'Руководитель', position: 20, isSystem: true },
+    { name: 'deputy', displayName: 'Заместитель', position: 30, isSystem: true },
+    { name: 'admin', displayName: 'Администратор', position: 40, isSystem: true },
+  ];
+
+  for (const r of MEMBER_ROLES) {
+    await prisma.organizationMemberRole.upsert({
+      where: { name: r.name },
+      create: r,
+      update: {
+        displayName: r.displayName,
+        position: r.position,
+      },
+    });
+  }
+  console.log(`Ролей в подразделениях: ${MEMBER_ROLES.length}`);
 
 
   console.log('Seeding завершён.');

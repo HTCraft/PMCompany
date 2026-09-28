@@ -48,6 +48,9 @@ model User {
   chatMessagesDeleted ChatMessage[]    @relation("ChatMessageDeletedBy")
   notifications       Notification[]
 
+  // Оргструктура
+  organizationMemberships UserOrganizationUnit[]
+
   @@map("users")
 }
 
@@ -521,4 +524,109 @@ model Notification {
   @@index([userId, isRead])
   @@index([userId, createdAt])
   @@map("notifications")
+}
+
+// ============================================================
+// Организационная структура — справочники
+// ============================================================
+
+model OrganizationUnitType {
+  id String @id @default(uuid()) @db.Uuid
+
+  name        String  @unique
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  defaultLevel Int? @map("default_level")
+
+  position Int     @default(0)
+  isActive Boolean @default(true) @map("is_active")
+  isSystem Boolean @default(false) @map("is_system")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  units OrganizationUnit[]
+
+  @@index([position])
+  @@map("organization_unit_types")
+}
+
+model OrganizationMemberRole {
+  id String @id @default(uuid()) @db.Uuid
+
+  name        String  @unique
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  position Int     @default(0)
+  isActive Boolean @default(true) @map("is_active")
+  isSystem Boolean @default(false) @map("is_system")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  members UserOrganizationUnit[]
+
+  @@index([position])
+  @@map("organization_member_roles")
+}
+
+// ============================================================
+// Организационная структура — узлы и связи
+// ============================================================
+
+model OrganizationUnit {
+  id String @id @default(uuid()) @db.Uuid
+
+  name        String
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  parentId String?            @map("parent_id") @db.Uuid
+  parent   OrganizationUnit?  @relation("OrgTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children OrganizationUnit[] @relation("OrgTree")
+
+  level Int @default(0)
+
+  companyId    String             @map("company_id") @db.Uuid
+  company      OrganizationUnit   @relation("CompanyTree", fields: [companyId], references: [id], onDelete: Restrict)
+  companyUnits OrganizationUnit[] @relation("CompanyTree")
+
+  typeId String               @map("type_id") @db.Uuid
+  type   OrganizationUnitType @relation(fields: [typeId], references: [id], onDelete: Restrict)
+
+  isActive Boolean @default(true) @map("is_active")
+  position Int     @default(0)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  members UserOrganizationUnit[]
+
+  @@index([parentId])
+  @@index([companyId])
+  @@index([level])
+  @@index([typeId])
+  @@index([isActive])
+  @@map("organization_units")
+}
+
+model UserOrganizationUnit {
+  userId String @map("user_id") @db.Uuid
+  unitId String @map("unit_id") @db.Uuid
+
+  roleId String                 @map("role_id") @db.Uuid
+  role   OrganizationMemberRole @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  user User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unit OrganizationUnit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  joinedAt DateTime @default(now()) @map("joined_at")
+
+  @@id([userId, unitId])
+  @@index([userId])
+  @@index([unitId])
+  @@index([roleId])
+  @@map("user_organization_units")
 }

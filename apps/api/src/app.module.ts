@@ -16,6 +16,7 @@ import { ChatModule } from './modules/chat/chat.module';
 import { RedisModule } from './redis/redis.module';
 import { MailModule } from './mail/mail.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { OrganizationsModule } from './modules/organizations/organizations.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     ClassifiedsModule,
     ChatModule,
     NotificationsModule,
+    OrganizationsModule,
   ],
   providers: [
     {
