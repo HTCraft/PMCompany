@@ -61,4 +61,18 @@ export class QueryTicketsDto {
   @Transform(({ value }) => value === 'true' || value === true)
   @IsBoolean()
   overdueOnly?: boolean;
+
+    @IsOptional()
+  @Transform(({ value }) => value === 'true' || value === true)
+  @IsBoolean()
+  unassigned?: boolean;
+
+  @IsOptional()
+  @Transform(({ value }) => value === 'true' || value === true)
+  @IsBoolean()
+  openOnly?: boolean;
+
+  @IsOptional()
+  @IsString()
+  statusName?: string;
 }

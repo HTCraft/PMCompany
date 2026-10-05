@@ -5,7 +5,7 @@ import {
   BadRequestException,
   Logger,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { Prisma, NotificationType } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 import { AssignTicketDto } from './dto/assign-ticket.dto';
@@ -14,7 +14,6 @@ import { ChangePriorityDto } from './dto/change-priority.dto';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { QueryTicketsDto, TicketScope } from './dto/query-tickets.dto';
 import { NotificationsService } from '../notifications/notifications.service';
-import { NotificationType } from '@prisma/client';
 
 @Injectable()
 export class TicketsService {
@@ -111,15 +110,29 @@ export class TicketsService {
     }
 
     // Фильтры
-    if (query.statusId) where.statusId = query.statusId;
     if (query.priorityId) where.priorityId = query.priorityId;
     if (query.categoryId) where.categoryId = query.categoryId;
     if (query.assigneeId) where.assigneeId = query.assigneeId;
 
+    // Фильтр «не назначены»
+    if (query.unassigned) {
+      where.assigneeId = null;
+    }
+
+    // Фильтры по статусу — собираем в один объект
+    const statusFilter: Prisma.TicketStatusWhereInput = {};
+
+    if (query.statusId) { statusFilter.id = query.statusId; }
+    if (query.statusName) { statusFilter.name = query.statusName; }
+    if (query.openOnly) { statusFilter.isFinal = false; }
+    if (Object.keys(statusFilter).length > 0) {
+      where.status = statusFilter;
+    }
+    // Только просроченные
     if (query.overdueOnly) {
       where.isResolutionOverdue = true;
     }
-
+    // Поиск
     if (query.search) {
       where.OR = [
         { title: { contains: query.search, mode: 'insensitive' } },
@@ -859,7 +872,7 @@ export class TicketsService {
     });
   }
 
-    // ============================================================
+  // ============================================================
   // Справочники для фронтенда
   // ============================================================
 
@@ -880,5 +893,278 @@ export class TicketsService {
     ]);
 
     return { statuses, priorities, categories };
+  }
+
+    // ============================================================
+  // Админские методы: справочники
+  // ============================================================
+
+  // --- Категории ---
+
+  async findAllCategories(includeInactive = false) {
+    return this.prisma.ticketCategory.findMany({
+      where: includeInactive ? {} : { isActive: true },
+      orderBy: [{ position: 'asc' }, { displayName: 'asc' }],
+      include: { _count: { select: { tickets: true } } },
+    });
+  }
+
+  async createCategory(dto: {
+    name: string;
+    displayName: string;
+    description?: string;
+    position?: number;
+    isActive?: boolean;
+  }) {
+    const existing = await this.prisma.ticketCategory.findUnique({
+      where: { name: dto.name },
+    });
+    if (existing) {
+      throw new BadRequestException(`Категория "${dto.name}" уже существует`);
+    }
+
+    return this.prisma.ticketCategory.create({
+      data: {
+        name: dto.name,
+        displayName: dto.displayName,
+        description: dto.description ?? null,
+        position: dto.position ?? 0,
+        isActive: dto.isActive ?? true,
+        isSystem: false,
+      },
+    });
+  }
+
+  async updateCategory(
+    id: string,
+    dto: {
+      displayName?: string;
+      description?: string;
+      position?: number;
+      isActive?: boolean;
+    },
+  ) {
+    const category = await this.prisma.ticketCategory.findUnique({
+      where: { id },
+    });
+    if (!category) {
+      throw new NotFoundException('Категория не найдена');
+    }
+
+    return this.prisma.ticketCategory.update({
+      where: { id },
+      data: {
+        ...(dto.displayName !== undefined && { displayName: dto.displayName }),
+        ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.position !== undefined && { position: dto.position }),
+        ...(dto.isActive !== undefined && { isActive: dto.isActive }),
+      },
+    });
+  }
+
+  async deleteCategory(id: string) {
+    const category = await this.prisma.ticketCategory.findUnique({
+      where: { id },
+      include: { _count: { select: { tickets: true } } },
+    });
+    if (!category) {
+      throw new NotFoundException('Категория не найдена');
+    }
+    if (category.isSystem) {
+      throw new ForbiddenException('Системную категорию нельзя удалить');
+    }
+    if (category._count.tickets > 0) {
+      throw new ForbiddenException(
+        `Нельзя удалить: в категории ${category._count.tickets} заявок`,
+      );
+    }
+
+    await this.prisma.ticketCategory.delete({ where: { id } });
+  }
+
+  // --- Приоритеты ---
+
+  async findAllPriorities(includeInactive = false) {
+    return this.prisma.ticketPriority.findMany({
+      where: includeInactive ? {} : { isActive: true },
+      orderBy: [{ position: 'asc' }, { displayName: 'asc' }],
+      include: { _count: { select: { tickets: true } } },
+    });
+  }
+
+  async createPriority(dto: {
+    name: string;
+    displayName: string;
+    description?: string;
+    responseHours: number;
+    resolutionHours: number;
+    color?: string;
+    position?: number;
+    isActive?: boolean;
+  }) {
+    const existing = await this.prisma.ticketPriority.findUnique({
+      where: { name: dto.name },
+    });
+    if (existing) {
+      throw new BadRequestException(`Приоритет "${dto.name}" уже существует`);
+    }
+
+    return this.prisma.ticketPriority.create({
+      data: {
+        name: dto.name,
+        displayName: dto.displayName,
+        description: dto.description ?? null,
+        responseHours: dto.responseHours,
+        resolutionHours: dto.resolutionHours,
+        color: dto.color ?? '#6c757d',
+        position: dto.position ?? 0,
+        isActive: dto.isActive ?? true,
+        isSystem: false,
+      },
+    });
+  }
+
+  async updatePriority(
+    id: string,
+    dto: {
+      displayName?: string;
+      description?: string;
+      responseHours?: number;
+      resolutionHours?: number;
+      color?: string;
+      position?: number;
+      isActive?: boolean;
+    },
+  ) {
+    const priority = await this.prisma.ticketPriority.findUnique({
+      where: { id },
+    });
+    if (!priority) {
+      throw new NotFoundException('Приоритет не найден');
+    }
+
+    return this.prisma.ticketPriority.update({
+      where: { id },
+      data: {
+        ...(dto.displayName !== undefined && { displayName: dto.displayName }),
+        ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.responseHours !== undefined && {
+          responseHours: dto.responseHours,
+        }),
+        ...(dto.resolutionHours !== undefined && {
+          resolutionHours: dto.resolutionHours,
+        }),
+        ...(dto.color !== undefined && { color: dto.color }),
+        ...(dto.position !== undefined && { position: dto.position }),
+        ...(dto.isActive !== undefined && { isActive: dto.isActive }),
+      },
+    });
+  }
+
+  async deletePriority(id: string) {
+    const priority = await this.prisma.ticketPriority.findUnique({
+      where: { id },
+      include: { _count: { select: { tickets: true } } },
+    });
+    if (!priority) {
+      throw new NotFoundException('Приоритет не найден');
+    }
+    if (priority.isSystem) {
+      throw new ForbiddenException('Системный приоритет нельзя удалить');
+    }
+    if (priority._count.tickets > 0) {
+      throw new ForbiddenException(
+        `Нельзя удалить: приоритет используется в ${priority._count.tickets} заявках`,
+      );
+    }
+
+    await this.prisma.ticketPriority.delete({ where: { id } });
+  }
+
+  // --- Статусы ---
+
+  async findAllStatuses(includeInactive = false) {
+    return this.prisma.ticketStatus.findMany({
+      where: includeInactive ? {} : { isActive: true },
+      orderBy: [{ position: 'asc' }, { displayName: 'asc' }],
+      include: { _count: { select: { tickets: true } } },
+    });
+  }
+
+  async createStatus(dto: {
+    name: string;
+    displayName: string;
+    description?: string;
+    position?: number;
+    isActive?: boolean;
+    isFinal?: boolean;
+  }) {
+    const existing = await this.prisma.ticketStatus.findUnique({
+      where: { name: dto.name },
+    });
+    if (existing) {
+      throw new BadRequestException(`Статус "${dto.name}" уже существует`);
+    }
+
+    return this.prisma.ticketStatus.create({
+      data: {
+        name: dto.name,
+        displayName: dto.displayName,
+        description: dto.description ?? null,
+        position: dto.position ?? 0,
+        isActive: dto.isActive ?? true,
+        isFinal: dto.isFinal ?? false,
+        isSystem: false,
+      },
+    });
+  }
+
+  async updateStatus(
+    id: string,
+    dto: {
+      displayName?: string;
+      description?: string;
+      position?: number;
+      isActive?: boolean;
+      isFinal?: boolean;
+    },
+  ) {
+    const status = await this.prisma.ticketStatus.findUnique({
+      where: { id },
+    });
+    if (!status) {
+      throw new NotFoundException('Статус не найден');
+    }
+
+    return this.prisma.ticketStatus.update({
+      where: { id },
+      data: {
+        ...(dto.displayName !== undefined && { displayName: dto.displayName }),
+        ...(dto.description !== undefined && { description: dto.description }),
+        ...(dto.position !== undefined && { position: dto.position }),
+        ...(dto.isActive !== undefined && { isActive: dto.isActive }),
+        ...(dto.isFinal !== undefined && { isFinal: dto.isFinal }),
+      },
+    });
+  }
+
+  async deleteStatus(id: string) {
+    const status = await this.prisma.ticketStatus.findUnique({
+      where: { id },
+      include: { _count: { select: { tickets: true } } },
+    });
+    if (!status) {
+      throw new NotFoundException('Статус не найден');
+    }
+    if (status.isSystem) {
+      throw new ForbiddenException('Системный статус нельзя удалить');
+    }
+    if (status._count.tickets > 0) {
+      throw new ForbiddenException(
+        `Нельзя удалить: статус используется в ${status._count.tickets} заявках`,
+      );
+    }
+
+    await this.prisma.ticketStatus.delete({ where: { id } });
   }
 }

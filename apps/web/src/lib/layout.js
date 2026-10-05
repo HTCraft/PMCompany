@@ -127,7 +127,7 @@ function renderHeader(title, user) {
 }
 
 function renderSidebar(activeMenu, user) {
-  const hasPermission = (p) => user?.permissions?.includes(p);
+  const hasPermission = (p) => user?.permissions?.includes(p) ?? false;
 
   const items = [
   {
@@ -158,12 +158,35 @@ function renderSidebar(activeMenu, user) {
     label: 'Чат',
     show: hasPermission('chat.view'),
   },
+    // ===== Заявки =====
+  {
+    key: 'tickets',
+    href: '/tickets.html',
+    icon: 'bi-ticket-perforated',
+    label: 'Заявки',
+    show: hasPermission('tickets.view.own'),
+  },
+  {
+    key: 'tickets-support',
+    href: '/tickets-support.html',
+    icon: 'bi-headset',
+    label: 'Панель поддержки',
+    show: hasPermission('tickets.view.all'),
+  },
   {
     key: 'profile',
     href: '/profile.html',
     icon: 'bi-person',
     label: 'Профиль',
     show: true,
+  },
+  // ===== Оргструктура =====
+  {
+    key: 'organizations',
+    href: '/admin/organizations.html',
+    icon: 'bi-diagram-3',
+    label: 'Оргструктура',
+    show: hasPermission('organizations.view'),
   },
   // ===== Админские =====
   {
@@ -201,7 +224,30 @@ function renderSidebar(activeMenu, user) {
     label: 'Комнаты чата',
     show: hasPermission('chat.room.manage'),
   },
+  // ===== Админка заявок =====
   {
+    key: 'tickets-categories',
+    href: '/admin/tickets-categories.html',
+    icon: 'bi-tags',
+    label: 'Категории заявок',
+    show: hasPermission('tickets.categories.manage'),
+  },
+  {
+    key: 'tickets-priorities',
+    href: '/admin/tickets-priorities.html',
+    icon: 'bi-flag',
+    label: 'Приоритеты заявок',
+    show: hasPermission('tickets.priorities.manage'),
+  },
+  {
+    key: 'tickets-statuses',
+    href: '/admin/tickets-statuses.html',
+    icon: 'bi-list-check',
+    label: 'Статусы заявок',
+    show: hasPermission('tickets.statuses.manage'),
+  },
+  {
+    // ===== Пользователи и RBAC =====
     key: 'users',
     href: '/admin/users.html',
     icon: 'bi-people',

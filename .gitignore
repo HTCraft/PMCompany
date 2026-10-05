@@ -13,3 +13,5 @@ PMCompany.txt
 prisma/migrations/
 apps/api/uploads/
 apps/api/prisma/migrations/
+*.zip
+docs/

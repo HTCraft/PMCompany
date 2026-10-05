@@ -14,7 +14,7 @@ import {
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { TicketsService } from './tickets.service';
 import { RbacService } from '../rbac/rbac.service';
-import { CreateTicketDto } from './dto/create-ticket.dto';
+import { CreateTicketDto,  } from './dto/create-ticket.dto';
 import { AssignTicketDto } from './dto/assign-ticket.dto';
 import { ChangeStatusDto } from './dto/change-status.dto';
 import { ChangePriorityDto } from './dto/change-priority.dto';
@@ -23,6 +23,14 @@ import { QueryTicketsDto } from './dto/query-tickets.dto';
 import { Permissions } from '../../common/decorators/permissions.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PermissionsGuard } from '../../common/guards/permissions.guard';
+import {
+  CreateTicketCategoryDto,
+  UpdateTicketCategoryDto,
+  CreateTicketPriorityDto,
+  UpdateTicketPriorityDto,
+  CreateTicketStatusDto,
+  UpdateTicketStatusDto,
+} from './dto/admin-ticket.dto';
 
 @ApiTags('Tickets')
 @ApiBearerAuth()
@@ -54,6 +62,109 @@ export class TicketsController {
   @Permissions('tickets.view.own')
   getDictionaries() {
     return this.tickets.getDictionaries();
+  }
+
+  // ============================================================
+  // Админские эндпоинты: справочники
+  // ============================================================
+
+  // --- Категории ---
+  @Get('admin/categories')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.categories.manage')
+  findAllCategories(@Query('includeInactive') includeInactive?: string) {
+    return this.tickets.findAllCategories(includeInactive === 'true');
+  }
+
+  @Post('admin/categories')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.categories.manage')
+  createCategory(@Body() dto: CreateTicketCategoryDto) {
+    return this.tickets.createCategory(dto);
+  }
+
+  @Patch('admin/categories/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.categories.manage')
+  updateCategory(
+    @Param('id') id: string,
+    @Body() dto: UpdateTicketCategoryDto,
+  ) {
+    return this.tickets.updateCategory(id, dto);
+  }
+
+  @Delete('admin/categories/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.categories.manage')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteCategory(@Param('id') id: string) {
+    await this.tickets.deleteCategory(id);
+  }
+
+  // --- Приоритеты ---
+  @Get('admin/priorities')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.priorities.manage')
+  findAllPriorities(@Query('includeInactive') includeInactive?: string) {
+    return this.tickets.findAllPriorities(includeInactive === 'true');
+  }
+
+  @Post('admin/priorities')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.priorities.manage')
+  createPriority(@Body() dto: CreateTicketPriorityDto) {
+    return this.tickets.createPriority(dto);
+  }
+
+  @Patch('admin/priorities/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.priorities.manage')
+  updatePriority(
+    @Param('id') id: string,
+    @Body() dto: UpdateTicketPriorityDto,
+  ) {
+    return this.tickets.updatePriority(id, dto);
+  }
+
+  @Delete('admin/priorities/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.priorities.manage')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deletePriority(@Param('id') id: string) {
+    await this.tickets.deletePriority(id);
+  }
+
+  // --- Статусы ---
+  @Get('admin/statuses')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.statuses.manage')
+  findAllStatuses(@Query('includeInactive') includeInactive?: string) {
+    return this.tickets.findAllStatuses(includeInactive === 'true');
+  }
+
+  @Post('admin/statuses')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.statuses.manage')
+  createStatus(@Body() dto: CreateTicketStatusDto) {
+    return this.tickets.createStatus(dto);
+  }
+
+  @Patch('admin/statuses/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.statuses.manage')
+  updateStatus(
+    @Param('id') id: string,
+    @Body() dto: UpdateTicketStatusDto,
+  ) {
+    return this.tickets.updateStatus(id, dto);
+  }
+
+  @Delete('admin/statuses/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('tickets.statuses.manage')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async deleteStatus(@Param('id') id: string) {
+    await this.tickets.deleteStatus(id);
   }
 
   @Get(':id')
