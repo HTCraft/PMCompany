@@ -3,6 +3,7 @@ import {
   NotFoundException,
   ForbiddenException,
   BadRequestException,
+  Logger,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -12,9 +13,14 @@ import { UpdateMessageDto } from './dto/update-message.dto';
 import { CreateRoomDto } from './dto/create-room.dto';
 import { UpdateRoomDto } from './dto/update-room.dto';
 import { AddRoomMemberDto } from './dto/add-room-member.dto';
+import { ChatAttachmentType } from '@prisma/client';
+import { unlink } from 'fs/promises';
+import { join } from 'path';
+import { CHAT_UPLOAD_PATHS } from './upload.config';
 
 @Injectable()
 export class ChatService {
+  private readonly logger = new Logger(ChatService.name);
   constructor(private readonly prisma: PrismaService) {}
 
   // ============================================================
@@ -169,7 +175,12 @@ export class ChatService {
               email: true,
               firstName: true,
               lastName: true,
+              avatarSmall: true,
+              avatarLarge: true,
             },
+          },
+          attachments: {
+            orderBy: { position: 'asc' },
           },
         },
       }),
@@ -177,10 +188,9 @@ export class ChatService {
     ]);
 
     // Мягко удалённые — заменяем контент, скрываем автора
-    const sanitized = items.map((m) =>
-      m.isDeleted
-        ? { ...m, content: '[Сообщение удалено]', author: null }
-        : m,
+    const sanitized = items.map((m) => m.isDeleted
+      ? { ...m, content: '[Сообщение удалено]', author: null, attachments: [] }
+      : m,
     );
 
     return {
@@ -193,43 +203,72 @@ export class ChatService {
   }
 
   async createMessage(
-    roomId: string,
-    dto: CreateMessageDto,
-    userId: string,
-  ) {
-    await this.findRoomById(roomId, userId);
+  roomId: string,
+  dto: { content?: string; attachments?: Array<{
+    filename: string;
+    originalName: string;
+    mimeType: string;
+    size: number;
+    type: ChatAttachmentType;
+    previewFilename?: string;
+  }> },
+  userId: string,
+) {
+  await this.findRoomById(roomId, userId);
 
-    const message = await this.prisma.chatMessage.create({
-      data: {
-        roomId,
-        authorId: userId,
-        content: dto.content,
-      },
-      include: {
-        author: {
-          select: {
-            id: true,
-            email: true,
-            firstName: true,
-            lastName: true,
-          },
+  const hasContent = dto.content && dto.content.trim().length > 0;
+  const hasAttachments = dto.attachments && dto.attachments.length > 0;
+
+  if (!hasContent && !hasAttachments) {
+    throw new BadRequestException(
+      'Сообщение должно содержать текст или вложение',
+    );
+  }
+
+  const message = await this.prisma.chatMessage.create({
+    data: {
+      roomId,
+      authorId: userId,
+      content: hasContent ? dto.content!.trim() : null,
+      attachments: hasAttachments
+        ? {
+            create: dto.attachments!.map((a, idx) => ({
+              filename: a.filename,
+              originalName: a.originalName,
+              mimeType: a.mimeType,
+              size: a.size,
+              type: a.type,
+              position: idx,
+            })),
+          }
+        : undefined,
+    },
+    include: {
+      author: {
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          avatarSmall: true,
+          avatarLarge: true,
         },
       },
-    });
-
-    // Обновляем lastReadAt автора
-    await this.prisma.chatRoomMember.upsert({
-      where: { roomId_userId: { roomId, userId } },
-      create: {
-        roomId,
-        userId,
-        lastReadAt: new Date(),
+      attachments: {
+        orderBy: { position: 'asc' },
       },
-      update: { lastReadAt: new Date() },
-    });
+    },
+  });
 
-    return message;
-  }
+  // Обновляем lastReadAt автора
+  await this.prisma.chatRoomMember.upsert({
+    where: { roomId_userId: { roomId, userId } },
+    create: { roomId, userId, lastReadAt: new Date() },
+    update: { lastReadAt: new Date() },
+  });
+
+  return message;
+}
 
   async updateMessage(
     messageId: string,
@@ -270,42 +309,90 @@ export class ChatService {
             email: true,
             firstName: true,
             lastName: true,
+            avatarSmall: true,
+            avatarLarge: true,
           },
+        },
+        attachments: {
+          orderBy: { position: 'asc' },
         },
       },
     });
   }
 
-  async deleteMessage(
-    messageId: string,
-    userId: string,
-    permissions: string[],
-  ) {
-    const message = await this.prisma.chatMessage.findUnique({
-      where: { id: messageId },
-    });
-    if (!message) {
-      throw new NotFoundException('Сообщение не найдено');
-    }
-    if (message.isDeleted) return message;
+async deleteMessage(
+  messageId: string,
+  userId: string,
+  permissions: string[],
+) {
+  const message = await this.prisma.chatMessage.findUnique({
+    where: { id: messageId },
+    include: { attachments: true },
+  });
 
-    const isOwn = message.authorId === userId;
-    const canDeleteAny = permissions.includes('chat.message.delete.any');
-    const canDeleteOwn = permissions.includes('chat.message.delete.own');
+  if (!message) {
+    throw new NotFoundException('Сообщение не найдено');
+  }
 
-    if (!(canDeleteAny || (isOwn && canDeleteOwn))) {
-      throw new ForbiddenException('Недостаточно прав для удаления');
-    }
+  if (message.isDeleted) return message;
 
-    return this.prisma.chatMessage.update({
-      where: { id: messageId },
-      data: {
-        isDeleted: true,
-        deletedAt: new Date(),
-        deletedById: userId,
-      },
+  const isOwn = message.authorId === userId;
+  const canDeleteAny = permissions.includes('chat.message.delete.any');
+  const canDeleteOwn = permissions.includes('chat.message.delete.own');
+
+  if (!(canDeleteAny || (isOwn && canDeleteOwn))) {
+    throw new ForbiddenException('Недостаточно прав для удаления');
+  }
+
+  // Сохраняем attachments в локальную переменную ДО обновления
+  const attachmentsToDelete = message.attachments;
+
+  const updated = await this.prisma.chatMessage.update({
+    where: { id: messageId },
+    data: {
+      isDeleted: true,
+      deletedAt: new Date(),
+      deletedById: userId,
+    },
+  });
+
+  // Удаляем файлы вложений с диска (асинхронно, не блокируем ответ)
+  if (attachmentsToDelete.length > 0) {
+    this.deleteAttachmentFiles(attachmentsToDelete).catch((e) => {
+      this.logger.error(
+        `Не удалось удалить файлы вложений: ${e instanceof Error ? e.message : e}`,
+      );
     });
   }
+
+  return updated;
+}
+
+/**
+ * Удаляет файлы вложений с диска.
+ * Записи в БД остаются (для аудита), но файлы — нет.
+ */
+private async deleteAttachmentFiles(
+  attachments: Array<{ filename: string; type: string }>,
+): Promise<void> {
+  for (const att of attachments) {
+    const dir = att.type === 'VIDEO' ? CHAT_UPLOAD_PATHS.video : CHAT_UPLOAD_PATHS.base;
+    const filePath = join(dir, att.filename);
+    await unlink(filePath).catch(() => {
+      // файл уже удалён или не существует — игнорируем
+    });
+
+    // Если видео — удаляем и превью
+    if (att.type === 'VIDEO') {
+      // Превью хранится с тем же именем, но с расширением .jpg
+      const previewName = att.filename.replace(/\.[^.]+$/, '.jpg');
+      const previewPath = join(CHAT_UPLOAD_PATHS.previews, previewName);
+      await unlink(previewPath).catch(() => {
+        // игнорируем
+      });
+    }
+  }
+}
 
   // ============================================================
   // Прочитано / непрочитано

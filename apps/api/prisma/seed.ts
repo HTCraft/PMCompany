@@ -119,6 +119,30 @@ const PERMISSIONS: Array<{ name: string; displayName: string }> = [
     name: 'organizations.roles.manage',
     displayName: 'Управление ролями в подразделениях',
   },
+    // Tickets
+  { name: 'tickets.view.own', displayName: 'Просмотр своих заявок' },
+  { name: 'tickets.create', displayName: 'Создание заявок' },
+  { name: 'tickets.comment.own', displayName: 'Комментирование своих заявок' },
+  { name: 'tickets.view.all', displayName: 'Просмотр всех заявок' },
+  { name: 'tickets.assign', displayName: 'Назначение заявок' },
+  { name: 'tickets.update.status', displayName: 'Смена статуса заявок' },
+  {
+    name: 'tickets.comment.internal',
+    displayName: 'Внутренние комментарии к заявкам',
+  },
+  { name: 'tickets.close', displayName: 'Закрытие заявок' },
+  {
+    name: 'tickets.categories.manage',
+    displayName: 'Управление категориями заявок',
+  },
+  {
+    name: 'tickets.priorities.manage',
+    displayName: 'Управление приоритетами заявок',
+  },
+  {
+    name: 'tickets.statuses.manage',
+    displayName: 'Управление статусами заявок',
+  },
 
 ];
 
@@ -171,15 +195,19 @@ const ROLES: Array<{
     ],
   },
     {
-    name: 'moderator',
-    displayName: 'Модератор',
-    description: 'Модерация контента',
+    name: 'support',
+    displayName: 'Служба поддержки',
+    description: 'Обработка заявок пользователей',
     isSystem: true,
     permissions: [
-      'users.view',
-      'organizations.view',   // ← добавить
-      'classifieds.view',
-      // ... остальные без изменений
+      'tickets.view.own',
+      'tickets.create',
+      'tickets.comment.own',
+      'tickets.view.all',
+      'tickets.assign',
+      'tickets.update.status',
+      'tickets.comment.internal',
+      'tickets.close',
     ],
   },
   {
@@ -202,6 +230,9 @@ const ROLES: Array<{
       'chat.view',
       'chat.message.create',
       'chat.message.delete.own',
+      'tickets.view.own',
+      'tickets.create',
+      'tickets.comment.own',
     ],
   },
 ];
@@ -543,6 +574,168 @@ async function main() {
   }
   console.log(`Ролей в подразделениях: ${MEMBER_ROLES.length}`);
 
+    // 10. Категории заявок
+  const TICKET_CATEGORIES = [
+    {
+      name: 'hardware',
+      displayName: 'Оборудование',
+      description: 'Компьютеры, принтеры, периферия',
+      position: 10,
+    },
+    {
+      name: 'software',
+      displayName: 'Программное обеспечение',
+      description: 'Установка, настройка, ошибки в программах',
+      position: 20,
+    },
+    {
+      name: 'network',
+      displayName: 'Сеть и связь',
+      description: 'Интернет, VPN, корпоративная сеть',
+      position: 30,
+    },
+    {
+      name: 'access',
+      displayName: 'Доступы и учётные записи',
+      description: 'Пароли, права доступа, учётные записи',
+      position: 40,
+    },
+    {
+      name: 'other',
+      displayName: 'Прочее',
+      description: 'Вопросы, не попавшие в другие категории',
+      position: 100,
+    },
+  ];
+
+  for (const c of TICKET_CATEGORIES) {
+    await prisma.ticketCategory.upsert({
+      where: { name: c.name },
+      create: { ...c, isSystem: true },
+      update: {
+        displayName: c.displayName,
+        description: c.description,
+        position: c.position,
+      },
+    });
+  }
+  console.log(`Категорий заявок: ${TICKET_CATEGORIES.length}`);
+
+  // 11. Приоритеты заявок (со SLA)
+  const TICKET_PRIORITIES = [
+    {
+      name: 'critical',
+      displayName: 'Критический',
+      description: 'Полная остановка работы, требуется срочно',
+      responseHours: 1,
+      resolutionHours: 4,
+      color: '#dc3545',
+      position: 10,
+    },
+    {
+      name: 'high',
+      displayName: 'Высокий',
+      description: 'Серьёзная проблема, мешает работе',
+      responseHours: 4,
+      resolutionHours: 24,
+      color: '#fd7e14',
+      position: 20,
+    },
+    {
+      name: 'medium',
+      displayName: 'Средний',
+      description: 'Стандартная проблема',
+      responseHours: 8,
+      resolutionHours: 48,
+      color: '#0d6efd',
+      position: 30,
+    },
+    {
+      name: 'low',
+      displayName: 'Низкий',
+      description: 'Вопрос или улучшение, не срочно',
+      responseHours: 24,
+      resolutionHours: 72,
+      color: '#6c757d',
+      position: 40,
+    },
+  ];
+
+  for (const p of TICKET_PRIORITIES) {
+    await prisma.ticketPriority.upsert({
+      where: { name: p.name },
+      create: { ...p, isSystem: true },
+      update: {
+        displayName: p.displayName,
+        description: p.description,
+        responseHours: p.responseHours,
+        resolutionHours: p.resolutionHours,
+        color: p.color,
+        position: p.position,
+      },
+    });
+  }
+  console.log(`Приоритетов заявок: ${TICKET_PRIORITIES.length}`);
+
+  // 12. Статусы заявок
+  const TICKET_STATUSES = [
+    {
+      name: 'new',
+      displayName: 'Новая',
+      description: 'Только создана, ещё не взята в работу',
+      position: 10,
+      isFinal: false,
+    },
+    {
+      name: 'in_progress',
+      displayName: 'В работе',
+      description: 'Взята в работу исполнителем',
+      position: 20,
+      isFinal: false,
+    },
+    {
+      name: 'waiting',
+      displayName: 'Ожидание',
+      description: 'Ожидание ответа от автора или внешних факторов',
+      position: 30,
+      isFinal: false,
+    },
+    {
+      name: 'resolved',
+      displayName: 'Решена',
+      description: 'Проблема решена, ожидание подтверждения',
+      position: 40,
+      isFinal: true,
+    },
+    {
+      name: 'closed',
+      displayName: 'Закрыта',
+      description: 'Заявка закрыта',
+      position: 50,
+      isFinal: true,
+    },
+    {
+      name: 'rejected',
+      displayName: 'Отклонена',
+      description: 'Заявка отклонена (необоснованная, дубликат и т.п.)',
+      position: 60,
+      isFinal: true,
+    },
+  ];
+
+  for (const s of TICKET_STATUSES) {
+    await prisma.ticketStatus.upsert({
+      where: { name: s.name },
+      create: { ...s, isSystem: true },
+      update: {
+        displayName: s.displayName,
+        description: s.description,
+        position: s.position,
+        isFinal: s.isFinal,
+      },
+    });
+  }
+  console.log(`Статусов заявок: ${TICKET_STATUSES.length}`);
 
   console.log('Seeding завершён.');
 }

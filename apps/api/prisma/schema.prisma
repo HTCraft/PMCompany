@@ -51,6 +51,15 @@ model User {
   // Оргструктура
   organizationMemberships UserOrganizationUnit[]
 
+  // Аватар
+  avatarSmall String? @map("avatar_small") // 64x64, для списков
+  avatarLarge String? @map("avatar_large") // 256x256, для профиля/чата
+
+  // Заявки
+  ticketsAuthored Ticket[]        @relation("TicketAuthor")
+  ticketsAssigned Ticket[]        @relation("TicketAssignee")
+  ticketComments  TicketComment[] @relation("TicketCommentAuthor")
+
   @@map("users")
 }
 
@@ -449,7 +458,7 @@ model ChatMessage {
   roomId   String @map("room_id") @db.Uuid
   authorId String @map("author_id") @db.Uuid
 
-  content String @db.Text
+  content String? @db.Text
 
   // Мягкое удаление
   isDeleted   Boolean   @default(false) @map("is_deleted")
@@ -464,6 +473,8 @@ model ChatMessage {
   room      ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   author    User     @relation("ChatMessageAuthor", fields: [authorId], references: [id], onDelete: Restrict)
   deletedBy User?    @relation("ChatMessageDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
+
+  attachments ChatAttachment[]
 
   @@index([roomId, createdAt])
   @@index([authorId])
@@ -629,4 +640,182 @@ model UserOrganizationUnit {
   @@index([unitId])
   @@index([roleId])
   @@map("user_organization_units")
+}
+
+// ============================================================
+// Вложения в сообщениях чата
+// ============================================================
+
+model ChatAttachment {
+  id        String @id @default(uuid()) @db.Uuid
+  messageId String @map("message_id") @db.Uuid
+
+  filename     String
+  originalName String             @map("original_name")
+  mimeType     String             @map("mime_type")
+  size         Int
+  type         ChatAttachmentType @default(FILE)
+  position     Int                @default(0)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  message ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId])
+  @@map("chat_attachments")
+}
+
+enum ChatAttachmentType {
+  IMAGE
+  VIDEO
+  FILE
+}
+
+// ============================================================
+// Заявки (Helpdesk)
+// ============================================================
+
+// ------------------------------------------------------------
+// Справочники
+// ------------------------------------------------------------
+
+model TicketCategory {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  position Int     @default(0)
+  isActive Boolean @default(true) @map("is_active")
+  isSystem Boolean @default(false) @map("is_system")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tickets Ticket[]
+
+  @@index([position])
+  @@map("ticket_categories")
+}
+
+model TicketPriority {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  // SLA в часах
+  responseHours   Int @map("response_hours")
+  resolutionHours Int @map("resolution_hours")
+
+  // UI
+  color    String @default("#6c757d")
+  position Int    @default(0)
+
+  isActive Boolean @default(true) @map("is_active")
+  isSystem Boolean @default(false) @map("is_system")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tickets Ticket[]
+
+  @@index([position])
+  @@map("ticket_priorities")
+}
+
+model TicketStatus {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique
+  displayName String  @map("display_name")
+  description String? @db.Text
+
+  position Int     @default(0)
+  isActive Boolean @default(true) @map("is_active")
+  isFinal  Boolean @default(false) @map("is_final")
+  isSystem Boolean @default(false) @map("is_system")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  tickets Ticket[]
+
+  @@index([position])
+  @@map("ticket_statuses")
+}
+
+// ------------------------------------------------------------
+// Заявки
+// ------------------------------------------------------------
+
+model Ticket {
+  id     String @id @default(uuid()) @db.Uuid
+  number Int    @unique @default(autoincrement())
+
+  title       String
+  description String @db.Text
+
+  // Связи-справочники
+  categoryId String         @map("category_id") @db.Uuid
+  category   TicketCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  priorityId String         @map("priority_id") @db.Uuid
+  priority   TicketPriority @relation(fields: [priorityId], references: [id], onDelete: Restrict)
+
+  statusId String       @map("status_id") @db.Uuid
+  status   TicketStatus @relation(fields: [statusId], references: [id], onDelete: Restrict)
+
+  // Участники
+  authorId String @map("author_id") @db.Uuid
+  author   User   @relation("TicketAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+
+  assigneeId String? @map("assignee_id") @db.Uuid
+  assignee   User?   @relation("TicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  // Временные метки
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  statusChangedAt DateTime? @map("status_changed_at")
+  closedAt        DateTime? @map("closed_at")
+  firstResponseAt DateTime? @map("first_response_at")
+
+  // SLA-дедлайны
+  responseDueAt   DateTime? @map("response_due_at")
+  resolutionDueAt DateTime? @map("resolution_due_at")
+
+  // Флаги просрочки (обновляются cron-задачей)
+  isResponseOverdue   Boolean @default(false) @map("is_response_overdue")
+  isResolutionOverdue Boolean @default(false) @map("is_resolution_overdue")
+
+  comments TicketComment[]
+
+  @@index([authorId])
+  @@index([assigneeId])
+  @@index([statusId])
+  @@index([priorityId])
+  @@index([categoryId])
+  @@index([isResolutionOverdue])
+  @@index([isResponseOverdue])
+  @@map("tickets")
+}
+
+model TicketComment {
+  id       String @id @default(uuid()) @db.Uuid
+  ticketId String @map("ticket_id") @db.Uuid
+  authorId String @map("author_id") @db.Uuid
+
+  content String @db.Text
+
+  // Внутренний комментарий — виден только SUPPORT/админам
+  isInternal Boolean @default(false) @map("is_internal")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User   @relation("TicketCommentAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([ticketId])
+  @@index([authorId])
+  @@map("ticket_comments")
 }

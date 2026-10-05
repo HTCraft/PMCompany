@@ -343,7 +343,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   private async notifyOfflineMembers(
     roomId: string,
     authorId: string,
-    message: { id: string; content: string },
+    message: { id: string; content: string | null; attachments?: unknown[] },
   ): Promise<void> {
     // 1. Получаем всех участников комнаты (явных + по группе + системных)
     const memberIds = await this.getRoomMemberIds(roomId);
@@ -370,10 +370,17 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       author?.email ||
       'Кто-то';
 
-    const shortMessage =
-      message.content.length > 120
-        ? message.content.slice(0, 120) + '…'
-        : message.content;
+    const text = message.content ?? '';
+    let shortMessage: string;
+
+    if (!text && message.attachments && message.attachments.length > 0) {
+      // Сообщение без текста, но с вложением
+      shortMessage = '[Вложение]';
+    } else if (text.length > 120) {
+      shortMessage = text.slice(0, 120) + '…';
+    } else {
+      shortMessage = text;
+    }
 
     // 6. Массово создаём уведомления
     await this.notifications.notifyUsers(offlineIds, {

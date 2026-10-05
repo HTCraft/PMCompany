@@ -4,6 +4,7 @@ import { escapeHtml } from './format.js';
 import { initThemeToggle } from './theme.js';
 import { Dropdown } from 'bootstrap';
 import { renderNotificationsBell, initNotificationsWidget  } from './notifications-widget.js';
+import { renderAvatar } from './avatar.js';
 
 /**
  * Возвращает HTML верхнего header.
@@ -89,7 +90,15 @@ function renderUserLabel() {
     [user?.firstName, user?.lastName].filter(Boolean).join(' ') ||
     user?.email ||
     'Пользователь';
-  return `<span class="d-none d-md-inline">${escapeHtml(displayName)}</span>`;
+
+  const avatar = renderAvatar(user, { size: 28, imageSize: 'small' });
+
+  return `
+    <span class="d-flex align-items-center gap-2">
+      ${avatar}
+      <span class="d-none d-md-inline">${escapeHtml(displayName)}</span>
+    </span>
+  `;
 }
 
 function renderUserMenu() {

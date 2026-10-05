@@ -5,6 +5,7 @@ import { toast, withLoading } from '../lib/ui.js';
 import { renderLayout, escapeHtml } from '../lib/layout.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { formatDate } from '../lib/format.js';
+import { renderAvatar } from '../lib/avatar.js';
 
 (async function init() {
   try {
@@ -28,6 +29,7 @@ import { formatDate } from '../lib/format.js';
     });
     bindProfileForm();
     bindAddressForm();
+    bindAvatarForm();
   } catch (e) {
     // requireAuth уже сделал редирект, здесь ничего не делаем
     console.error(e);
@@ -37,7 +39,50 @@ import { formatDate } from '../lib/format.js';
 function renderProfileContent(user, myUnits = []) {
   return `
     <div class="row g-4">
-            <div class="col-lg-8">
+      <div class="col-lg-8">
+                <!-- АВАТАР -->
+        <div class="card card-primary card-outline mb-4">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="bi bi-person-circle me-2"></i> Аватар
+            </h3>
+          </div>
+          <div class="card-body text-center">
+            <div id="avatar-container" class="mb-3">
+              ${renderAvatar(user, { size: 120, imageSize: 'large' })}
+            </div>
+
+            <input type="file" id="avatar-input" class="d-none"
+                   accept="image/jpeg,image/png,image/webp" />
+
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+              <button type="button" id="avatar-upload-btn"
+                      class="btn btn-primary btn-sm">
+                <i class="bi bi-upload me-1"></i>
+                ${user.avatarLarge ? 'Заменить' : 'Загрузить'}
+              </button>
+              ${
+                user.avatarLarge
+                  ? `
+                <button type="button" id="avatar-delete-btn"
+                        class="btn btn-outline-danger btn-sm">
+                  <i class="bi bi-trash me-1"></i> Удалить
+                </button>
+              `
+                  : ''
+              }
+            </div>
+
+            <div class="form-text mt-2">
+              JPG, PNG, WebP. До 2 МБ. Рекомендуется квадратное изображение.
+            </div>
+
+            <div id="avatar-progress" class="mt-2 d-none">
+              <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+              <span class="small text-muted ms-2">Обработка...</span>
+            </div>
+          </div>
+        </div>
         <div class="card card-primary card-outline">
           <div class="card-header">
             <h3 class="card-title">
@@ -444,5 +489,109 @@ function getUnitIcon(typeName) {
       return 'bi-people';
     default:
       return 'bi-folder';
+  }
+}
+
+function bindAvatarForm() {
+  const uploadBtn = document.getElementById('avatar-upload-btn');
+  const deleteBtn = document.getElementById('avatar-delete-btn');
+  const fileInput = document.getElementById('avatar-input');
+  const progress = document.getElementById('avatar-progress');
+
+  if (uploadBtn && fileInput) {
+    uploadBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', async () => {
+      if (!fileInput.files.length) return;
+
+      const file = fileInput.files[0];
+
+      // Клиентская валидация
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        toast('Разрешены JPG, PNG, WebP', 'error');
+        fileInput.value = '';
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        toast('Файл больше 2 МБ', 'error');
+        fileInput.value = '';
+        return;
+      }
+
+      progress?.classList.remove('d-none');
+      uploadBtn.disabled = true;
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const { apiFetch } = await import('../lib/api.js');
+        const res = await apiFetch('/users/me/avatar', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!res.ok) {
+          const text = await res.text();
+          let msg = 'Не удалось загрузить аватар';
+          try {
+            msg = JSON.parse(text).message || msg;
+          } catch {}
+          throw new Error(msg);
+        }
+
+        const data = await res.json();
+
+        // Обновляем текущего пользователя
+        const current = getCurrentUser();
+        if (current) {
+          setCurrentUser({
+            ...current,
+            avatarSmall: data.avatarSmall,
+            avatarLarge: data.avatarLarge,
+          });
+        }
+
+        toast('Аватар загружен', 'success');
+        // Перезагружаем страницу, чтобы обновить все аватары (херед, чат)
+        window.location.reload();
+      } catch (e) {
+        toast(e.message || 'Не удалось загрузить', 'error');
+      } finally {
+        progress?.classList.add('d-none');
+        uploadBtn.disabled = false;
+        fileInput.value = '';
+      }
+    });
+  }
+
+  if (deleteBtn) {
+    deleteBtn.addEventListener('click', async () => {
+      const ok = await confirmDialog({
+        title: 'Удаление аватара',
+        message: 'Удалить аватар? Вместо него будет показана заглушка с инициалами.',
+        confirmText: 'Удалить',
+        variant: 'danger',
+      });
+      if (!ok) return;
+
+      try {
+        await apiDelete('/users/me/avatar');
+
+        const current = getCurrentUser();
+        if (current) {
+          setCurrentUser({
+            ...current,
+            avatarSmall: null,
+            avatarLarge: null,
+          });
+        }
+
+        toast('Аватар удалён', 'success');
+        window.location.reload();
+      } catch (e) {
+        toast(e.message || 'Не удалось удалить', 'error');
+      }
+    });
   }
 }

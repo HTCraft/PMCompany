@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   ForbiddenException,
+  BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RbacService } from '../rbac/rbac.service';
@@ -9,6 +10,14 @@ import { UpdateProfileDto } from './dto/update-profile.dto';
 import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
 import { AddressDto } from './dto/address.dto';
 import { isForeignKeyViolation } from '../../common/utils/prisma-error.util';
+import { join } from 'path';
+import { randomUUID } from 'crypto';
+import {
+  processAvatar,
+  deleteAvatarFiles,
+} from '../../common/utils/image-processor';
+import { AVATAR_DIR_PATH } from './avatar-upload.config';
+import * as fs from 'fs/promises';
 
 @Injectable()
 export class UsersService {
@@ -251,6 +260,8 @@ export class UsersService {
       isActive: boolean;
       createdAt: Date;
       address: unknown;
+      avatarLarge: string | null;
+      avatarSmall: string | null;
     },
     roles: string[],
     permissions: string[],
@@ -268,6 +279,8 @@ export class UsersService {
       address: user.address,
       roles,
       permissions,
+      avatarSmall: user.avatarSmall,
+      avatarLarge: user.avatarLarge,
     };
   }
 
@@ -281,6 +294,114 @@ export class UsersService {
       building: dto.building || null,
       structure: dto.structure || null,
       apartment: dto.apartment || null,
+    };
+  }
+
+    // ============================================================
+  // Аватар
+  // ============================================================
+
+  /**
+   * Загружает и обрабатывает аватар пользователя.
+   * Создаёт два размера: 64x64 и 256x256 в WebP.
+   * Исходный файл удаляется после обработки.
+   */
+  async uploadAvatar(
+    userId: string,
+    file: { path: string; filename: string; originalname: string },
+  ) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+    if (!user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+
+    // Обрабатываем — создаём 2 размера, удаляем исходник
+    const baseName = randomUUID();
+    let files;
+
+    try {
+      files = await processAvatar(file.path, AVATAR_DIR_PATH, baseName);
+    } catch (e) {
+      throw new BadRequestException(
+        e instanceof Error ? e.message : 'Не удалось обработать изображение',
+      );
+    }
+
+    // Если у пользователя был старый аватар — удаляем файлы с диска
+    if (user.avatarSmall || user.avatarLarge) {
+      await deleteAvatarFiles(AVATAR_DIR_PATH, {
+        small: user.avatarSmall,
+        large: user.avatarLarge,
+      });
+    }
+
+    // Обновляем запись
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        avatarSmall: files.small,
+        avatarLarge: files.large,
+      },
+      select: {
+        id: true,
+        email: true,
+        avatarSmall: true,
+        avatarLarge: true,
+      },
+    });
+  }
+
+  /**
+   * Удаляет аватар пользователя.
+   */
+  async deleteAvatar(userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+    if (!user) {
+      throw new NotFoundException('Пользователь не найден');
+    }
+
+    if (!user.avatarSmall && !user.avatarLarge) {
+      // Нечего удалять — молча возвращаем OK
+      return { ok: true };
+    }
+
+    // Удаляем файлы с диска
+    await deleteAvatarFiles(AVATAR_DIR_PATH, {
+      small: user.avatarSmall,
+      large: user.avatarLarge,
+    });
+
+    // Обнуляем поля в БД
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        avatarSmall: null,
+        avatarLarge: null,
+      },
+    });
+
+    return { ok: true };
+  }
+
+  /**
+   * Возвращает URL-ы аватара для отдачи на фронтенд.
+   * Используется в других местах для добавления к ответам.
+   */
+  buildAvatarUrls(user: {
+    avatarSmall?: string | null;
+    avatarLarge?: string | null;
+  }) {
+    return {
+      avatarSmallUrl: user.avatarSmall
+        ? `/uploads/avatars/${user.avatarSmall}`
+        : null,
+      avatarLargeUrl: user.avatarLarge
+        ? `/uploads/avatars/${user.avatarLarge}`
+        : null,
     };
   }
 }

@@ -10,6 +10,9 @@ import {
   Post,
   Query,
   UseGuards,
+  UploadedFile,
+  UseInterceptors,
+  BadRequestException,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { ChatService } from './chat.service';
@@ -23,6 +26,16 @@ import { AddRoomMemberDto } from './dto/add-room-member.dto';
 import { Permissions } from '../../common/decorators/permissions.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { PermissionsGuard } from '../../common/guards/permissions.guard';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiConsumes } from '@nestjs/swagger';
+import {
+  chatImageMulterOptions,
+  chatVideoMulterOptions,
+  detectAttachmentType,
+} from './upload.config';
+import { processVideo } from '../../common/utils/video-processor';
+import { join } from 'path';
+import { ChatGateway } from './chat.gateway';
 
 @ApiTags('Chat')
 @ApiBearerAuth()
@@ -31,6 +44,7 @@ export class ChatController {
   constructor(
     private readonly chat: ChatService,
     private readonly rbac: RbacService,
+    private readonly gateway: ChatGateway,
   ) {}
 
   // ============================================================
@@ -177,5 +191,112 @@ export class ChatController {
     @Param('userId') userId: string,
   ) {
     await this.chat.removeRoomMember(roomId, userId);
+  }
+
+    /**
+   * Загрузка изображения в чат.
+   */
+  @Post('rooms/:id/messages/upload-image')
+  @UseGuards(PermissionsGuard)
+  @Permissions('chat.message.create')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', chatImageMulterOptions))
+  async uploadImage(
+  @Param('id') roomId: string,
+  @UploadedFile() file: Express.Multer.File,
+  @Body('content') content: string | undefined,
+  @CurrentUser('sub') userId: string,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Файл не загружен');
+    }
+
+    const message = await this.chat.createMessage(
+      roomId,
+      {
+        content: content?.trim() || undefined,
+        attachments: [
+          {
+            filename: file.filename,
+            originalName: file.originalname,
+            mimeType: file.mimetype,
+            size: file.size,
+            type: 'IMAGE',
+          },
+        ],
+      },
+      userId,
+    );
+
+    // Broadcast всем в комнате
+    this.gateway.emitToRoom(roomId, 'message:new', {
+      roomId,
+      message,
+    });
+
+    return message;
+  }
+
+  /**
+   * Загрузка видео в чат.
+   * После загрузки генерируется превью через ffmpeg.
+   */
+  @Post('rooms/:id/messages/upload-video')
+  @UseGuards(PermissionsGuard)
+  @Permissions('chat.message.create')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', chatVideoMulterOptions))
+  async uploadVideo(
+  @Param('id') roomId: string,
+  @UploadedFile() file: Express.Multer.File,
+  @Body('content') content: string | undefined,
+  @CurrentUser('sub') userId: string,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Файл не загружен');
+    }
+
+    // Генерируем превью и проверяем длительность
+    const previewName = file.filename.replace(/\.[^.]+$/, '.jpg');
+    const previewPath = join(
+      process.cwd(),
+      'uploads',
+      'chat',
+      'previews',
+      previewName,
+    );
+
+    try {
+      await processVideo(file.path, previewPath, previewName);
+    } catch (e) {
+      throw new BadRequestException(
+        e instanceof Error ? e.message : 'Не удалось обработать видео',
+      );
+    }
+
+    const message = await this.chat.createMessage(
+      roomId,
+      {
+        content: content?.trim() || undefined,
+        attachments: [
+          {
+            filename: file.filename,
+            originalName: file.originalname,
+            mimeType: file.mimetype,
+            size: file.size,
+            type: 'VIDEO',
+          },
+        ],
+      },
+      userId,
+    );
+
+    // Broadcast всем в комнате
+    this.gateway.emitToRoom(roomId, 'message:new', {
+      roomId,
+      message,
+    });
+
+    return message;
   }
 }

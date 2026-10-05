@@ -7,8 +7,12 @@ import {
   HttpStatus,
   Param,
   Patch,
+  Post,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
+  BadRequestException,
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { UsersService } from './users.service';
@@ -18,6 +22,9 @@ import { AddressDto } from './dto/address.dto';
 import { PermissionsGuard } from '../../common/guards/permissions.guard';
 import { Permissions } from '../../common/decorators/permissions.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiConsumes } from '@nestjs/swagger';
+import { avatarMulterOptions } from './avatar-upload.config';
 
 @ApiTags('Users')
 @ApiBearerAuth()
@@ -40,6 +47,40 @@ export class UsersController {
     @Body() dto: UpdateProfileDto,
   ) {
     return this.users.updateMyProfile(userId, dto);
+  }
+
+    // ============================================================
+  // Аватар
+  // ============================================================
+
+  @Post('me/avatar')
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('file', avatarMulterOptions))
+  async uploadAvatar(
+    @UploadedFile() file: Express.Multer.File,
+    @CurrentUser('sub') userId: string,
+  ) {
+    if (!file) {
+      throw new BadRequestException('Файл не загружен');
+    }
+
+    const result = await this.users.uploadAvatar(userId, file);
+
+    return {
+      ...result,
+      avatarSmallUrl: result.avatarSmall
+        ? `/uploads/avatars/${result.avatarSmall}`
+        : null,
+      avatarLargeUrl: result.avatarLarge
+        ? `/uploads/avatars/${result.avatarLarge}`
+        : null,
+    };
+  }
+
+  @Delete('me/avatar')
+  @HttpCode(HttpStatus.OK)
+  async deleteAvatar(@CurrentUser('sub') userId: string) {
+    return this.users.deleteAvatar(userId);
   }
 
   @Get('me/address')

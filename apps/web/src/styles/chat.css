@@ -1,0 +1,7 @@
+#messages-container.drag-over {
+  outline: 2px dashed var(--bs-primary);
+  outline-offset: -8px;
+  background-color: rgba(var(--bs-primary-rgb), 0.05);
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}

@@ -1,4 +1,4 @@
-import { apiGet, apiPatch, apiDelete } from '../lib/api.js';
+import { apiGet, apiPatch, apiDelete, apiPost } from '../lib/api.js';
 import { requireAuth } from '../lib/guard.js';
 import { getCurrentUser } from '../lib/auth.js';
 import { renderLayout, escapeHtml } from '../lib/layout.js';
@@ -16,6 +16,8 @@ import {
   formatRelative,
   formatDateTime,
 } from '../lib/format.js';
+import { Modal } from 'bootstrap';
+import { renderAvatar } from '../lib/avatar.js';
 
 const state = {
   rooms: [],
@@ -215,7 +217,7 @@ async function selectRoom(roomId) {
   // Помечаем прочитанным
   try {
     await apiGet(`/chat/rooms/${roomId}`); // проверка доступа
-    await apiPatch(`/chat/rooms/${roomId}/read`, {});
+    await apiPost(`/chat/rooms/${roomId}/read`, {});
   } catch (e) {
     // игнорируем
   }
@@ -297,27 +299,62 @@ function renderChatArea() {
     <div class="px-3 py-1 text-muted small" id="typing-indicator"
          style="min-height: 24px;"></div>
 
-    <!-- Форма отправки -->
+        <!-- Форма отправки -->
     <div class="p-3 border-top">
       <form id="message-form">
         <div class="input-group">
+          <div class="dropdown">
+            <button type="button" class="btn btn-outline-secondary"
+                    data-bs-toggle="dropdown" data-bs-strategy="fixed"
+                    title="Прикрепить файл">
+              <i class="bi bi-paperclip"></i>
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <button type="button" class="dropdown-item" id="attach-image-btn">
+                  <i class="bi bi-image me-2"></i> Изображение
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item" id="attach-video-btn">
+                  <i class="bi bi-camera-video me-2"></i> Видео
+                </button>
+              </li>
+            </ul>
+          </div>
+
           <textarea class="form-control" id="message-input"
                     rows="1" placeholder="Введите сообщение..."
                     maxlength="4000"
-                    style="resize: none; overflow-y: hidden;"
-                    required></textarea>
+                    style="resize: none; overflow-y: hidden;"></textarea>
+
           <button type="submit" id="send-btn" class="btn btn-primary">
             <i class="bi bi-send"></i>
           </button>
         </div>
         <div class="form-text">
-          Enter — отправить, Shift+Enter — новая строка.
+          Enter — отправить, Shift+Enter — новая строка. Файлы можно перетаскивать в чат.
+        </div>
+
+        <!-- Скрытые input-ы для выбора файлов -->
+        <input type="file" id="file-image-input"
+               accept="image/jpeg,image/png,image/webp,image/gif" class="d-none" />
+        <input type="file" id="file-video-input"
+               accept="video/*" class="d-none" />
+
+        <!-- Прогресс загрузки -->
+        <div id="upload-progress" class="mt-2 d-none">
+          <div class="d-flex align-items-center gap-2">
+            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            <span class="small text-muted" id="upload-progress-label">Загрузка...</span>
+          </div>
         </div>
       </form>
     </div>
   `;
 
   bindChatArea();
+  initDropdowns(container);
   renderMessages();
 }
 
@@ -341,6 +378,7 @@ function bindChatArea() {
     }
   });
 
+  // Отправка текстового сообщения
   form.addEventListener(
     'submit',
     withLoading(sendBtn, async (e) => {
@@ -350,7 +388,6 @@ function bindChatArea() {
 
       try {
         if (socket?.connected) {
-          // Отправка через WebSocket
           const res = await emit('message:send', {
             roomId: state.currentRoomId,
             content,
@@ -362,7 +399,6 @@ function bindChatArea() {
             throw new Error('Не удалось отправить');
           }
         } else {
-          // Фолбэк — REST
           const { apiPost } = await import('../lib/api.js');
           await apiPost(`/chat/rooms/${state.currentRoomId}/messages`, {
             content,
@@ -376,6 +412,32 @@ function bindChatArea() {
       }
     }),
   );
+
+  // Кнопки прикрепления
+  const attachImageBtn = document.getElementById('attach-image-btn');
+  const attachVideoBtn = document.getElementById('attach-video-btn');
+  const imageInput = document.getElementById('file-image-input');
+  const videoInput = document.getElementById('file-video-input');
+
+  attachImageBtn?.addEventListener('click', () => imageInput.click());
+  attachVideoBtn?.addEventListener('click', () => videoInput.click());
+
+  imageInput?.addEventListener('change', () => {
+    if (imageInput.files.length) {
+      handleFileUpload(imageInput.files[0]);
+      imageInput.value = '';
+    }
+  });
+
+  videoInput?.addEventListener('change', () => {
+    if (videoInput.files.length) {
+      handleFileUpload(videoInput.files[0]);
+      videoInput.value = '';
+    }
+  });
+
+  // Drag-n-drop на область чата
+  bindDragAndDrop();
 }
 
 // ============================================================
@@ -397,17 +459,10 @@ function renderMessage(message, currentUserId) {
 
   return `
     <div class="d-flex mb-3 ${isOwn ? 'flex-row-reverse' : ''}"
-         data-message-id="${message.id}">
-      <div class="flex-shrink-0 me-2 ${isOwn ? 'ms-2 me-0' : ''}">
-        <div class="badge ${isOwn ? 'text-bg-primary' : 'text-bg-secondary'} rounded-circle d-flex align-items-center justify-content-center"
-             style="width: 36px; height: 36px; font-size: 14px; position: relative;">
-          ${escapeHtml(avatarLetter)}
-          ${
-            !isDeleted && isOnline
-              ? '<span class="position-absolute bg-success rounded-circle border border-white" style="width: 10px; height: 10px; bottom: -1px; right: -1px;"></span>'
-              : ''
-          }
-        </div>
+      data-message-id="${message.id}">
+      <div class="flex-shrink-0 me-2 ${isOwn ? 'ms-2 me-0' : ''}" style="position: relative;">
+        ${renderAvatar(message.author || { email: 'x' }, { size: 36, imageSize: 'small', bgClass: isOwn ? 'text-bg-primary' : 'text-bg-secondary' })}
+        ${isOnline ? '<span class="position-absolute bg-success rounded-circle border border-white" style="width: 10px; height: 10px; bottom: 0; right: 8px;"></span>' : ''}
       </div>
       <div class="flex-grow-1 min-width-0" style="max-width: 75%;">
         <div class="small text-muted mb-1 ${isOwn ? 'text-end' : ''}">
@@ -415,16 +470,23 @@ function renderMessage(message, currentUserId) {
           <span class="ms-2">${formatRelative(message.createdAt)}</span>
           ${message.editedAt ? '<span class="ms-1 fst-italic">(изменено)</span>' : ''}
         </div>
-        ${
+                ${
           isEditing
             ? renderEditForm(message)
             : `
           <div class="p-2 rounded ${isOwn ? 'bg-primary text-white' : 'bg-body-secondary'}">
-            <div style="white-space: pre-wrap; word-wrap: break-word;">${
+            ${
+              !isDeleted && message.attachments && message.attachments.length > 0
+                ? `<div class="mb-2">${message.attachments.map((a) => renderAttachment(a, isOwn)).join('')}</div>`
+                : ''
+            }
+            ${
               isDeleted
-                ? '<em>[Сообщение удалено]</em>'
-                : escapeHtml(message.content)
-            }</div>
+                ? '<div><em>[Сообщение удалено]</em></div>'
+                : message.content
+                  ? `<div style="white-space: pre-wrap; word-wrap: break-word;">${escapeHtml(message.content)}</div>`
+                  : ''
+            }
           </div>
         `
         }
@@ -485,6 +547,7 @@ function renderMessages() {
   `;
 
   bindMessageActions();
+  bindAttachmentImages();
 
   const loadMoreBtn = document.getElementById('load-more-btn');
   if (loadMoreBtn) {
@@ -499,6 +562,144 @@ function renderMessages() {
     const newScrollHeight = container.scrollHeight;
     container.scrollTop = newScrollHeight - oldScrollHeight + container.scrollTop;
   }
+}
+
+/**
+ * Рендерит одно вложение — изображение или видео.
+ */
+function renderAttachment(att, isOwn) {
+  const url = getAttachmentUrl(att);
+
+  if (att.type === 'IMAGE') {
+    return `
+      <div class="mb-2">
+        <img src="${url}"
+             alt="${escapeHtml(att.originalName)}"
+             class="img-fluid rounded cursor-pointer"
+             style="max-width: 320px; max-height: 320px; object-fit: cover; cursor: zoom-in;"
+             data-attachment-image="${url}"
+             loading="lazy" />
+      </div>
+    `;
+  }
+
+  if (att.type === 'VIDEO') {
+    const previewUrl = getPreviewUrl(att);
+    return `
+      <div class="mb-2">
+        <video controls
+               preload="metadata"
+               poster="${previewUrl || ''}"
+               class="rounded"
+               style="max-width: 400px; max-height: 320px; background: #000;">
+          <source src="${url}" type="${escapeHtml(att.mimeType)}" />
+          Ваш браузер не поддерживает видео.
+        </video>
+        <div class="small mt-1 ${isOwn ? 'text-white-50' : 'text-muted'}">
+          <i class="bi bi-camera-video me-1"></i>
+          ${escapeHtml(att.originalName)} · ${formatFileSize(att.size)}
+        </div>
+      </div>
+    `;
+  }
+
+  // Прочие файлы — ссылка на скачивание
+  return `
+    <div class="mb-2">
+      <a href="${url}" target="_blank" rel="noopener"
+         class="${isOwn ? 'text-white' : ''} text-decoration-none">
+        <i class="bi bi-paperclip me-1"></i>
+        ${escapeHtml(att.originalName)}
+      </a>
+      <span class="small ${isOwn ? 'text-white-50' : 'text-muted'}">
+        (${formatFileSize(att.size)})
+      </span>
+    </div>
+  `;
+}
+
+/**
+ * Открывает изображение в лайтбоксе (модальное окно).
+ */
+function openImageLightbox(url) {
+  let modalEl = document.getElementById('image-lightbox');
+
+  if (!modalEl) {
+    modalEl = document.createElement('div');
+    modalEl.id = 'image-lightbox';
+    modalEl.className = 'modal fade';
+    modalEl.tabIndex = -1;
+    modalEl.innerHTML = `
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-dark">
+          <div class="modal-header border-0">
+            <button type="button" class="btn-close btn-close-white ms-auto"
+                    data-bs-dismiss="modal" aria-label="Закрыть"></button>
+          </div>
+          <div class="modal-body text-center p-0">
+            <img id="image-lightbox-img" src="" alt=""
+                 style="max-width: 100%; max-height: 80vh;" />
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modalEl);
+
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) {
+        Modal.getInstance(modalEl)?.hide();
+      }
+    });
+  }
+
+  document.getElementById('image-lightbox-img').src = url;
+
+  // Создаём инстанс модалки один раз, потом показываем
+  let instance = Modal.getInstance(modalEl);
+  if (!instance) {
+    instance = new Modal(modalEl);
+  }
+  instance.show();
+}
+
+/**
+ * Привязывает клик по изображениям к лайтбоксу.
+ * Вызывается после рендера сообщений.
+ */
+function bindAttachmentImages() {
+  document.querySelectorAll('[data-attachment-image]').forEach((img) => {
+    img.addEventListener('click', () => {
+      openImageLightbox(img.dataset.attachmentImage);
+    });
+  });
+}
+
+/**
+ * URL вложения — файл отдаётся через /uploads/chat/...
+ */
+function getAttachmentUrl(att) {
+  if (att.type === 'VIDEO') {
+    return `/uploads/chat/video/${att.filename}`;
+  }
+  return `/uploads/chat/${att.filename}`;
+}
+
+/**
+ * URL превью для видео — то же имя, но с расширением .jpg.
+ */
+function getPreviewUrl(att) {
+  if (att.type !== 'VIDEO') return null;
+  const baseName = att.filename.replace(/\.[^.]+$/, '.jpg');
+  return `/uploads/chat/previews/${baseName}`;
+}
+
+/**
+ * Форматирует размер файла.
+ */
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} Б`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} КБ`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} МБ`;
 }
 
 /**
@@ -861,4 +1062,106 @@ function updateOnlineStatus(userId, roomId) {
   renderMembersPanel();
   const counter = document.getElementById('online-count');
   if (counter) counter.textContent = state.onlineUserIds.size;
+}
+
+// ============================================================
+// Загрузка вложений
+// ============================================================
+
+async function handleFileUpload(file) {
+  if (!state.currentRoomId) {
+    toast('Выберите комнату', 'error');
+    return;
+  }
+
+  const chat = await import('../lib/chat-socket.js');
+  const kind = chat.detectFileKind(file);
+
+  if (!kind) {
+    toast('Неподдерживаемый тип файла', 'error');
+    return;
+  }
+
+  const validation = chat.validateFile(file, kind);
+  if (!validation.ok) {
+    toast(validation.error, 'error');
+    return;
+  }
+
+  // Показываем прогресс
+  const progressEl = document.getElementById('upload-progress');
+  const progressLabel = document.getElementById('upload-progress-label');
+  progressEl?.classList.remove('d-none');
+  if (progressLabel) {
+    progressLabel.textContent = `Загрузка ${kind === 'video' ? 'видео' : 'изображения'} (${formatFileSize(file.size)})...`;
+  }
+
+  try {
+    const content = document.getElementById('message-input')?.value.trim() || '';
+
+    if (kind === 'image') {
+      await chat.uploadImage(state.currentRoomId, file, content);
+    } else {
+      await chat.uploadVideo(state.currentRoomId, file, content);
+    }
+
+    // Очищаем поле ввода (если был текст-подпись)
+    const input = document.getElementById('message-input');
+    if (input) {
+      input.value = '';
+      input.style.height = 'auto';
+    }
+
+    // Сообщение придёт через WebSocket — не добавляем локально
+  } catch (e) {
+    toast(e.message || 'Не удалось загрузить файл', 'error');
+  } finally {
+    progressEl?.classList.add('d-none');
+  }
+}
+
+function bindDragAndDrop() {
+  const container = document.getElementById('messages-container');
+  if (!container) return;
+
+  let dragCounter = 0;
+
+  container.addEventListener('dragenter', (e) => {
+    e.preventDefault();
+    dragCounter++;
+    container.classList.add('drag-over');
+  });
+
+  container.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    dragCounter--;
+    if (dragCounter <= 0) {
+      dragCounter = 0;
+      container.classList.remove('drag-over');
+    }
+  });
+
+  container.addEventListener('dragover', (e) => {
+    console.log('[dragover] target:', e.target.tagName, e.target.className);
+    e.preventDefault();
+  });
+
+  container.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragCounter = 0;
+    container.classList.remove('drag-over');
+
+    const files = Array.from(e.dataTransfer.files);
+    if (!files.length) return;
+
+    if (!state.currentRoomId) {
+      toast('Сначала выберите комнату', 'error');
+      return;
+    }
+
+    // Загружаем по одному (можно расширить до batch)
+    for (const file of files) {
+      handleFileUpload(file);
+    }
+  });
 }

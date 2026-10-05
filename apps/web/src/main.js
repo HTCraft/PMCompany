@@ -13,5 +13,8 @@ import './styles/markdown.css';
 // Theme
 import { initTheme, initThemeToggle } from './lib/theme.js';
 
+// Chat
+import './styles/chat.css';
+
 initTheme();
 document.addEventListener('DOMContentLoaded', initThemeToggle);
