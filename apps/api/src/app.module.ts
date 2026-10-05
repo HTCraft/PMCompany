@@ -17,9 +17,12 @@ import { RedisModule } from './redis/redis.module';
 import { MailModule } from './mail/mail.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { OrganizationsModule } from './modules/organizations/organizations.module';
+import { TicketsModule } from './modules/tickets/tickets.module';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
@@ -45,6 +48,7 @@ import { OrganizationsModule } from './modules/organizations/organizations.modul
     ChatModule,
     NotificationsModule,
     OrganizationsModule,
+    TicketsModule,
   ],
   providers: [
     {
