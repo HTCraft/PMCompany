@@ -12,6 +12,7 @@
     "admin-lte": "^4.0.0-rc4",
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.5.1",
     "dompurify": "^3.4.15",
     "marked": "^18.0.13",
     "socket.io-client": "^4.8.3"

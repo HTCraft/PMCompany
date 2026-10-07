@@ -13,7 +13,8 @@
     "web:build": "npm run build --workspace=apps/web",
     "db:migrate": "npm run prisma:migrate --workspace=apps/api",
     "db:generate": "npm run prisma:generate --workspace=apps/api",
-    "lint": "npm run lint --workspaces --if-present"
+    "lint": "npm run lint --workspaces --if-present",
+    "dev": "concurrently -n api,web -c blue,green --kill-others \"npm:api:dev\" \"npm:web:dev\""
   },
   "engines": {
     "node": ">=22.0.0",

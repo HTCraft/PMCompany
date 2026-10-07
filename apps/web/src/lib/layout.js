@@ -128,6 +128,8 @@ function renderHeader(title, user) {
 
 function renderSidebar(activeMenu, user) {
   const hasPermission = (p) => user?.permissions?.includes(p) ?? false;
+  const hasAnyPermission = (permissions) =>
+    permissions.some((p) => user?.permissions?.includes(p) ?? false);
 
   const items = [
   {
@@ -223,6 +225,19 @@ function renderSidebar(activeMenu, user) {
     icon: 'bi-chat-square-text',
     label: 'Комнаты чата',
     show: hasPermission('chat.room.manage'),
+  },
+   // ===== Дашборд — первым в админской группе =====
+  {
+    key: 'dashboard',
+    href: '/admin/dashboard.html',
+    icon: 'bi-speedometer2',
+    label: 'Дашборд',
+    show: hasAnyPermission([
+      'users.view',
+      'tickets.view.all',
+      'classifieds.moderate',
+      'organizations.view',
+    ]),
   },
   // ===== Админка заявок =====
   {
