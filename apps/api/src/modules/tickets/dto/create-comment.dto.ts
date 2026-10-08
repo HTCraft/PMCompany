@@ -1,16 +1,17 @@
-import { IsString, IsOptional, IsBoolean, MinLength, MaxLength } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsOptional, IsString, Length } from 'class-validator';
 
 export class CreateCommentDto {
+  @ApiProperty()
   @IsString()
-  @MinLength(1)
-  @MaxLength(20000)
+  @Length(1, 10000)
   content: string;
 
-  /**
-   * Внутренний комментарий — виден только SUPPORT и админам.
-   * Только они могут создавать внутренние комментарии.
-   */
-  @IsOptional()
+  @ApiPropertyOptional({
+    default: false,
+    description: 'Внутренний комментарий — виден только SUPPORT/админам',
+  })
   @IsBoolean()
+  @IsOptional()
   isInternal?: boolean;
 }

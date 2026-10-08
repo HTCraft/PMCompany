@@ -1,23 +1,20 @@
-import {
-  IsOptional,
-  IsString,
-  IsBoolean,
-  MinLength,
-  MaxLength,
-} from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsOptional, IsString, Length } from 'class-validator';
 
 export class UpdateTopicDto {
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsString()
-  @MinLength(1)
-  @MaxLength(200)
+  @Length(3, 200)
+  @IsOptional()
   title?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'Только для модераторов' })
   @IsBoolean()
+  @IsOptional()
   isPinned?: boolean;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'Только для модераторов' })
   @IsBoolean()
+  @IsOptional()
   isLocked?: boolean;
 }

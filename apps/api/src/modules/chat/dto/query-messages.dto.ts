@@ -1,25 +1,12 @@
-import { IsOptional, IsInt, Min, Max, IsString } from 'class-validator';
-import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsUUID } from 'class-validator';
+import { PaginationQueryDto } from '../../../common/dto/pagination-query.dto';
 
-export class QueryMessagesDto {
+export class QueryMessagesDto extends PaginationQueryDto {
+  @ApiPropertyOptional({
+    description: 'Курсор: вернуть сообщения, созданные раньше указанного ID',
+  })
+  @IsUUID()
   @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  page?: number = 1;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100)
-  limit?: number = 50;
-
-  /**
-   * ID сообщения, до которого нужно загрузить историю (для «подгрузки вверх»).
-   * Если указан, возвращаются сообщения старше указанного.
-   */
-  @IsOptional()
-  @IsString()
   beforeId?: string;
 }

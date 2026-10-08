@@ -1,44 +1,36 @@
-import {
-  IsString,
-  IsOptional,
-  IsInt,
-  IsBoolean,
-  MinLength,
-  MaxLength,
-  Matches,
-  Min,
-} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsInt, IsOptional, IsString, Length, Min } from 'class-validator';
 
 export class CreateUnitTypeDto {
+  @ApiProperty({ example: 'department' })
   @IsString()
-  @MinLength(2)
-  @MaxLength(50)
-  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    message: 'Имя может содержать только строчные латинские буквы, цифры и дефисы',
-  })
+  @Length(2, 100)
   name: string;
 
+  @ApiProperty({ example: 'Отдел' })
   @IsString()
-  @MinLength(1)
-  @MaxLength(100)
+  @Length(2, 100)
   displayName: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsString()
-  @MaxLength(500)
+  @IsOptional()
   description?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'Уровень по умолчанию' })
   @IsInt()
   @Min(0)
-  defaultLevel?: number | null;
+  @IsOptional()
+  defaultLevel?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: 0 })
   @IsInt()
   @Min(0)
+  @IsOptional()
   position?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: true })
   @IsBoolean()
+  @IsOptional()
   isActive?: boolean;
 }

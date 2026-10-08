@@ -1,42 +1,55 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import {
+  IsBoolean,
+  IsDateString,
+  IsEmail,
   IsOptional,
   IsString,
-  IsBoolean,
-  IsEmail,
-  IsDateString,
-  MaxLength,
+  Length,
+  Matches,
 } from 'class-validator';
 
 export class AdminUpdateUserDto {
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsEmail()
+  @IsOptional()
   email?: string;
 
+  @ApiPropertyOptional()
+  @Matches(/^\+?[0-9]{10,15}$/)
   @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  firstName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  middleName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  lastName?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(20)
   phoneNumber?: string;
 
+  @ApiPropertyOptional()
+  @IsString()
+  @Length(2, 50)
   @IsOptional()
+  firstName?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @Length(2, 50)
+  @IsOptional()
+  lastName?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @Length(2, 50)
+  @IsOptional()
+  middleName?: string;
+
+  @ApiPropertyOptional({ format: 'date' })
   @IsDateString()
+  @IsOptional()
   dateOfBirth?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsBoolean()
+  @IsOptional()
   isActive?: boolean;
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsString({ each: true })
+  roleIds?: string[];
 }

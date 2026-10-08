@@ -1,24 +1,22 @@
-import {
-  IsString,
-  IsUUID,
-  MinLength,
-  MaxLength,
-} from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, IsUUID, Length, MaxLength } from 'class-validator';
 
 export class CreateTicketDto {
+  @ApiProperty({ example: 'Не работает принтер в бухгалтерии' })
   @IsString()
-  @MinLength(3)
-  @MaxLength(200)
+  @Length(3, 200)
   title: string;
 
+  @ApiProperty({ example: 'Подробное описание проблемы…' })
   @IsString()
-  @MinLength(10)
-  @MaxLength(20000)
+  @Length(10, 10000)
   description: string;
 
+  @ApiProperty({ description: 'ID категории (TicketCategory.id)' })
   @IsUUID()
   categoryId: string;
 
+  @ApiProperty({ description: 'ID приоритета (TicketPriority.id)' })
   @IsUUID()
   priorityId: string;
 }

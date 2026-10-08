@@ -1,11 +1,17 @@
-import { IsUUID, IsOptional, IsEnum } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { ChatMemberRole } from '@prisma/client';
+import { IsEnum, IsOptional, IsUUID } from 'class-validator';
 
 export class AddRoomMemberDto {
+  @ApiProperty()
   @IsUUID()
   userId: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({
+    enum: ChatMemberRole,
+    default: ChatMemberRole.MEMBER,
+  })
   @IsEnum(ChatMemberRole)
+  @IsOptional()
   role?: ChatMemberRole;
 }

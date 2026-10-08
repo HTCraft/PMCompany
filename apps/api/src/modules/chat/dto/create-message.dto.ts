@@ -1,8 +1,13 @@
-import { IsString, MinLength, MaxLength } from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateMessageDto {
+  @ApiPropertyOptional({
+    description:
+      'Текст сообщения. Может отсутствовать, если есть вложения (вложения обрабатываются контроллером)',
+  })
   @IsString()
-  @MinLength(1)
-  @MaxLength(4000)
-  content: string;
+  @MaxLength(5000)
+  @IsOptional()
+  content?: string;
 }

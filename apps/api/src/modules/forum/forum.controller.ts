@@ -14,8 +14,8 @@ import {
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { ForumService } from './forum.service';
 import { RbacService } from '../rbac/rbac.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CreateForumCategoryDto } from './dto/create-category.dto';
+import { UpdateForumCategoryDto } from './dto/update-category.dto';
 import { CreateTopicDto } from './dto/create-topic.dto';
 import { UpdateTopicDto } from './dto/update-topic.dto';
 import { CreatePostDto } from './dto/create-post.dto';
@@ -67,7 +67,7 @@ export class ForumController {
   @Post('admin/categories')
   @UseGuards(PermissionsGuard)
   @Permissions('forum.moderate')
-  createCategory(@Body() dto: CreateCategoryDto) {
+  createCategory(@Body() dto: CreateForumCategoryDto) {
     return this.forum.createCategory(dto);
   }
 
@@ -75,7 +75,7 @@ export class ForumController {
   @Patch('admin/categories/:id')
   @UseGuards(PermissionsGuard)
   @Permissions('forum.moderate')
-  updateCategory(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
+  updateCategory(@Param('id') id: string, @Body() dto: UpdateForumCategoryDto) {
     return this.forum.updateCategory(id, dto);
   }
 
@@ -128,6 +128,8 @@ export class ForumController {
 
   @ApiBearerAuth()
   @Patch('topics/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('forum.view')
   async updateTopic(
     @Param('id') id: string,
     @Body() dto: UpdateTopicDto,
@@ -139,6 +141,8 @@ export class ForumController {
 
   @ApiBearerAuth()
   @Delete('topics/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('forum.view')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteTopic(
     @Param('id') id: string,
@@ -179,6 +183,8 @@ export class ForumController {
 
   @ApiBearerAuth()
   @Patch('posts/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('forum.view')
   async updatePost(
     @Param('id') id: string,
     @Body() dto: UpdatePostDto,
@@ -190,6 +196,8 @@ export class ForumController {
 
   @ApiBearerAuth()
   @Delete('posts/:id')
+  @UseGuards(PermissionsGuard)
+  @Permissions('forum.view')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deletePost(
     @Param('id') id: string,

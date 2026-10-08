@@ -1,8 +1,4 @@
-import { IsString, MinLength, MaxLength } from 'class-validator';
+import { PartialType } from '@nestjs/swagger';
+import { CreatePostDto } from './create-post.dto';
 
-export class UpdatePostDto {
-  @IsString()
-  @MinLength(1)
-  @MaxLength(50000)
-  content: string;
-}
+export class UpdatePostDto extends PartialType(CreatePostDto) {}

@@ -1,37 +1,31 @@
-import {
-  IsString,
-  IsOptional,
-  IsBoolean,
-  IsUUID,
-  MinLength,
-  MaxLength,
-  Matches,
-} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsOptional, IsString, IsUUID, Length } from 'class-validator';
 
 export class CreateRoomDto {
+  @ApiProperty({ example: 'general-chat' })
   @IsString()
-  @MinLength(2)
-  @MaxLength(50)
-  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    message: 'Имя может содержать только строчные латинские буквы, цифры и дефисы',
-  })
+  @Length(2, 100)
   name: string;
 
+  @ApiProperty({ example: 'Общий чат' })
   @IsString()
-  @MinLength(1)
-  @MaxLength(100)
+  @Length(2, 100)
   displayName: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsString()
-  @MaxLength(500)
+  @IsOptional()
   description?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({
+    description: 'ID группы пользователей. Комната будет привязана к группе',
+  })
   @IsUUID()
+  @IsOptional()
   groupId?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: true })
   @IsBoolean()
+  @IsOptional()
   isActive?: boolean;
 }

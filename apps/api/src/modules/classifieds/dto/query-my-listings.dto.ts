@@ -1,22 +1,11 @@
-import { IsOptional, IsEnum, IsInt, Min, Max } from 'class-validator';
-import { Type } from 'class-transformer';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ListingStatus } from '@prisma/client';
+import { IsEnum, IsOptional } from 'class-validator';
+import { PaginationQueryDto } from '../../../common/dto/pagination-query.dto';
 
-export class QueryMyListingsDto {
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  page?: number = 1;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100)
-  limit?: number = 20;
-
-  @IsOptional()
+export class QueryMyListingsDto extends PaginationQueryDto {
+  @ApiPropertyOptional({ enum: ListingStatus })
   @IsEnum(ListingStatus)
+  @IsOptional()
   status?: ListingStatus;
 }

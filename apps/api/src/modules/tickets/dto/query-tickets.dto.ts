@@ -1,78 +1,70 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
-  IsOptional,
+  IsBoolean,
   IsEnum,
-  IsInt,
-  Min,
-  Max,
+  IsOptional,
   IsString,
   IsUUID,
-  IsBoolean,
 } from 'class-validator';
-import { Type, Transform } from 'class-transformer';
+import { PaginationQueryDto } from '../../../common/dto/pagination-query.dto';
 
 export enum TicketScope {
-  /** Только мои (как автора) */
   MY = 'my',
-  /** Назначенные на меня (для SUPPORT) */
   ASSIGNED = 'assigned',
-  /** Все (для SUPPORT и админов) */
   ALL = 'all',
 }
 
-export class QueryTicketsDto {
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  page?: number = 1;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100)
-  limit?: number = 20;
-
-  @IsOptional()
+export class QueryTicketsDto extends PaginationQueryDto {
+  @ApiPropertyOptional({
+    enum: TicketScope,
+    default: TicketScope.MY,
+    description: 'Область видимости заявок',
+  })
   @IsEnum(TicketScope)
+  @IsOptional()
   scope?: TicketScope = TicketScope.MY;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'ID приоритета' })
   @IsUUID()
-  statusId?: string;
-
   @IsOptional()
-  @IsUUID()
   priorityId?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'ID категории' })
   @IsUUID()
+  @IsOptional()
   categoryId?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'ID исполнителя' })
   @IsUUID()
+  @IsOptional()
   assigneeId?: string;
 
-  @IsOptional()
-  @IsString()
-  search?: string;
-
-  @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
+  @ApiPropertyOptional({ description: 'Только неназначенные заявки' })
+  @Type(() => Boolean)
   @IsBoolean()
-  overdueOnly?: boolean;
-
-    @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
-  @IsBoolean()
+  @IsOptional()
   unassigned?: boolean;
 
+  @ApiPropertyOptional({ description: 'ID статуса' })
+  @IsUUID()
   @IsOptional()
-  @Transform(({ value }) => value === 'true' || value === true)
+  statusId?: string;
+
+  @ApiPropertyOptional({ description: 'Машинное имя статуса (напр. new, in_progress)' })
+  @IsString()
+  @IsOptional()
+  statusName?: string;
+
+  @ApiPropertyOptional({ description: 'Только незакрытые заявки' })
+  @Type(() => Boolean)
   @IsBoolean()
+  @IsOptional()
   openOnly?: boolean;
 
+  @ApiPropertyOptional({ description: 'Только просроченные по решению' })
+  @Type(() => Boolean)
+  @IsBoolean()
   @IsOptional()
-  @IsString()
-  statusName?: string;
+  overdueOnly?: boolean;
 }

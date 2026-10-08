@@ -1,39 +1,41 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
-  IsString,
-  IsOptional,
-  IsInt,
   IsBoolean,
-  MinLength,
-  MaxLength,
+  IsInt,
+  IsOptional,
+  IsString,
+  Length,
   Matches,
   Min,
 } from 'class-validator';
 
-export class CreateCategoryDto {
+export class CreateListingCategoryDto {
+  @ApiProperty({ example: 'nedvizhimost' })
   @IsString()
-  @MinLength(2)
-  @MaxLength(100)
-  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    message: 'Slug может содержать только строчные латинские буквы, цифры и дефисы',
+  @Length(2, 100)
+  @Matches(/^[a-z0-9-]+$/, {
+    message: 'slug может содержать только строчные латинские буквы, цифры и дефис',
   })
   slug: string;
 
+  @ApiProperty({ example: 'Недвижимость' })
   @IsString()
-  @MinLength(1)
-  @MaxLength(200)
+  @Length(2, 200)
   title: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsString()
-  @MaxLength(1000)
+  @IsOptional()
   description?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: 0 })
   @IsInt()
   @Min(0)
+  @IsOptional()
   position?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: true })
   @IsBoolean()
+  @IsOptional()
   isActive?: boolean;
 }

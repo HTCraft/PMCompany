@@ -1,55 +1,57 @@
-import {
-  IsString,
-  IsOptional,
-  IsNumber,
-  IsEmail,
-  Min,
-  Max,
-  MinLength,
-  MaxLength,
-  IsIn,
-  IsUUID
-} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
+import {
+  IsEmail,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Length,
+  Matches,
+  Min,
+} from 'class-validator';
 
 export class CreateListingDto {
-   @IsUUID()
-  categoryId: string;
-
+  @ApiProperty({ example: 'Продам 2-комнатную квартиру' })
   @IsString()
-  @MinLength(1)
-  @MaxLength(200)
+  @Length(3, 200)
   title: string;
 
+  @ApiProperty()
   @IsString()
-  @MinLength(1)
-  @MaxLength(50000)
+  @Length(10, 20000)
   description: string;
 
-  @IsOptional()
+  @ApiProperty({ description: 'ID категории (ListingCategory.id)' })
+  @IsUUID()
+  categoryId: string;
+
+  @ApiPropertyOptional({ description: 'Цена. Если не указана — null' })
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(0)
-  @Max(9999999999.99)
+  @IsOptional()
   price?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: 'RUB', example: 'RUB' })
   @IsString()
-  @IsIn(['RUB', 'USD', 'EUR'])
+  @Length(3, 3)
+  @IsOptional()
   currency?: string;
 
+  @ApiPropertyOptional()
+  @Matches(/^\+?[0-9]{10,15}$/, { message: 'Некорректный номер телефона' })
   @IsOptional()
-  @IsString()
-  @MaxLength(30)
   contactPhone?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsEmail()
-  @MaxLength(200)
+  @IsOptional()
   contactEmail?: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ example: 'Москва, р-н Арбат' })
   @IsString()
-  @MaxLength(300)
+  @Length(1, 200)
+  @IsOptional()
   location?: string;
 }

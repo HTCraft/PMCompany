@@ -17,8 +17,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiBearerAuth, ApiConsumes } from '@nestjs/swagger';
 import { ClassifiedsService } from './classifieds.service';
 import { RbacService } from '../rbac/rbac.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CreateListingCategoryDto } from './dto/create-category.dto';
+import { UpdateListingCategoryDto } from './dto/update-category.dto';
 import { CreateListingDto } from './dto/create-listing.dto';
 import { UpdateListingDto } from './dto/update-listing.dto';
 import { ModerateListingDto } from './dto/moderate-listing.dto';
@@ -71,7 +71,7 @@ export class ClassifiedsController {
   @Post('admin/categories')
   @UseGuards(PermissionsGuard)
   @Permissions('classifieds.moderate')
-  createCategory(@Body() dto: CreateCategoryDto) {
+  createCategory(@Body() dto: CreateListingCategoryDto) {
     return this.classifieds.createCategory(dto);
   }
 
@@ -79,7 +79,7 @@ export class ClassifiedsController {
   @Patch('admin/categories/:id')
   @UseGuards(PermissionsGuard)
   @Permissions('classifieds.moderate')
-  updateCategory(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
+  updateCategory(@Param('id') id: string, @Body() dto: UpdateListingCategoryDto) {
     return this.classifieds.updateCategory(id, dto);
   }
 

@@ -7,8 +7,8 @@ import {
 } from '@nestjs/common';
 import { ListingStatus, NotificationType, Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CreateListingCategoryDto } from './dto/create-category.dto';
+import { UpdateListingCategoryDto } from './dto/update-category.dto';
 import { CreateListingDto } from './dto/create-listing.dto';
 import { UpdateListingDto } from './dto/update-listing.dto';
 import { ModerateListingDto } from './dto/moderate-listing.dto';
@@ -73,7 +73,7 @@ export class ClassifiedsService {
     return category;
   }
 
-  async createCategory(dto: CreateCategoryDto) {
+  async createCategory(dto: CreateListingCategoryDto) {
     const existing = await this.prisma.listingCategory.findUnique({
       where: { slug: dto.slug },
     });
@@ -94,7 +94,7 @@ export class ClassifiedsService {
     });
   }
 
-  async updateCategory(id: string, dto: UpdateCategoryDto) {
+  async updateCategory(id: string, dto: UpdateListingCategoryDto) {
     const category = await this.prisma.listingCategory.findUnique({
       where: { id },
     });

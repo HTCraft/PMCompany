@@ -1,54 +1,50 @@
-import {
-  IsOptional,
-  IsEnum,
-  IsInt,
-  Min,
-  Max,
-  IsString,
-  IsNumber,
-} from 'class-validator';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
+import {
+  IsEnum,
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 import { ListingStatus } from '@prisma/client';
+import { PaginationQueryDto } from '../../../common/dto/pagination-query.dto';
 
-export class QueryListingsDto {
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  page?: number = 1;
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100)
-  limit?: number = 20;
-
-  @IsOptional()
-  @IsEnum(ListingStatus)
-  status?: ListingStatus;
-
-  @IsOptional()
+export class QueryListingsDto extends PaginationQueryDto {
+  @ApiPropertyOptional({ description: 'Slug категории' })
   @IsString()
+  @IsOptional()
   categorySlug?: string;
 
-  @IsOptional()
-  @IsString()
-  search?: string;
-
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'Минимальная цена' })
   @Type(() => Number)
-  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsNumber()
   @Min(0)
+  @IsOptional()
   priceMin?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'Максимальная цена' })
   @Type(() => Number)
-  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsNumber()
   @Min(0)
+  @IsOptional()
   priceMax?: number;
 
+  @ApiPropertyOptional({
+    enum: ['newest', 'oldest', 'price_asc', 'price_desc', 'popular'],
+    default: 'newest',
+    description: 'Сортировка',
+  })
+  @IsIn(['newest', 'oldest', 'price_asc', 'price_desc', 'popular'])
   @IsOptional()
-  @IsString()
   sort?: 'newest' | 'oldest' | 'price_asc' | 'price_desc' | 'popular';
+
+  @ApiPropertyOptional({
+    enum: ListingStatus,
+    description: 'Только для админского findAllAdmin',
+  })
+  @IsEnum(ListingStatus)
+  @IsOptional()
+  status?: ListingStatus;
 }

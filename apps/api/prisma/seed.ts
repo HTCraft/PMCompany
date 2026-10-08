@@ -496,6 +496,126 @@ async function main() {
   }
   console.log(`Администратор добавлен в ${systemRooms.length} системных комнат`);
 
+    // ============================================================
+  // HR-аккаунт
+  // ============================================================
+  const hrEmail = 'hr@example.com';
+  const hrPassword = 'ChangeMe123!';
+
+  const existingHr = await prisma.user.findUnique({
+    where: { email: hrEmail },
+  });
+
+  if (!existingHr) {
+    const passwordHash = await bcrypt.hash(hrPassword, 10);
+
+    const hrUser = await prisma.user.create({
+      data: {
+        email: hrEmail,
+        passwordHash,
+        firstName: 'HR Менеджер',
+      },
+    });
+
+    // Назначаем роль hr
+    const hrRole = await prisma.role.findUnique({ where: { name: 'hr' } });
+    if (hrRole) {
+      await prisma.userRole.create({
+        data: { userId: hrUser.id, roleId: hrRole.id },
+      });
+    }
+
+    // Дополнительно назначаем базовую роль user
+    const userRoleForHr = await prisma.role.findUnique({
+      where: { name: 'user' },
+    });
+    if (userRoleForHr) {
+      await prisma.userRole.create({
+        data: { userId: hrUser.id, roleId: userRoleForHr.id },
+      });
+    }
+
+    // Добавляем в группу everyone
+    const everyoneGroup = await prisma.group.findUnique({
+      where: { name: 'everyone' },
+    });
+    if (everyoneGroup) {
+      await prisma.groupMember.create({
+        data: {
+          userId: hrUser.id,
+          groupId: everyoneGroup.id,
+          role: GroupMemberRole.MEMBER,
+        },
+      });
+    }
+
+    console.log(`HR-аккаунт создан: ${hrEmail}`);
+    console.log(`Пароль: ${hrPassword}`);
+  } else {
+    console.log(`HR-аккаунт уже существует: ${hrEmail}`);
+  }
+
+  // ============================================================
+  // SUPPORT-аккаунт
+  // ============================================================
+  const supportEmail = 'support@example.com';
+  const supportPassword = 'ChangeMe123!';
+
+  const existingSupport = await prisma.user.findUnique({
+    where: { email: supportEmail },
+  });
+
+  if (!existingSupport) {
+    const passwordHash = await bcrypt.hash(supportPassword, 10);
+
+    const supportUser = await prisma.user.create({
+      data: {
+        email: supportEmail,
+        passwordHash,
+        firstName: 'Служба поддержки',
+      },
+    });
+
+    // Назначаем роль support
+    const supportRole = await prisma.role.findUnique({
+      where: { name: 'support' },
+    });
+    if (supportRole) {
+      await prisma.userRole.create({
+        data: { userId: supportUser.id, roleId: supportRole.id },
+      });
+    }
+
+    // Дополнительно назначаем базовую роль user
+    const userRoleForSupport = await prisma.role.findUnique({
+      where: { name: 'user' },
+    });
+    if (userRoleForSupport) {
+      await prisma.userRole.create({
+        data: { userId: supportUser.id, roleId: userRoleForSupport.id },
+      });
+    }
+
+    // Добавляем в группу everyone
+    const everyoneGroup = await prisma.group.findUnique({
+      where: { name: 'everyone' },
+    });
+    if (everyoneGroup) {
+      await prisma.groupMember.create({
+        data: {
+          userId: supportUser.id,
+          groupId: everyoneGroup.id,
+          role: GroupMemberRole.MEMBER,
+        },
+      });
+    }
+
+    console.log(`SUPPORT-аккаунт создан: ${supportEmail}`);
+    console.log(`Пароль: ${supportPassword}`);
+  } else {
+    console.log(`SUPPORT-аккаунт уже существует: ${supportEmail}`);
+  }
+
     // 5. Стартовые категории форума
   const FORUM_CATEGORIES = [
     {

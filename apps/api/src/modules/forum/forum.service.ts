@@ -7,8 +7,8 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RbacService } from '../rbac/rbac.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { CreateForumCategoryDto } from './dto/create-category.dto';
+import { UpdateForumCategoryDto } from './dto/update-category.dto';
 import { CreateTopicDto } from './dto/create-topic.dto';
 import { UpdateTopicDto } from './dto/update-topic.dto';
 import { CreatePostDto } from './dto/create-post.dto';
@@ -66,7 +66,7 @@ export class ForumService {
     return category;
   }
 
-  async createCategory(dto: CreateCategoryDto) {
+  async createCategory(dto: CreateForumCategoryDto) {
     const existing = await this.prisma.forumCategory.findUnique({
       where: { slug: dto.slug },
     });
@@ -85,7 +85,7 @@ export class ForumService {
     });
   }
 
-  async updateCategory(id: string, dto: UpdateCategoryDto) {
+  async updateCategory(id: string, dto: UpdateForumCategoryDto) {
     const category = await this.prisma.forumCategory.findUnique({
       where: { id },
     });

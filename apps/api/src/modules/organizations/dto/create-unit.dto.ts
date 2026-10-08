@@ -1,51 +1,43 @@
-import {
-  IsString,
-  IsOptional,
-  IsUUID,
-  IsInt,
-  IsBoolean,
-  MinLength,
-  MaxLength,
-  Matches,
-  Min,
-} from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsBoolean, IsInt, IsOptional, IsString, IsUUID, Length, Min } from 'class-validator';
 
 export class CreateUnitDto {
+  @ApiProperty({ example: 'sales-dept' })
   @IsString()
-  @MinLength(2)
-  @MaxLength(100)
-  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
-    message: 'Имя может содержать только строчные латинские буквы, цифры и дефисы',
-  })
+  @Length(2, 100)
   name: string;
 
+  @ApiProperty({ example: 'Отдел продаж' })
   @IsString()
-  @MinLength(1)
-  @MaxLength(200)
+  @Length(2, 200)
   displayName: string;
 
-  @IsOptional()
+  @ApiPropertyOptional()
   @IsString()
-  @MaxLength(2000)
+  @IsOptional()
   description?: string;
 
-  /**
-   * Родительский узел. NULL — корень (компания).
-   * Для дочерних узлов — обязательно указать.
-   */
-  @IsOptional()
+  @ApiPropertyOptional({ description: 'ID родительского подразделения' })
   @IsUUID()
+  @IsOptional()
   parentId?: string;
 
+  @ApiProperty({ description: 'ID компании (корневого узла)' })
+  @IsUUID()
+  companyId: string;
+
+  @ApiProperty({ description: 'ID типа подразделения' })
   @IsUUID()
   typeId: string;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: 0 })
   @IsInt()
   @Min(0)
+  @IsOptional()
   position?: number;
 
-  @IsOptional()
+  @ApiPropertyOptional({ default: true })
   @IsBoolean()
+  @IsOptional()
   isActive?: boolean;
 }

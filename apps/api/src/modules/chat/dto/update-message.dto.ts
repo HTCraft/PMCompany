@@ -1,8 +1,9 @@
-import { IsString, MinLength, MaxLength } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, Length } from 'class-validator';
 
 export class UpdateMessageDto {
+  @ApiProperty()
   @IsString()
-  @MinLength(1)
-  @MaxLength(4000)
+  @Length(1, 5000)
   content: string;
 }
