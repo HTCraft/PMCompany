@@ -377,6 +377,10 @@ model Listing {
   @@index([authorId])
   @@index([status])
   @@index([publishedAt])
+  @@index([status, publishedAt])
+  @@index([status, createdAt])
+  @@index([authorId, createdAt])
+  @@index([status, price])
   @@map("listings")
 }
 
@@ -796,6 +800,10 @@ model Ticket {
   @@index([categoryId])
   @@index([isResolutionOverdue])
   @@index([isResponseOverdue])
+  @@index([createdAt])
+  @@index([statusId, createdAt])
+  @@index([authorId, createdAt])
+  @@index([assigneeId, createdAt])
   @@map("tickets")
 }
 

@@ -1,11 +1,13 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+
+const bootstrapLogger = new Logger('Bootstrap');
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -87,12 +89,14 @@ async function bootstrap() {
       },
       customSiteTitle: 'PMCompany API Docs',
     });
-  console.log('Swagger initialized OK');
+
+  bootstrapLogger.log('Swagger initialized');
 
   const port = config.get<number>('port', 3500);
   await app.listen(port);
 
-  console.log(`API запущен на http://localhost:${port}/api`);
+  bootstrapLogger.log(`API запущен на http://localhost:${port}/api`);
+  bootstrapLogger.log(`Swagger: http://localhost:${port}/api/docs`);
 }
 
 bootstrap();

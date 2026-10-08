@@ -133,4 +133,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
     return userIds.filter((_, idx) => results[idx]?.[1] === 1);
   }
+
+  async ping(): Promise<string> {
+    return this.client.ping();
+  }
 }
