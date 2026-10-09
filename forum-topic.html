@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <title>Тема — Проект</title>
+</head>
+<body class="layout-fixed bg-body-tertiary">
+ <div id="main-nav"></div>
+  <main class="container py-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb" id="breadcrumbs">
+        <li class="breadcrumb-item"><a href="/forum.html">Форум</a></li>
+      </ol>
+    </nav>
+
+    <div id="topic-header"></div>
+
+    <div id="posts-container">
+      <div class="text-center text-muted py-5">
+        <div class="spinner-border" role="status"></div>
+      </div>
+    </div>
+
+    <div id="reply-container" class="mt-4"></div>
+  </main>
+
+  <footer class="border-top py-3 mt-5">
+    <div class="container text-center text-muted small">
+      &copy; 2026 Проект.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/forum-topic.js"></script>
+</body>
+</html>

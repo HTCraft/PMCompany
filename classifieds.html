@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <title>Доска объявлений — Проект</title>
+</head>
+<body class="layout-fixed bg-body-tertiary">
+  <div id="main-nav"></div>
+
+  <main class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0">Доска объявлений</h1>
+      <a href="/my-listings-edit.html" id="new-listing-btn"
+         class="btn btn-primary" style="display: none;">
+        <i class="bi bi-plus-lg me-1"></i> Подать объявление
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <!-- Фильтры -->
+      <div class="col-lg-3">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0">
+              <i class="bi bi-funnel me-2"></i> Фильтры
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label for="search-input" class="form-label">Поиск</label>
+              <input type="search" id="search-input" class="form-control"
+                     placeholder="Название или описание" />
+            </div>
+
+            <div class="mb-3">
+              <label for="category-filter" class="form-label">Категория</label>
+              <select id="category-filter" class="form-select">
+                <option value="">Все категории</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Цена, ₽</label>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="number" id="price-min" class="form-control form-control-sm"
+                         placeholder="от" min="0" />
+                </div>
+                <div class="col-6">
+                  <input type="number" id="price-max" class="form-control form-control-sm"
+                         placeholder="до" min="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="sort-filter" class="form-label">Сортировка</label>
+              <select id="sort-filter" class="form-select">
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала старые</option>
+                <option value="price_asc">Цена: по возрастанию</option>
+                <option value="price_desc">Цена: по убыванию</option>
+                <option value="popular">Популярные</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-filters-btn"
+                    class="btn btn-outline-secondary w-100">
+              <i class="bi bi-x-lg me-1"></i> Сбросить
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Список объявлений -->
+      <div class="col-lg-9">
+        <div id="results-info" class="text-muted small mb-2"></div>
+        <div id="listings-container">
+          <div class="text-center text-muted py-5">
+            <div class="spinner-border" role="status"></div>
+            <p class="mt-2 mb-0">Загрузка объявлений...</p>
+          </div>
+        </div>
+        <div id="pagination-container" class="mt-4"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top py-3 mt-5">
+    <div class="container text-center text-muted small">
+      &copy; 2026 Проект.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/classifieds.js"></script>
+</body>
+</html>
