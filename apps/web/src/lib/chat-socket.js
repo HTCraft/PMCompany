@@ -16,7 +16,9 @@ export function connectChatSocket() {
     throw new Error('Нет access-токена для подключения к чату');
   }
 
-  socket = io('/chat', {
+  const SOCKET_URL = (import.meta.env.VITE_API_URL || '').replace(/\/api$/, '');
+
+  socket = io(`${SOCKET_URL}/chat`, {
     path: '/socket.io',
     transports: ['websocket', 'polling'],
     auth: { token },

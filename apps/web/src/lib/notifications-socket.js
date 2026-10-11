@@ -16,7 +16,9 @@ export function connectNotificationsSocket() {
     throw new Error('Нет access-токена для подключения к уведомлениям');
   }
 
-  socket = io('/notifications', {
+  const SOCKET_URL = (import.meta.env.VITE_API_URL || '').replace(/\/api$/, '');
+
+  socket = io(`${SOCKET_URL}/notifications`, {
     path: '/socket.io',
     transports: ['websocket', 'polling'],
     auth: { token },
