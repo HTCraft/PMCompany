@@ -31,7 +31,9 @@ interface AuthenticatedSocket extends Socket {
 @WebSocketGateway({
   namespace: '/chat',
   cors: {
-    origin: ['http://localhost:5173'],
+    origin: process.env.CORS_ORIGIN?.split(',').map((s) => s.trim()) ?? [
+      'http://localhost:5173',
+    ],
     credentials: true,
   },
 })
