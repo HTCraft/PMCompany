@@ -10,22 +10,11 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 @Module({
   imports: [
     PassportModule,
-    // JwtModule.registerAsync({
-    //   imports: [ConfigModule],
-    //   inject: [ConfigService],
-    //   useFactory: (config: ConfigService) => ({
-    //     secret: config.get<string>('jwt.accessSecret'),
-    //     signOptions: {
-    //       expiresIn: config.get<string>('jwt.accessExpiresIn') ?? '15m',
-    //     },
-    //   }),
-    // }),
     JwtModule.registerAsync({
     imports: [ConfigModule],
     inject: [ConfigService],
     useFactory: (config: ConfigService): JwtModuleOptions => ({
-      //secret: config.get<string>('jwt.accessSecret'),
-      secret: 'e593fac5356109587249d71d7efd49b880a79d861c50d5ac21776f34aeffac4d',
+      secret: config.get<string>('jwt.accessSecret'),
       signOptions: {
         expiresIn: (config.get<string>('jwt.accessExpiresIn') ??
           '15m') as SignOptions['expiresIn'],

@@ -1,11 +1,33 @@
+const nodeEnv = process.env.NODE_ENV ?? 'development';
+const isProd = nodeEnv === 'production';
+
+// Обязательные переменные. Если чего-то нет — падаем сразу,
+// чтобы не ловить undefined в рантайме (особенно на Render).
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value || !value.trim()) {
+    throw new Error(
+      `[config] Обязательная переменная окружения ${name} не задана. ` +
+        `Локально — в .env, на Render — в Environment сервиса.`,
+    );
+  }
+  return value;
+}
+
 export default () => ({
+  nodeEnv,
+  isProd,
+
   port: parseInt(process.env.PORT ?? '3500', 10),
 
+  // CORS: список origin через запятую. Dev-дефолт — Vite.
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+
+  // Базовый URL фронтенда (для ссылок в письмах, редиректов).
   appUrl: process.env.APP_URL ?? 'http://localhost:5173',
 
   database: {
-    url: process.env.DATABASE_URL,
+    url: required('DATABASE_URL'),
   },
 
   redis: {
@@ -14,10 +36,20 @@ export default () => ({
   },
 
   jwt: {
-    accessSecret: process.env.JWT_ACCESS_SECRET,
+    accessSecret: required('JWT_ACCESS_SECRET'),
     accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m',
-    refreshSecret: process.env.JWT_REFRESH_SECRET,
+    refreshSecret: required('JWT_REFRESH_SECRET'),
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
+  },
+
+  cookie: {
+    name: process.env.COOKIE_NAME ?? 'pmc_refresh',
+    secure:
+      (process.env.COOKIE_SECURE ?? (isProd ? 'true' : 'false')) === 'true',
+    sameSite: (process.env.COOKIE_SAME_SITE ??
+      (isProd ? 'none' : 'lax')) as 'lax' | 'strict' | 'none',
+    domain: process.env.COOKIE_DOMAIN || undefined,
+    path: process.env.COOKIE_PATH ?? '/api/auth',
   },
 
   smtp: {

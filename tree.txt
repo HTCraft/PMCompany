@@ -1,0 +1,3388 @@
+Структура папок
+Серийный номер тома: 52CF-EBD5
+C:.
++---apps
+|   +---api
+|   |   +---dist
+|   |   |   +---common
+|   |   |   |   +---decorators
+|   |   |   |   +---dto
+|   |   |   |   +---filters
+|   |   |   |   +---guards
+|   |   |   |   \---utils
+|   |   |   +---config
+|   |   |   +---mail
+|   |   |   +---modules
+|   |   |   |   +---auth
+|   |   |   |   |   +---dto
+|   |   |   |   |   +---guards
+|   |   |   |   |   +---strategies
+|   |   |   |   |   \---types
+|   |   |   |   +---chat
+|   |   |   |   |   \---dto
+|   |   |   |   +---classifieds
+|   |   |   |   |   \---dto
+|   |   |   |   +---dashboard
+|   |   |   |   |   \---dto
+|   |   |   |   +---forum
+|   |   |   |   |   \---dto
+|   |   |   |   +---health
+|   |   |   |   +---notifications
+|   |   |   |   |   \---dto
+|   |   |   |   +---organizations
+|   |   |   |   |   \---dto
+|   |   |   |   +---pages
+|   |   |   |   |   \---dto
+|   |   |   |   +---rbac
+|   |   |   |   |   \---dto
+|   |   |   |   +---tickets
+|   |   |   |   |   \---dto
+|   |   |   |   \---users
+|   |   |   |       \---dto
+|   |   |   +---prisma
+|   |   |   \---redis
+|   |   +---node_modules
+|   |   |   +---.bin
+|   |   |   +---.cache
+|   |   |   |   +---jiti
+|   |   |   |   \---prisma
+|   |   |   |       \---master
+|   |   |   |           \---c2990dca591cba766e3b7ef5d9e8a84796e47ab7
+|   |   |   |               \---windows
+|   |   |   \---dotenv
+|   |   |       \---dist
+|   |   +---prisma
+|   |   |   \---migrations
+|   |   |       +---20260920094433_init
+|   |   |       +---20260921070959_add_pages
+|   |   |       +---20260921095824_add_forum
+|   |   |       +---20260921134342_add_classifieds
+|   |   |       +---20260922154450_add_chat
+|   |   |       +---20260923143239_add_notification_type
+|   |   |       +---20260928044640_add_organizations
+|   |   |       +---20260928122621_add_chat_attachments
+|   |   |       +---20260928124355_chat_message_content_optional
+|   |   |       +---20260929112834_add_user_avatar
+|   |   |       +---20261005091441_add_tickets
+|   |   |       \---20261008102830_add_composite_indexes_tickets_listings
+|   |   +---src
+|   |   |   +---common
+|   |   |   |   +---decorators
+|   |   |   |   +---dto
+|   |   |   |   +---filters
+|   |   |   |   +---guards
+|   |   |   |   \---utils
+|   |   |   +---config
+|   |   |   +---mail
+|   |   |   +---modules
+|   |   |   |   +---auth
+|   |   |   |   |   +---dto
+|   |   |   |   |   +---guards
+|   |   |   |   |   +---strategies
+|   |   |   |   |   \---types
+|   |   |   |   +---chat
+|   |   |   |   |   \---dto
+|   |   |   |   +---classifieds
+|   |   |   |   |   \---dto
+|   |   |   |   +---dashboard
+|   |   |   |   |   \---dto
+|   |   |   |   +---forum
+|   |   |   |   |   \---dto
+|   |   |   |   +---health
+|   |   |   |   +---notifications
+|   |   |   |   |   \---dto
+|   |   |   |   +---organizations
+|   |   |   |   |   \---dto
+|   |   |   |   +---pages
+|   |   |   |   |   \---dto
+|   |   |   |   +---rbac
+|   |   |   |   |   \---dto
+|   |   |   |   +---tickets
+|   |   |   |   |   \---dto
+|   |   |   |   \---users
+|   |   |   |       \---dto
+|   |   |   +---prisma
+|   |   |   +---redis
+|   |   |   \---types
+|   |   \---uploads
+|   |       +---avatars
+|   |       +---chat
+|   |       |   +---previews
+|   |       |   \---video
+|   |       \---listings
+|   \---web
+|       +---admin
+|       +---dist
+|       |   +---admin
+|       |   \---assets
+|       |       \---admin
+|       +---node_modules
+|       |   \---.vite
+|       |       \---deps
+|       +---public
+|       \---src
+|           +---lib
+|           +---pages
+|           \---styles
++---docs
++---node_modules
+|   +---.bcrypt-RvnHRYfw
+|   |   \---lib
+|   |       \---binding
+|   |           \---napi-v3
+|   +---.bin
+|   +---.cache
+|   |   +---jiti
+|   |   \---prisma
+|   |       \---master
+|   |           \---c2990dca591cba766e3b7ef5d9e8a84796e47ab7
+|   |               \---windows
+|   +---.ignored_sharp
+|   |   +---dist
+|   |   +---install
+|   |   +---lib
+|   |   \---src
+|   +---.pnpm
+|   |   +---@img+colour@1.1.0
+|   |   |   \---node_modules
+|   |   |       \---@img
+|   |   |           \---colour
+|   |   +---@img+sharp-win32-x64@0.35.5
+|   |   |   \---node_modules
+|   |   |       \---@img
+|   |   |           \---sharp-win32-x64
+|   |   |               \---lib
+|   |   +---detect-libc@2.1.2
+|   |   |   \---node_modules
+|   |   |       \---detect-libc
+|   |   |           \---lib
+|   |   +---node_modules
+|   |   |   +---.bin
+|   |   |   +---@img
+|   |   |   |   +---colour
+|   |   |   |   \---sharp-win32-x64
+|   |   |   |       \---lib
+|   |   |   +---detect-libc
+|   |   |   |   \---lib
+|   |   |   \---semver
+|   |   |       +---bin
+|   |   |       +---classes
+|   |   |       +---functions
+|   |   |       +---internal
+|   |   |       +---node_modules
+|   |   |       |   \---.bin
+|   |   |       \---ranges
+|   |   +---semver@7.8.5
+|   |   |   \---node_modules
+|   |   |       \---semver
+|   |   |           +---bin
+|   |   |           +---classes
+|   |   |           +---functions
+|   |   |           +---internal
+|   |   |           +---node_modules
+|   |   |           |   \---.bin
+|   |   |           \---ranges
+|   |   \---sharp@0.35.5
+|   |       \---node_modules
+|   |           +---@img
+|   |           |   +---colour
+|   |           |   \---sharp-win32-x64
+|   |           |       \---lib
+|   |           +---detect-libc
+|   |           |   \---lib
+|   |           +---semver
+|   |           |   +---bin
+|   |           |   +---classes
+|   |           |   +---functions
+|   |           |   +---internal
+|   |           |   +---node_modules
+|   |           |   |   \---.bin
+|   |           |   \---ranges
+|   |           \---sharp
+|   |               +---dist
+|   |               +---install
+|   |               +---lib
+|   |               +---node_modules
+|   |               |   \---.bin
+|   |               \---src
+|   +---.prisma
+|   |   \---client
+|   +---@angular-devkit
+|   |   +---core
+|   |   |   +---node
+|   |   |   |   \---testing
+|   |   |   +---node_modules
+|   |   |   |   \---rxjs
+|   |   |   |       +---ajax
+|   |   |   |       +---dist
+|   |   |   |       |   +---bundles
+|   |   |   |       |   +---cjs
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   +---esm
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   +---esm5
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   \---types
+|   |   |   |       |       +---ajax
+|   |   |   |       |       +---fetch
+|   |   |   |       |       +---internal
+|   |   |   |       |       |   +---ajax
+|   |   |   |       |       |   +---observable
+|   |   |   |       |       |   |   \---dom
+|   |   |   |       |       |   +---operators
+|   |   |   |       |       |   +---scheduled
+|   |   |   |       |       |   +---scheduler
+|   |   |   |       |       |   +---symbol
+|   |   |   |       |       |   +---testing
+|   |   |   |       |       |   \---util
+|   |   |   |       |       +---operators
+|   |   |   |       |       +---testing
+|   |   |   |       |       \---webSocket
+|   |   |   |       +---fetch
+|   |   |   |       +---operators
+|   |   |   |       +---src
+|   |   |   |       |   +---ajax
+|   |   |   |       |   +---fetch
+|   |   |   |       |   +---internal
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---observable
+|   |   |   |       |   |   |   \---dom
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---scheduled
+|   |   |   |       |   |   +---scheduler
+|   |   |   |       |   |   +---symbol
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---util
+|   |   |   |       |   +---operators
+|   |   |   |       |   +---testing
+|   |   |   |       |   \---webSocket
+|   |   |   |       +---testing
+|   |   |   |       \---webSocket
+|   |   |   \---src
+|   |   |       +---json
+|   |   |       |   \---schema
+|   |   |       +---logger
+|   |   |       +---utils
+|   |   |       +---virtual-fs
+|   |   |       |   \---host
+|   |   |       \---workspace
+|   |   |           \---json
+|   |   +---schematics
+|   |   |   +---node_modules
+|   |   |   |   \---rxjs
+|   |   |   |       +---ajax
+|   |   |   |       +---dist
+|   |   |   |       |   +---bundles
+|   |   |   |       |   +---cjs
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   +---esm
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   +---esm5
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---fetch
+|   |   |   |       |   |   +---internal
+|   |   |   |       |   |   |   +---ajax
+|   |   |   |       |   |   |   +---observable
+|   |   |   |       |   |   |   |   \---dom
+|   |   |   |       |   |   |   +---operators
+|   |   |   |       |   |   |   +---scheduled
+|   |   |   |       |   |   |   +---scheduler
+|   |   |   |       |   |   |   +---symbol
+|   |   |   |       |   |   |   +---testing
+|   |   |   |       |   |   |   \---util
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---webSocket
+|   |   |   |       |   \---types
+|   |   |   |       |       +---ajax
+|   |   |   |       |       +---fetch
+|   |   |   |       |       +---internal
+|   |   |   |       |       |   +---ajax
+|   |   |   |       |       |   +---observable
+|   |   |   |       |       |   |   \---dom
+|   |   |   |       |       |   +---operators
+|   |   |   |       |       |   +---scheduled
+|   |   |   |       |       |   +---scheduler
+|   |   |   |       |       |   +---symbol
+|   |   |   |       |       |   +---testing
+|   |   |   |       |       |   \---util
+|   |   |   |       |       +---operators
+|   |   |   |       |       +---testing
+|   |   |   |       |       \---webSocket
+|   |   |   |       +---fetch
+|   |   |   |       +---operators
+|   |   |   |       +---src
+|   |   |   |       |   +---ajax
+|   |   |   |       |   +---fetch
+|   |   |   |       |   +---internal
+|   |   |   |       |   |   +---ajax
+|   |   |   |       |   |   +---observable
+|   |   |   |       |   |   |   \---dom
+|   |   |   |       |   |   +---operators
+|   |   |   |       |   |   +---scheduled
+|   |   |   |       |   |   +---scheduler
+|   |   |   |       |   |   +---symbol
+|   |   |   |       |   |   +---testing
+|   |   |   |       |   |   \---util
+|   |   |   |       |   +---operators
+|   |   |   |       |   +---testing
+|   |   |   |       |   \---webSocket
+|   |   |   |       +---testing
+|   |   |   |       \---webSocket
+|   |   |   +---src
+|   |   |   |   +---engine
+|   |   |   |   +---exception
+|   |   |   |   +---formats
+|   |   |   |   +---rules
+|   |   |   |   +---sink
+|   |   |   |   +---tree
+|   |   |   |   \---workflow
+|   |   |   +---tasks
+|   |   |   |   +---node
+|   |   |   |   +---package-manager
+|   |   |   |   +---repo-init
+|   |   |   |   \---run-schematic
+|   |   |   +---testing
+|   |   |   \---tools
+|   |   |       \---workflow
+|   |   \---schematics-cli
+|   |       +---bin
+|   |       +---blank
+|   |       |   +---project-files
+|   |       |   |   \---src
+|   |       |   \---schematic-files
+|   |       |       \---src
+|   |       |           \---__name@dasherize__
+|   |       +---node_modules
+|   |       |   \---@inquirer
+|   |       |       \---prompts
+|   |       |           \---dist
+|   |       |               +---commonjs
+|   |       |               \---esm
+|   |       \---schematic
+|   |           \---files
+|   |               \---src
+|   |                   +---my-full-schematic
+|   |                   |   \---files
+|   |                   +---my-other-schematic
+|   |                   \---my-schematic
+|   +---@babel
+|   |   +---code-frame
+|   |   |   \---lib
+|   |   \---helper-validator-identifier
+|   |       \---lib
+|   +---@borewit
+|   |   \---text-codec
+|   |       \---lib
+|   +---@colors
+|   |   \---colors
+|   |       +---examples
+|   |       +---lib
+|   |       |   +---custom
+|   |       |   +---maps
+|   |       |   \---system
+|   |       \---themes
+|   +---@cspotcode
+|   |   \---source-map-support
+|   |       \---node_modules
+|   |           \---@jridgewell
+|   |               \---trace-mapping
+|   |                   \---dist
+|   |                       \---types
+|   +---@derhuerst
+|   |   \---http-basic
+|   |       \---lib
+|   +---@emnapi
+|   |   \---runtime
+|   |       \---dist
+|   +---@esbuild
+|   |   \---win32-x64
+|   +---@img
+|   |   +---colour
+|   |   +---sharp-wasm32
+|   |   |   \---lib
+|   |   \---sharp-win32-x64
+|   |       \---lib
+|   +---@inquirer
+|   |   +---ansi
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---checkbox
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---confirm
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---core
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       |   \---lib
+|   |   |       |       \---pagination
+|   |   |       \---esm
+|   |   |           \---lib
+|   |   |               \---pagination
+|   |   +---editor
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---expand
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---external-editor
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       |   \---errors
+|   |   |       \---esm
+|   |   |           \---errors
+|   |   +---figures
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---input
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---number
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---password
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---prompts
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---rawlist
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---search
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   +---select
+|   |   |   \---dist
+|   |   |       +---commonjs
+|   |   |       \---esm
+|   |   \---type
+|   |       \---dist
+|   |           +---commonjs
+|   |           \---esm
+|   +---@ioredis
+|   |   \---commands
+|   |       \---built
+|   +---@jridgewell
+|   |   +---gen-mapping
+|   |   |   +---dist
+|   |   |   |   \---types
+|   |   |   +---src
+|   |   |   \---types
+|   |   +---resolve-uri
+|   |   |   \---dist
+|   |   |       \---types
+|   |   +---source-map
+|   |   |   +---dist
+|   |   |   +---src
+|   |   |   \---types
+|   |   +---sourcemap-codec
+|   |   |   +---dist
+|   |   |   +---src
+|   |   |   \---types
+|   |   \---trace-mapping
+|   |       +---dist
+|   |       +---src
+|   |       \---types
+|   +---@kurkle
+|   |   \---color
+|   |       \---dist
+|   +---@lukeed
+|   |   \---csprng
+|   |       +---browser
+|   |       \---node
+|   +---@mapbox
+|   +---@microsoft
+|   |   \---tsdoc
+|   |       +---lib
+|   |       |   +---beta
+|   |       |   +---configuration
+|   |       |   +---details
+|   |       |   +---emitters
+|   |       |   +---nodes
+|   |       |   +---parser
+|   |       |   \---transforms
+|   |       +---lib-commonjs
+|   |       |   +---beta
+|   |       |   +---configuration
+|   |       |   +---details
+|   |       |   +---emitters
+|   |       |   +---nodes
+|   |       |   +---parser
+|   |       |   \---transforms
+|   |       \---schemas
+|   +---@napi-rs
+|   +---@nestjs
+|   |   +---cli
+|   |   |   +---actions
+|   |   |   +---bin
+|   |   |   +---commands
+|   |   |   \---lib
+|   |   |       +---compiler
+|   |   |       |   +---defaults
+|   |   |       |   +---helpers
+|   |   |       |   +---hooks
+|   |   |       |   +---interfaces
+|   |   |       |   +---plugins
+|   |   |       |   \---swc
+|   |   |       +---configuration
+|   |   |       +---package-managers
+|   |   |       +---questions
+|   |   |       +---readers
+|   |   |       +---runners
+|   |   |       +---schematics
+|   |   |       +---ui
+|   |   |       \---utils
+|   |   +---common
+|   |   |   +---decorators
+|   |   |   |   +---core
+|   |   |   |   +---http
+|   |   |   |   \---modules
+|   |   |   +---enums
+|   |   |   +---exceptions
+|   |   |   +---file-stream
+|   |   |   |   \---interfaces
+|   |   |   +---interfaces
+|   |   |   |   +---controllers
+|   |   |   |   +---exceptions
+|   |   |   |   +---external
+|   |   |   |   +---features
+|   |   |   |   +---hooks
+|   |   |   |   +---http
+|   |   |   |   +---microservices
+|   |   |   |   +---middleware
+|   |   |   |   +---modules
+|   |   |   |   \---websockets
+|   |   |   +---module-utils
+|   |   |   |   +---interfaces
+|   |   |   |   \---utils
+|   |   |   +---pipes
+|   |   |   |   \---file
+|   |   |   |       \---interfaces
+|   |   |   +---serializer
+|   |   |   |   \---decorators
+|   |   |   +---services
+|   |   |   |   \---utils
+|   |   |   \---utils
+|   |   +---config
+|   |   |   +---.vscode
+|   |   |   \---dist
+|   |   |       +---interfaces
+|   |   |       +---types
+|   |   |       \---utils
+|   |   +---core
+|   |   |   +---adapters
+|   |   |   +---discovery
+|   |   |   +---errors
+|   |   |   |   \---exceptions
+|   |   |   +---exceptions
+|   |   |   +---guards
+|   |   |   +---helpers
+|   |   |   |   \---interfaces
+|   |   |   +---hooks
+|   |   |   |   \---utils
+|   |   |   +---injector
+|   |   |   |   +---helpers
+|   |   |   |   +---inquirer
+|   |   |   |   +---internal-core-module
+|   |   |   |   +---lazy-module-loader
+|   |   |   |   +---opaque-key-factory
+|   |   |   |   |   \---interfaces
+|   |   |   |   \---topology-tree
+|   |   |   +---inspector
+|   |   |   |   \---interfaces
+|   |   |   +---interceptors
+|   |   |   +---interfaces
+|   |   |   +---middleware
+|   |   |   +---pipes
+|   |   |   +---repl
+|   |   |   |   \---native-functions
+|   |   |   +---router
+|   |   |   |   +---interfaces
+|   |   |   |   +---request
+|   |   |   |   \---utils
+|   |   |   \---services
+|   |   +---jwt
+|   |   |   +---.circleci
+|   |   |   +---.github
+|   |   |   |   \---ISSUE_TEMPLATE
+|   |   |   +---.husky
+|   |   |   \---dist
+|   |   |       \---interfaces
+|   |   +---mapped-types
+|   |   |   +---.husky
+|   |   |   \---dist
+|   |   |       \---types
+|   |   +---passport
+|   |   |   \---dist
+|   |   |       +---interfaces
+|   |   |       +---passport
+|   |   |       \---utils
+|   |   +---platform-express
+|   |   |   +---adapters
+|   |   |   |   \---utils
+|   |   |   +---interfaces
+|   |   |   \---multer
+|   |   |       +---interceptors
+|   |   |       +---interfaces
+|   |   |       \---multer
+|   |   +---platform-socket.io
+|   |   |   \---adapters
+|   |   +---schedule
+|   |   |   \---dist
+|   |   |       +---decorators
+|   |   |       +---enums
+|   |   |       \---interfaces
+|   |   +---schematics
+|   |   |   +---dist
+|   |   |   |   +---lib
+|   |   |   |   |   +---application
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       |   +---src
+|   |   |   |   |   |       |   \---test
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   |           +---src
+|   |   |   |   |   |           \---test
+|   |   |   |   |   +---class
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---client-app
+|   |   |   |   |   |   \---angular
+|   |   |   |   |   |       \---files
+|   |   |   |   |   |           +---interfaces
+|   |   |   |   |   |           \---loaders
+|   |   |   |   |   +---configuration
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---controller
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---decorator
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---filter
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---gateway
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---guard
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---interceptor
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---interface
+|   |   |   |   |   |   \---files
+|   |   |   |   |   +---library
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       |   \---src
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   |           \---src
+|   |   |   |   |   +---middleware
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---module
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---pipe
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---provider
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---readers
+|   |   |   |   |   +---resolver
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   +---resource
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   |           +---dto
+|   |   |   |   |   |           \---entities
+|   |   |   |   |   +---service
+|   |   |   |   |   |   \---files
+|   |   |   |   |   |       +---js
+|   |   |   |   |   |       \---ts
+|   |   |   |   |   \---sub-app
+|   |   |   |   |       +---files
+|   |   |   |   |       |   +---js
+|   |   |   |   |       |   |   +---src
+|   |   |   |   |       |   |   \---test
+|   |   |   |   |       |   \---ts
+|   |   |   |   |       |       +---src
+|   |   |   |   |       |       \---test
+|   |   |   |   |       \---workspace
+|   |   |   |   |           +---js
+|   |   |   |   |           \---ts
+|   |   |   |   \---utils
+|   |   |   \---node_modules
+|   |   |       +---@angular-devkit
+|   |   |       |   +---core
+|   |   |       |   |   +---node
+|   |   |       |   |   |   \---testing
+|   |   |       |   |   \---src
+|   |   |       |   |       +---json
+|   |   |       |   |       |   \---schema
+|   |   |       |   |       +---logger
+|   |   |       |   |       +---utils
+|   |   |       |   |       +---virtual-fs
+|   |   |       |   |       |   \---host
+|   |   |       |   |       \---workspace
+|   |   |       |   |           \---json
+|   |   |       |   \---schematics
+|   |   |       |       +---src
+|   |   |       |       |   +---engine
+|   |   |       |       |   +---exception
+|   |   |       |       |   +---formats
+|   |   |       |       |   +---rules
+|   |   |       |       |   +---sink
+|   |   |       |       |   +---tree
+|   |   |       |       |   \---workflow
+|   |   |       |       +---tasks
+|   |   |       |       |   +---node
+|   |   |       |       |   +---package-manager
+|   |   |       |       |   +---repo-init
+|   |   |       |       |   \---run-schematic
+|   |   |       |       +---testing
+|   |   |       |       \---tools
+|   |   |       |           \---workflow
+|   |   |       \---rxjs
+|   |   |           +---ajax
+|   |   |           +---dist
+|   |   |           |   +---bundles
+|   |   |           |   +---cjs
+|   |   |           |   |   +---ajax
+|   |   |           |   |   +---fetch
+|   |   |           |   |   +---internal
+|   |   |           |   |   |   +---ajax
+|   |   |           |   |   |   +---observable
+|   |   |           |   |   |   |   \---dom
+|   |   |           |   |   |   +---operators
+|   |   |           |   |   |   +---scheduled
+|   |   |           |   |   |   +---scheduler
+|   |   |           |   |   |   +---symbol
+|   |   |           |   |   |   +---testing
+|   |   |           |   |   |   \---util
+|   |   |           |   |   +---operators
+|   |   |           |   |   +---testing
+|   |   |           |   |   \---webSocket
+|   |   |           |   +---esm
+|   |   |           |   |   +---ajax
+|   |   |           |   |   +---fetch
+|   |   |           |   |   +---internal
+|   |   |           |   |   |   +---ajax
+|   |   |           |   |   |   +---observable
+|   |   |           |   |   |   |   \---dom
+|   |   |           |   |   |   +---operators
+|   |   |           |   |   |   +---scheduled
+|   |   |           |   |   |   +---scheduler
+|   |   |           |   |   |   +---symbol
+|   |   |           |   |   |   +---testing
+|   |   |           |   |   |   \---util
+|   |   |           |   |   +---operators
+|   |   |           |   |   +---testing
+|   |   |           |   |   \---webSocket
+|   |   |           |   +---esm5
+|   |   |           |   |   +---ajax
+|   |   |           |   |   +---fetch
+|   |   |           |   |   +---internal
+|   |   |           |   |   |   +---ajax
+|   |   |           |   |   |   +---observable
+|   |   |           |   |   |   |   \---dom
+|   |   |           |   |   |   +---operators
+|   |   |           |   |   |   +---scheduled
+|   |   |           |   |   |   +---scheduler
+|   |   |           |   |   |   +---symbol
+|   |   |           |   |   |   +---testing
+|   |   |           |   |   |   \---util
+|   |   |           |   |   +---operators
+|   |   |           |   |   +---testing
+|   |   |           |   |   \---webSocket
+|   |   |           |   \---types
+|   |   |           |       +---ajax
+|   |   |           |       +---fetch
+|   |   |           |       +---internal
+|   |   |           |       |   +---ajax
+|   |   |           |       |   +---observable
+|   |   |           |       |   |   \---dom
+|   |   |           |       |   +---operators
+|   |   |           |       |   +---scheduled
+|   |   |           |       |   +---scheduler
+|   |   |           |       |   +---symbol
+|   |   |           |       |   +---testing
+|   |   |           |       |   \---util
+|   |   |           |       +---operators
+|   |   |           |       +---testing
+|   |   |           |       \---webSocket
+|   |   |           +---fetch
+|   |   |           +---operators
+|   |   |           +---src
+|   |   |           |   +---ajax
+|   |   |           |   +---fetch
+|   |   |           |   +---internal
+|   |   |           |   |   +---ajax
+|   |   |           |   |   +---observable
+|   |   |           |   |   |   \---dom
+|   |   |           |   |   +---operators
+|   |   |           |   |   +---scheduled
+|   |   |           |   |   +---scheduler
+|   |   |           |   |   +---symbol
+|   |   |           |   |   +---testing
+|   |   |           |   |   \---util
+|   |   |           |   +---operators
+|   |   |           |   +---testing
+|   |   |           |   \---webSocket
+|   |   |           +---testing
+|   |   |           \---webSocket
+|   |   +---serve-static
+|   |   |   +---.circleci
+|   |   |   +---.husky
+|   |   |   +---dist
+|   |   |   |   +---interfaces
+|   |   |   |   +---loaders
+|   |   |   |   \---utils
+|   |   |   \---tests
+|   |   |       +---client
+|   |   |       +---e2e
+|   |   |       +---src
+|   |   |       \---utils
+|   |   +---swagger
+|   |   |   +---.claude
+|   |   |   \---dist
+|   |   |       +---decorators
+|   |   |       +---explorers
+|   |   |       +---extra
+|   |   |       +---fixtures
+|   |   |       +---interfaces
+|   |   |       +---plugin
+|   |   |       |   +---utils
+|   |   |       |   \---visitors
+|   |   |       +---services
+|   |   |       +---storages
+|   |   |       +---swagger-ui
+|   |   |       +---type-helpers
+|   |   |       +---types
+|   |   |       \---utils
+|   |   +---throttler
+|   |   |   \---dist
+|   |   \---websockets
+|   |       +---adapters
+|   |       +---context
+|   |       +---decorators
+|   |       +---enums
+|   |       +---errors
+|   |       +---exceptions
+|   |       +---factories
+|   |       +---interfaces
+|   |       |   \---hooks
+|   |       \---utils
+|   +---@parcel
+|   |   +---watcher
+|   |   |   +---node_modules
+|   |   |   |   \---node-addon-api
+|   |   |   |       \---tools
+|   |   |   +---scripts
+|   |   |   \---src
+|   |   |       +---kqueue
+|   |   |       +---linux
+|   |   |       +---macos
+|   |   |       +---shared
+|   |   |       +---unix
+|   |   |       +---wasm
+|   |   |       +---watchman
+|   |   |       \---windows
+|   |   \---watcher-win32-x64
+|   +---@popperjs
+|   |   \---core
+|   |       +---dist
+|   |       |   +---cjs
+|   |       |   +---esm
+|   |       |   |   +---dom-utils
+|   |       |   |   +---modifiers
+|   |       |   |   \---utils
+|   |       |   \---umd
+|   |       \---lib
+|   |           +---dom-utils
+|   |           +---modifiers
+|   |           \---utils
+|   +---@prisma
+|   |   +---client
+|   |   |   +---generator-build
+|   |   |   +---runtime
+|   |   |   \---scripts
+|   |   +---config
+|   |   |   \---dist
+|   |   +---debug
+|   |   |   \---dist
+|   |   +---engines
+|   |   |   +---dist
+|   |   |   |   \---scripts
+|   |   |   +---node_modules
+|   |   |   |   \---.cache
+|   |   |   |       \---prisma
+|   |   |   |           \---master
+|   |   |   |               \---c2990dca591cba766e3b7ef5d9e8a84796e47ab7
+|   |   |   |                   \---windows
+|   |   |   \---scripts
+|   |   +---engines-version
+|   |   +---fetch-engine
+|   |   |   \---dist
+|   |   \---get-platform
+|   |       \---dist
+|   |           \---test-utils
+|   +---@project
+|   |   +---api
+|   |   |   +---dist
+|   |   |   |   +---common
+|   |   |   |   |   +---decorators
+|   |   |   |   |   +---dto
+|   |   |   |   |   +---filters
+|   |   |   |   |   +---guards
+|   |   |   |   |   \---utils
+|   |   |   |   +---config
+|   |   |   |   +---mail
+|   |   |   |   +---modules
+|   |   |   |   |   +---auth
+|   |   |   |   |   |   +---dto
+|   |   |   |   |   |   +---guards
+|   |   |   |   |   |   +---strategies
+|   |   |   |   |   |   \---types
+|   |   |   |   |   +---chat
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---classifieds
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---dashboard
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---forum
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---health
+|   |   |   |   |   +---notifications
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---organizations
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---pages
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---rbac
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---tickets
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   \---users
+|   |   |   |   |       \---dto
+|   |   |   |   +---prisma
+|   |   |   |   \---redis
+|   |   |   +---node_modules
+|   |   |   |   +---.bin
+|   |   |   |   +---.cache
+|   |   |   |   |   +---jiti
+|   |   |   |   |   \---prisma
+|   |   |   |   |       \---master
+|   |   |   |   |           \---c2990dca591cba766e3b7ef5d9e8a84796e47ab7
+|   |   |   |   |               \---windows
+|   |   |   |   \---dotenv
+|   |   |   |       \---dist
+|   |   |   +---prisma
+|   |   |   |   \---migrations
+|   |   |   |       +---20260920094433_init
+|   |   |   |       +---20260921070959_add_pages
+|   |   |   |       +---20260921095824_add_forum
+|   |   |   |       +---20260921134342_add_classifieds
+|   |   |   |       +---20260922154450_add_chat
+|   |   |   |       +---20260923143239_add_notification_type
+|   |   |   |       +---20260928044640_add_organizations
+|   |   |   |       +---20260928122621_add_chat_attachments
+|   |   |   |       +---20260928124355_chat_message_content_optional
+|   |   |   |       +---20260929112834_add_user_avatar
+|   |   |   |       +---20261005091441_add_tickets
+|   |   |   |       \---20261008102830_add_composite_indexes_tickets_listings
+|   |   |   +---src
+|   |   |   |   +---common
+|   |   |   |   |   +---decorators
+|   |   |   |   |   +---dto
+|   |   |   |   |   +---filters
+|   |   |   |   |   +---guards
+|   |   |   |   |   \---utils
+|   |   |   |   +---config
+|   |   |   |   +---mail
+|   |   |   |   +---modules
+|   |   |   |   |   +---auth
+|   |   |   |   |   |   +---dto
+|   |   |   |   |   |   +---guards
+|   |   |   |   |   |   +---strategies
+|   |   |   |   |   |   \---types
+|   |   |   |   |   +---chat
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---classifieds
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---dashboard
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---forum
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---health
+|   |   |   |   |   +---notifications
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---organizations
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---pages
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---rbac
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   +---tickets
+|   |   |   |   |   |   \---dto
+|   |   |   |   |   \---users
+|   |   |   |   |       \---dto
+|   |   |   |   +---prisma
+|   |   |   |   +---redis
+|   |   |   |   \---types
+|   |   |   \---uploads
+|   |   |       +---avatars
+|   |   |       +---chat
+|   |   |       |   +---previews
+|   |   |       |   \---video
+|   |   |       \---listings
+|   |   \---web
+|   |       +---admin
+|   |       +---dist
+|   |       |   +---admin
+|   |       |   \---assets
+|   |       |       \---admin
+|   |       +---node_modules
+|   |       |   \---.vite
+|   |       |       \---deps
+|   |       +---public
+|   |       \---src
+|   |           +---lib
+|   |           +---pages
+|   |           \---styles
+|   +---@rollup
+|   |   +---rollup-win32-x64-gnu
+|   |   \---rollup-win32-x64-msvc
+|   +---@scarf
+|   |   \---scarf
+|   +---@socket.io
+|   |   \---component-emitter
+|   |       \---lib
+|   |           +---cjs
+|   |           \---esm
+|   +---@standard-schema
+|   |   \---spec
+|   |       \---dist
+|   +---@tokenizer
+|   |   +---inflate
+|   |   |   \---lib
+|   |   \---token
+|   +---@tsconfig
+|   |   +---node10
+|   |   +---node12
+|   |   +---node14
+|   |   \---node16
+|   +---@types
+|   |   +---bcrypt
+|   |   +---body-parser
+|   |   +---connect
+|   |   +---cookie-parser
+|   |   +---cors
+|   |   +---eslint
+|   |   |   \---rules
+|   |   +---eslint-scope
+|   |   +---estree
+|   |   +---express
+|   |   +---express-serve-static-core
+|   |   +---fluent-ffmpeg
+|   |   +---http-errors
+|   |   +---ioredis
+|   |   +---json-schema
+|   |   +---jsonwebtoken
+|   |   +---luxon
+|   |   |   \---src
+|   |   +---ms
+|   |   +---multer
+|   |   +---node
+|   |   |   +---assert
+|   |   |   +---compatibility
+|   |   |   +---dns
+|   |   |   +---fs
+|   |   |   +---readline
+|   |   |   +---stream
+|   |   |   +---timers
+|   |   |   +---ts5.6
+|   |   |   \---web-globals
+|   |   +---nodemailer
+|   |   |   \---lib
+|   |   |       +---addressparser
+|   |   |       +---base64
+|   |   |       +---dkim
+|   |   |       +---fetch
+|   |   |       +---json-transport
+|   |   |       +---mail-composer
+|   |   |       +---mailer
+|   |   |       +---mime-funcs
+|   |   |       +---mime-node
+|   |   |       +---qp
+|   |   |       +---sendmail-transport
+|   |   |       +---ses-transport
+|   |   |       +---shared
+|   |   |       +---smtp-connection
+|   |   |       +---smtp-pool
+|   |   |       +---smtp-transport
+|   |   |       +---stream-transport
+|   |   |       +---well-known
+|   |   |       \---xoauth2
+|   |   +---passport
+|   |   +---passport-jwt
+|   |   +---passport-strategy
+|   |   +---qs
+|   |   +---range-parser
+|   |   +---send
+|   |   +---serve-static
+|   |   +---trusted-types
+|   |   |   \---lib
+|   |   +---validator
+|   |   |   +---es
+|   |   |   |   \---lib
+|   |   |   \---lib
+|   |   \---ws
+|   +---@webassemblyjs
+|   |   +---ast
+|   |   |   +---esm
+|   |   |   |   +---transform
+|   |   |   |   |   +---ast-module-to-module-context
+|   |   |   |   |   +---denormalize-type-references
+|   |   |   |   |   \---wast-identifier-to-index
+|   |   |   |   \---types
+|   |   |   +---lib
+|   |   |   |   +---transform
+|   |   |   |   |   +---ast-module-to-module-context
+|   |   |   |   |   +---denormalize-type-references
+|   |   |   |   |   \---wast-identifier-to-index
+|   |   |   |   \---types
+|   |   |   \---scripts
+|   |   +---floating-point-hex-parser
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---helper-api-error
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---helper-buffer
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---helper-numbers
+|   |   |   +---esm
+|   |   |   +---lib
+|   |   |   \---src
+|   |   +---helper-wasm-bytecode
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---helper-wasm-section
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---ieee754
+|   |   |   +---esm
+|   |   |   +---lib
+|   |   |   \---src
+|   |   +---leb128
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---utf8
+|   |   |   +---esm
+|   |   |   +---lib
+|   |   |   +---src
+|   |   |   \---test
+|   |   +---wasm-edit
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---wasm-gen
+|   |   |   +---esm
+|   |   |   |   \---encoder
+|   |   |   \---lib
+|   |   |       \---encoder
+|   |   +---wasm-opt
+|   |   |   +---esm
+|   |   |   \---lib
+|   |   +---wasm-parser
+|   |   |   +---esm
+|   |   |   |   \---types
+|   |   |   \---lib
+|   |   |       \---types
+|   |   \---wast-printer
+|   |       +---esm
+|   |       \---lib
+|   +---@xtuc
+|   |   +---ieee754
+|   |   |   \---dist
+|   |   \---long
+|   |       +---dist
+|   |       \---src
+|   +---accepts
+|   +---acorn
+|   |   +---bin
+|   |   \---dist
+|   +---acorn-import-phases
+|   |   \---src
+|   +---acorn-walk
+|   |   \---dist
+|   +---admin-lte
+|   |   +---dist
+|   |   |   +---assets
+|   |   |   |   \---img
+|   |   |   |       \---credit
+|   |   |   +---css
+|   |   |   \---js
+|   |   |       \---types
+|   |   |           \---util
+|   |   \---src
+|   |       +---scss
+|   |       |   +---colors
+|   |       |   +---compat
+|   |       |   +---mixins
+|   |       |   +---pages
+|   |       |   \---parts
+|   |       \---ts
+|   |           \---util
+|   +---agent-base
+|   |   +---dist
+|   |   |   \---src
+|   |   \---src
+|   +---ajv
+|   |   +---dist
+|   |   |   +---compile
+|   |   |   |   +---codegen
+|   |   |   |   +---jtd
+|   |   |   |   \---validate
+|   |   |   +---refs
+|   |   |   |   +---json-schema-2019-09
+|   |   |   |   |   \---meta
+|   |   |   |   \---json-schema-2020-12
+|   |   |   |       \---meta
+|   |   |   +---runtime
+|   |   |   +---standalone
+|   |   |   +---types
+|   |   |   \---vocabularies
+|   |   |       +---applicator
+|   |   |       +---core
+|   |   |       +---discriminator
+|   |   |       +---dynamic
+|   |   |       +---format
+|   |   |       +---jtd
+|   |   |       +---unevaluated
+|   |   |       \---validation
+|   |   \---lib
+|   |       +---compile
+|   |       |   +---codegen
+|   |       |   +---jtd
+|   |       |   \---validate
+|   |       +---refs
+|   |       |   +---json-schema-2019-09
+|   |       |   |   \---meta
+|   |       |   \---json-schema-2020-12
+|   |       |       \---meta
+|   |       +---runtime
+|   |       +---standalone
+|   |       +---types
+|   |       \---vocabularies
+|   |           +---applicator
+|   |           +---core
+|   |           +---discriminator
+|   |           +---dynamic
+|   |           +---format
+|   |           +---jtd
+|   |           +---unevaluated
+|   |           \---validation
+|   +---ajv-formats
+|   |   +---dist
+|   |   \---src
+|   +---ajv-keywords
+|   |   +---dist
+|   |   |   +---definitions
+|   |   |   \---keywords
+|   |   \---src
+|   |       +---definitions
+|   |       \---keywords
+|   +---ansi-colors
+|   |   \---types
+|   +---ansi-regex
+|   +---ansi-styles
+|   +---ansis
+|   +---append-field
+|   |   +---lib
+|   |   \---test
+|   +---arg
+|   +---argparse
+|   |   \---lib
+|   +---array-timsort
+|   |   \---src
+|   +---async
+|   |   \---lib
+|   +---balanced-match
+|   |   \---.github
+|   +---base64-js
+|   +---base64id
+|   |   \---lib
+|   +---baseline-browser-mapping
+|   |   \---dist
+|   +---bcrypt
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---examples
+|   |   +---prebuilds
+|   |   |   +---darwin-arm64
+|   |   |   +---darwin-x64
+|   |   |   +---linux-arm
+|   |   |   +---linux-arm64
+|   |   |   +---linux-x64
+|   |   |   +---win32-arm64
+|   |   |   \---win32-x64
+|   |   +---src
+|   |   \---test
+|   +---bl
+|   |   \---test
+|   +---body-parser
+|   |   +---lib
+|   |   |   \---types
+|   |   \---node_modules
+|   |       \---content-type
+|   |           \---dist
+|   +---bootstrap
+|   |   +---dist
+|   |   |   +---css
+|   |   |   \---js
+|   |   +---js
+|   |   |   +---dist
+|   |   |   |   +---dom
+|   |   |   |   \---util
+|   |   |   \---src
+|   |   |       +---dom
+|   |   |       \---util
+|   |   \---scss
+|   |       +---forms
+|   |       +---helpers
+|   |       +---mixins
+|   |       +---utilities
+|   |       \---vendor
+|   +---bootstrap-icons
+|   |   +---font
+|   |   |   \---fonts
+|   |   \---icons
+|   +---brace-expansion
+|   +---browserslist
+|   +---buffer
+|   +---buffer-equal-constant-time
+|   +---buffer-from
+|   +---busboy
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---bench
+|   |   +---lib
+|   |   |   \---types
+|   |   \---test
+|   +---bytes
+|   +---c12
+|   |   +---dist
+|   |   |   \---shared
+|   |   \---node_modules
+|   |       \---dotenv
+|   |           \---lib
+|   +---call-bind-apply-helpers
+|   |   +---.github
+|   |   \---test
+|   +---call-bound
+|   |   +---.github
+|   |   \---test
+|   +---callsites
+|   +---caniuse-lite
+|   |   +---data
+|   |   |   +---features
+|   |   |   \---regions
+|   |   \---dist
+|   |       +---lib
+|   |       \---unpacker
+|   +---caseless
+|   +---chalk
+|   |   \---source
+|   +---chardet
+|   |   \---lib
+|   |       +---encoding
+|   |       \---fs
+|   +---chart.js
+|   |   +---auto
+|   |   +---dist
+|   |   |   +---chunks
+|   |   |   +---controllers
+|   |   |   +---core
+|   |   |   +---elements
+|   |   |   +---helpers
+|   |   |   +---platform
+|   |   |   +---plugins
+|   |   |   |   \---plugin.filler
+|   |   |   +---scales
+|   |   |   \---types
+|   |   \---helpers
+|   +---chokidar
+|   |   \---esm
+|   +---chrome-trace-event
+|   |   \---dist
+|   +---citty
+|   |   \---dist
+|   +---class-transformer
+|   |   +---bundles
+|   |   +---cjs
+|   |   |   +---constants
+|   |   |   +---decorators
+|   |   |   +---enums
+|   |   |   +---interfaces
+|   |   |   |   +---decorator-options
+|   |   |   |   \---metadata
+|   |   |   \---utils
+|   |   +---esm2015
+|   |   |   +---constants
+|   |   |   +---decorators
+|   |   |   +---enums
+|   |   |   +---interfaces
+|   |   |   |   +---decorator-options
+|   |   |   |   \---metadata
+|   |   |   \---utils
+|   |   +---esm5
+|   |   |   +---constants
+|   |   |   +---decorators
+|   |   |   +---enums
+|   |   |   +---interfaces
+|   |   |   |   +---decorator-options
+|   |   |   |   \---metadata
+|   |   |   \---utils
+|   |   \---types
+|   |       +---constants
+|   |       +---decorators
+|   |       +---enums
+|   |       +---interfaces
+|   |       |   +---decorator-options
+|   |       |   \---metadata
+|   |       \---utils
+|   +---class-validator
+|   |   +---bundles
+|   |   +---cjs
+|   |   |   +---decorator
+|   |   |   |   +---array
+|   |   |   |   +---common
+|   |   |   |   +---date
+|   |   |   |   +---number
+|   |   |   |   +---object
+|   |   |   |   +---string
+|   |   |   |   \---typechecker
+|   |   |   +---metadata
+|   |   |   +---utils
+|   |   |   +---validation
+|   |   |   \---validation-schema
+|   |   +---esm2015
+|   |   |   +---decorator
+|   |   |   |   +---array
+|   |   |   |   +---common
+|   |   |   |   +---date
+|   |   |   |   +---number
+|   |   |   |   +---object
+|   |   |   |   +---string
+|   |   |   |   \---typechecker
+|   |   |   +---metadata
+|   |   |   +---utils
+|   |   |   +---validation
+|   |   |   \---validation-schema
+|   |   +---esm5
+|   |   |   +---decorator
+|   |   |   |   +---array
+|   |   |   |   +---common
+|   |   |   |   +---date
+|   |   |   |   +---number
+|   |   |   |   +---object
+|   |   |   |   +---string
+|   |   |   |   \---typechecker
+|   |   |   +---metadata
+|   |   |   +---utils
+|   |   |   +---validation
+|   |   |   \---validation-schema
+|   |   \---types
+|   |       +---decorator
+|   |       |   +---array
+|   |       |   +---common
+|   |       |   +---date
+|   |       |   +---number
+|   |       |   +---object
+|   |       |   +---string
+|   |       |   \---typechecker
+|   |       +---metadata
+|   |       +---utils
+|   |       +---validation
+|   |       \---validation-schema
+|   +---cli-cursor
+|   +---cli-spinners
+|   +---cli-table3
+|   |   \---src
+|   +---cli-width
+|   +---cliui
+|   |   +---build
+|   |   |   \---lib
+|   |   \---node_modules
+|   |       +---ansi-regex
+|   |       +---ansi-styles
+|   |       +---emoji-regex
+|   |       +---string-width
+|   |       +---strip-ansi
+|   |       \---wrap-ansi
+|   +---clone
+|   +---cluster-key-slot
+|   |   \---lib
+|   +---color-convert
+|   +---color-name
+|   +---commander
+|   |   \---typings
+|   +---comment-json
+|   |   \---src
+|   +---concat-map
+|   |   +---example
+|   |   \---test
+|   +---concat-stream
+|   +---concurrently
+|   |   +---dist
+|   |   |   +---bin
+|   |   |   \---lib
+|   |   |       +---command-parser
+|   |   |       \---flow-control
+|   |   +---docs
+|   |   |   \---cli
+|   |   \---node_modules
+|   |       +---chalk
+|   |       |   \---source
+|   |       |       \---vendor
+|   |       |           +---ansi-styles
+|   |       |           \---supports-color
+|   |       \---supports-color
+|   +---confbox
+|   |   \---dist
+|   |       \---_chunks
+|   |           \---libs
+|   +---consola
+|   |   +---dist
+|   |   |   +---chunks
+|   |   |   \---shared
+|   |   \---lib
+|   +---content-disposition
+|   +---content-type
+|   +---cookie
+|   +---cookie-parser
+|   +---cookie-signature
+|   +---cors
+|   |   \---lib
+|   +---cosmiconfig
+|   |   +---dist
+|   |   \---node_modules
+|   |       +---.bin
+|   |       \---js-yaml
+|   |           +---bin
+|   |           +---dist
+|   |           \---lib
+|   |               +---schema
+|   |               \---type
+|   +---create-require
+|   +---cron
+|   |   \---dist
+|   |       \---types
+|   +---debug
+|   |   \---src
+|   +---deepmerge
+|   |   \---dist
+|   +---deepmerge-ts
+|   |   \---dist
+|   +---defaults
+|   +---defu
+|   |   +---dist
+|   |   \---lib
+|   +---denque
+|   +---depd
+|   |   \---lib
+|   |       \---browser
+|   +---destr
+|   |   +---dist
+|   |   \---lib
+|   +---detect-libc
+|   |   \---lib
+|   +---diff
+|   |   +---dist
+|   |   \---lib
+|   |       +---convert
+|   |       +---diff
+|   |       +---patch
+|   |       \---util
+|   +---dompurify
+|   |   +---dist
+|   |   \---src
+|   +---dotenv
+|   |   +---lib
+|   |   \---skills
+|   |       +---dotenv
+|   |       \---dotenvx
+|   +---dotenv-expand
+|   |   +---lib
+|   |   \---node_modules
+|   |       \---dotenv
+|   |           \---lib
+|   +---dunder-proto
+|   |   +---.github
+|   |   \---test
+|   +---ecdsa-sig-formatter
+|   |   \---src
+|   +---ee-first
+|   +---effect
+|   |   +---.index
+|   |   +---Arbitrary
+|   |   +---Array
+|   |   +---BigDecimal
+|   |   +---BigInt
+|   |   +---Boolean
+|   |   +---Brand
+|   |   +---Cache
+|   |   +---Cause
+|   |   +---Channel
+|   |   +---ChildExecutorDecision
+|   |   +---Chunk
+|   |   +---Clock
+|   |   +---Config
+|   |   +---ConfigError
+|   |   +---ConfigProvider
+|   |   +---ConfigProviderPathPatch
+|   |   +---Console
+|   |   +---Context
+|   |   +---Cron
+|   |   +---Data
+|   |   +---DateTime
+|   |   +---DefaultServices
+|   |   +---Deferred
+|   |   +---Differ
+|   |   +---dist
+|   |   |   +---cjs
+|   |   |   |   \---internal
+|   |   |   |       +---channel
+|   |   |   |       +---configProvider
+|   |   |   |       +---defaultServices
+|   |   |   |       +---differ
+|   |   |   |       +---effect
+|   |   |   |       +---encoding
+|   |   |   |       +---fiberRefs
+|   |   |   |       +---hashMap
+|   |   |   |       +---layer
+|   |   |   |       +---managedRuntime
+|   |   |   |       +---metric
+|   |   |   |       +---opCodes
+|   |   |   |       +---redBlackTree
+|   |   |   |       +---schedule
+|   |   |   |       +---schema
+|   |   |   |       +---stm
+|   |   |   |       |   \---opCodes
+|   |   |   |       +---stream
+|   |   |   |       +---supervisor
+|   |   |   |       \---testing
+|   |   |   +---dts
+|   |   |   |   \---internal
+|   |   |   |       +---channel
+|   |   |   |       +---configProvider
+|   |   |   |       +---defaultServices
+|   |   |   |       +---differ
+|   |   |   |       +---effect
+|   |   |   |       +---encoding
+|   |   |   |       +---fiberRefs
+|   |   |   |       +---hashMap
+|   |   |   |       +---layer
+|   |   |   |       +---managedRuntime
+|   |   |   |       +---metric
+|   |   |   |       +---opCodes
+|   |   |   |       +---redBlackTree
+|   |   |   |       +---schedule
+|   |   |   |       +---schema
+|   |   |   |       +---stm
+|   |   |   |       |   \---opCodes
+|   |   |   |       +---stream
+|   |   |   |       +---supervisor
+|   |   |   |       \---testing
+|   |   |   \---esm
+|   |   |       \---internal
+|   |   |           +---channel
+|   |   |           +---configProvider
+|   |   |           +---defaultServices
+|   |   |           +---differ
+|   |   |           +---effect
+|   |   |           +---encoding
+|   |   |           +---fiberRefs
+|   |   |           +---hashMap
+|   |   |           +---layer
+|   |   |           +---managedRuntime
+|   |   |           +---metric
+|   |   |           +---opCodes
+|   |   |           +---redBlackTree
+|   |   |           +---schedule
+|   |   |           +---schema
+|   |   |           +---stm
+|   |   |           |   \---opCodes
+|   |   |           +---stream
+|   |   |           +---supervisor
+|   |   |           \---testing
+|   |   +---Duration
+|   |   +---Effect
+|   |   +---Effectable
+|   |   +---Either
+|   |   +---Encoding
+|   |   +---Equal
+|   |   +---Equivalence
+|   |   +---ExecutionPlan
+|   |   +---ExecutionStrategy
+|   |   +---Exit
+|   |   +---FastCheck
+|   |   +---Fiber
+|   |   +---FiberHandle
+|   |   +---FiberId
+|   |   +---FiberMap
+|   |   +---FiberRef
+|   |   +---FiberRefs
+|   |   +---FiberRefsPatch
+|   |   +---FiberSet
+|   |   +---FiberStatus
+|   |   +---Function
+|   |   +---GlobalValue
+|   |   +---Graph
+|   |   +---GroupBy
+|   |   +---Hash
+|   |   +---HashMap
+|   |   +---HashRing
+|   |   +---HashSet
+|   |   +---HKT
+|   |   +---index
+|   |   +---Inspectable
+|   |   +---Iterable
+|   |   +---JSONSchema
+|   |   +---KeyedPool
+|   |   +---Layer
+|   |   +---LayerMap
+|   |   +---List
+|   |   +---Logger
+|   |   +---LogLevel
+|   |   +---LogSpan
+|   |   +---Mailbox
+|   |   +---ManagedRuntime
+|   |   +---Match
+|   |   +---MergeDecision
+|   |   +---MergeState
+|   |   +---MergeStrategy
+|   |   +---Metric
+|   |   +---MetricBoundaries
+|   |   +---MetricHook
+|   |   +---MetricKey
+|   |   +---MetricKeyType
+|   |   +---MetricLabel
+|   |   +---MetricPair
+|   |   +---MetricPolling
+|   |   +---MetricRegistry
+|   |   +---MetricState
+|   |   +---Micro
+|   |   +---ModuleVersion
+|   |   +---MutableHashMap
+|   |   +---MutableHashSet
+|   |   +---MutableList
+|   |   +---MutableQueue
+|   |   +---MutableRef
+|   |   +---NonEmptyIterable
+|   |   +---Number
+|   |   +---Option
+|   |   +---Order
+|   |   +---Ordering
+|   |   +---ParseResult
+|   |   +---PartitionedSemaphore
+|   |   +---Pipeable
+|   |   +---Pool
+|   |   +---Predicate
+|   |   +---Pretty
+|   |   +---PrimaryKey
+|   |   +---PubSub
+|   |   +---Queue
+|   |   +---Random
+|   |   +---RateLimiter
+|   |   +---RcMap
+|   |   +---RcRef
+|   |   +---Readable
+|   |   +---Record
+|   |   +---Redacted
+|   |   +---RedBlackTree
+|   |   +---Ref
+|   |   +---RegExp
+|   |   +---Reloadable
+|   |   +---Request
+|   |   +---RequestBlock
+|   |   +---RequestResolver
+|   |   +---Resource
+|   |   +---Runtime
+|   |   +---RuntimeFlags
+|   |   +---RuntimeFlagsPatch
+|   |   +---Schedule
+|   |   +---ScheduleDecision
+|   |   +---ScheduleInterval
+|   |   +---ScheduleIntervals
+|   |   +---Scheduler
+|   |   +---Schema
+|   |   +---SchemaAST
+|   |   +---Scope
+|   |   +---ScopedCache
+|   |   +---ScopedRef
+|   |   +---Secret
+|   |   +---SingleProducerAsyncInput
+|   |   +---Sink
+|   |   +---SortedMap
+|   |   +---SortedSet
+|   |   +---src
+|   |   |   \---internal
+|   |   |       +---channel
+|   |   |       +---configProvider
+|   |   |       +---defaultServices
+|   |   |       +---differ
+|   |   |       +---effect
+|   |   |       +---encoding
+|   |   |       +---fiberRefs
+|   |   |       +---hashMap
+|   |   |       +---layer
+|   |   |       +---managedRuntime
+|   |   |       +---metric
+|   |   |       +---opCodes
+|   |   |       +---redBlackTree
+|   |   |       +---schedule
+|   |   |       +---schema
+|   |   |       +---stm
+|   |   |       |   \---opCodes
+|   |   |       +---stream
+|   |   |       +---supervisor
+|   |   |       \---testing
+|   |   +---STM
+|   |   +---Stream
+|   |   +---Streamable
+|   |   +---StreamEmit
+|   |   +---StreamHaltStrategy
+|   |   +---String
+|   |   +---Struct
+|   |   +---Subscribable
+|   |   +---SubscriptionRef
+|   |   +---Supervisor
+|   |   +---Symbol
+|   |   +---SynchronizedRef
+|   |   +---Take
+|   |   +---TArray
+|   |   +---TDeferred
+|   |   +---TestAnnotation
+|   |   +---TestAnnotationMap
+|   |   +---TestAnnotations
+|   |   +---TestClock
+|   |   +---TestConfig
+|   |   +---TestContext
+|   |   +---TestLive
+|   |   +---TestServices
+|   |   +---TestSized
+|   |   +---TMap
+|   |   +---TPriorityQueue
+|   |   +---TPubSub
+|   |   +---TQueue
+|   |   +---Tracer
+|   |   +---TRandom
+|   |   +---TReentrantLock
+|   |   +---TRef
+|   |   +---Trie
+|   |   +---TSemaphore
+|   |   +---TSet
+|   |   +---TSubscriptionRef
+|   |   +---Tuple
+|   |   +---Types
+|   |   +---Unify
+|   |   +---UpstreamPullRequest
+|   |   +---UpstreamPullStrategy
+|   |   \---Utils
+|   +---electron-to-chromium
+|   +---emoji-regex
+|   |   \---es2015
+|   +---empathic
+|   +---encodeurl
+|   +---engine.io
+|   |   +---build
+|   |   |   +---contrib
+|   |   |   +---parser-v3
+|   |   |   +---transports
+|   |   |   +---transports-uws
+|   |   |   \---utils
+|   |   \---node_modules
+|   |       +---accepts
+|   |       +---mime-db
+|   |       +---mime-types
+|   |       \---negotiator
+|   |           \---lib
+|   +---engine.io-client
+|   |   +---build
+|   |   |   +---cjs
+|   |   |   |   +---contrib
+|   |   |   |   \---transports
+|   |   |   +---esm
+|   |   |   |   +---contrib
+|   |   |   |   \---transports
+|   |   |   \---esm-debug
+|   |   |       +---contrib
+|   |   |       \---transports
+|   |   \---dist
+|   +---engine.io-parser
+|   |   \---build
+|   |       +---cjs
+|   |       |   \---contrib
+|   |       \---esm
+|   |           \---contrib
+|   +---enhanced-resolve
+|   |   \---lib
+|   |       \---util
+|   +---env-paths
+|   +---error-ex
+|   +---es-define-property
+|   |   +---.github
+|   |   \---test
+|   +---es-errors
+|   |   +---.github
+|   |   \---test
+|   +---es-module-lexer
+|   |   +---dist
+|   |   \---types
+|   +---es-object-atoms
+|   |   +---.github
+|   |   \---test
+|   +---esbuild
+|   |   +---bin
+|   |   \---lib
+|   +---escalade
+|   |   +---dist
+|   |   \---sync
+|   +---escape-html
+|   +---eslint-scope
+|   |   \---lib
+|   +---esprima
+|   |   +---bin
+|   |   \---dist
+|   +---esrecurse
+|   |   \---node_modules
+|   |       \---estraverse
+|   +---estraverse
+|   +---etag
+|   +---events
+|   |   +---.github
+|   |   \---tests
+|   +---express
+|   |   +---lib
+|   |   \---node_modules
+|   |       \---cookie-signature
+|   +---exsolve
+|   |   \---dist
+|   +---fast-check
+|   |   \---lib
+|   |       +---arbitrary
+|   |       |   +---_internals
+|   |       |   |   +---builders
+|   |       |   |   +---data
+|   |       |   |   +---helpers
+|   |       |   |   +---implementations
+|   |       |   |   +---interfaces
+|   |       |   |   \---mappers
+|   |       |   \---_shared
+|   |       +---check
+|   |       |   +---arbitrary
+|   |       |   |   \---definition
+|   |       |   +---model
+|   |       |   |   +---command
+|   |       |   |   \---commands
+|   |       |   +---precondition
+|   |       |   +---property
+|   |       |   \---runner
+|   |       |       +---configuration
+|   |       |       +---reporter
+|   |       |       \---utils
+|   |       +---esm
+|   |       |   +---arbitrary
+|   |       |   |   +---_internals
+|   |       |   |   |   +---builders
+|   |       |   |   |   +---data
+|   |       |   |   |   +---helpers
+|   |       |   |   |   +---implementations
+|   |       |   |   |   +---interfaces
+|   |       |   |   |   \---mappers
+|   |       |   |   \---_shared
+|   |       |   +---check
+|   |       |   |   +---arbitrary
+|   |       |   |   |   \---definition
+|   |       |   |   +---model
+|   |       |   |   |   +---command
+|   |       |   |   |   \---commands
+|   |       |   |   +---precondition
+|   |       |   |   +---property
+|   |       |   |   \---runner
+|   |       |   |       +---configuration
+|   |       |   |       +---reporter
+|   |       |   |       \---utils
+|   |       |   +---random
+|   |       |   |   \---generator
+|   |       |   +---stream
+|   |       |   +---types
+|   |       |   |   +---arbitrary
+|   |       |   |   |   +---_internals
+|   |       |   |   |   |   +---builders
+|   |       |   |   |   |   +---data
+|   |       |   |   |   |   +---helpers
+|   |       |   |   |   |   +---implementations
+|   |       |   |   |   |   +---interfaces
+|   |       |   |   |   |   \---mappers
+|   |       |   |   |   \---_shared
+|   |       |   |   +---check
+|   |       |   |   |   +---arbitrary
+|   |       |   |   |   |   \---definition
+|   |       |   |   |   +---model
+|   |       |   |   |   |   +---command
+|   |       |   |   |   |   \---commands
+|   |       |   |   |   +---precondition
+|   |       |   |   |   +---property
+|   |       |   |   |   \---runner
+|   |       |   |   |       +---configuration
+|   |       |   |   |       +---reporter
+|   |       |   |   |       \---utils
+|   |       |   |   +---random
+|   |       |   |   |   \---generator
+|   |       |   |   +---stream
+|   |       |   |   \---utils
+|   |       |   \---utils
+|   |       +---random
+|   |       |   \---generator
+|   |       +---stream
+|   |       +---types
+|   |       |   +---arbitrary
+|   |       |   |   +---_internals
+|   |       |   |   |   +---builders
+|   |       |   |   |   +---data
+|   |       |   |   |   +---helpers
+|   |       |   |   |   +---implementations
+|   |       |   |   |   +---interfaces
+|   |       |   |   |   \---mappers
+|   |       |   |   \---_shared
+|   |       |   +---check
+|   |       |   |   +---arbitrary
+|   |       |   |   |   \---definition
+|   |       |   |   +---model
+|   |       |   |   |   +---command
+|   |       |   |   |   \---commands
+|   |       |   |   +---precondition
+|   |       |   |   +---property
+|   |       |   |   \---runner
+|   |       |   |       +---configuration
+|   |       |   |       +---reporter
+|   |       |   |       \---utils
+|   |       |   +---random
+|   |       |   |   \---generator
+|   |       |   +---stream
+|   |       |   \---utils
+|   |       \---utils
+|   +---fast-deep-equal
+|   |   \---es6
+|   +---fast-json-stable-stringify
+|   |   +---.github
+|   |   +---benchmark
+|   |   +---example
+|   |   \---test
+|   +---fast-safe-stringify
+|   +---fast-uri
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---benchmark
+|   |   +---lib
+|   |   +---test
+|   |   |   \---fixtures
+|   |   \---types
+|   +---fdir
+|   |   \---dist
+|   +---ffmpeg-static
+|   |   \---types
+|   +---ffprobe-static
+|   |   +---bin
+|   |   |   +---darwin
+|   |   |   |   +---arm64
+|   |   |   |   \---x64
+|   |   |   +---linux
+|   |   |   |   +---ia32
+|   |   |   |   \---x64
+|   |   |   \---win32
+|   |   |       +---ia32
+|   |   |       \---x64
+|   |   \---tests
+|   +---file-type
+|   +---finalhandler
+|   +---fluent-ffmpeg
+|   |   +---.vscode
+|   |   +---coverage
+|   |   |   +---lcov-report
+|   |   |   |   +---src
+|   |   |   |   |   \---utils
+|   |   |   |   \---tests
+|   |   |   |       +---acceptance
+|   |   |   |       +---helpers
+|   |   |   |       \---integration
+|   |   |   \---tmp
+|   |   +---doc
+|   |   |   +---scripts
+|   |   |   |   \---prettify
+|   |   |   \---styles
+|   |   +---lib
+|   |   |   +---options
+|   |   |   \---presets
+|   |   +---OLD
+|   |   \---tools
+|   |       \---jsdoc-template
+|   |           +---static
+|   |           |   +---scripts
+|   |           |   |   \---prettify
+|   |           |   \---styles
+|   |           \---tmpl
+|   +---fork-ts-checker-webpack-plugin
+|   |   \---lib
+|   |       +---formatter
+|   |       |   \---types
+|   |       +---hooks
+|   |       +---issue
+|   |       +---rpc
+|   |       +---typescript
+|   |       |   \---worker
+|   |       |       \---lib
+|   |       |           +---file-system
+|   |       |           +---host
+|   |       |           \---program
+|   |       +---utils
+|   |       |   +---async
+|   |       |   \---path
+|   |       \---watch
+|   +---forwarded
+|   +---fresh
+|   +---fs-extra
+|   |   \---lib
+|   |       +---copy
+|   |       +---empty
+|   |       +---ensure
+|   |       +---fs
+|   |       +---json
+|   |       +---mkdirs
+|   |       +---move
+|   |       +---output-file
+|   |       +---path-exists
+|   |       +---remove
+|   |       \---util
+|   +---fs-monkey
+|   |   +---docs
+|   |   |   \---api
+|   |   \---lib
+|   |       \---util
+|   +---function-bind
+|   |   +---.github
+|   |   \---test
+|   +---get-caller-file
+|   +---get-east-asian-width
+|   +---get-intrinsic
+|   |   +---.github
+|   |   \---test
+|   +---get-proto
+|   |   +---.github
+|   |   \---test
+|   +---giget
+|   |   \---dist
+|   |       \---shared
+|   +---glob
+|   |   +---dist
+|   |   |   +---commonjs
+|   |   |   \---esm
+|   |   \---node_modules
+|   |       +---balanced-match
+|   |       |   \---dist
+|   |       |       +---commonjs
+|   |       |       \---esm
+|   |       +---brace-expansion
+|   |       |   \---dist
+|   |       |       +---commonjs
+|   |       |       \---esm
+|   |       \---minimatch
+|   |           \---dist
+|   |               +---commonjs
+|   |               \---esm
+|   +---glob-to-regexp
+|   +---gopd
+|   |   +---.github
+|   |   \---test
+|   +---graceful-fs
+|   +---has-flag
+|   +---has-symbols
+|   |   +---.github
+|   |   \---test
+|   |       \---shams
+|   +---hasown
+|   |   \---.github
+|   +---helmet
+|   +---http-errors
+|   +---http-response-object
+|   |   +---lib
+|   |   \---node_modules
+|   |       \---@types
+|   |           \---node
+|   |               \---ts3.6
+|   +---https-proxy-agent
+|   |   \---dist
+|   +---iconv-lite
+|   |   +---encodings
+|   |   |   \---tables
+|   |   +---lib
+|   |   |   \---helpers
+|   |   \---types
+|   +---ieee754
+|   +---immutable
+|   |   \---dist
+|   +---import-fresh
+|   +---inherits
+|   +---ioredis
+|   |   \---built
+|   |       +---cluster
+|   |       +---connectors
+|   |       |   \---SentinelConnector
+|   |       +---constants
+|   |       +---errors
+|   |       +---redis
+|   |       \---utils
+|   +---ipaddr.js
+|   |   \---lib
+|   +---is-arrayish
+|   +---is-extglob
+|   +---is-fullwidth-code-point
+|   +---is-glob
+|   +---is-interactive
+|   +---is-promise
+|   +---is-unicode-supported
+|   +---isexe
+|   |   \---test
+|   +---iterare
+|   |   \---lib
+|   +---jest-worker
+|   |   +---build
+|   |   |   +---base
+|   |   |   \---workers
+|   |   \---node_modules
+|   |       \---supports-color
+|   +---jiti
+|   |   +---dist
+|   |   \---lib
+|   +---js-tokens
+|   +---js-yaml
+|   |   +---bin
+|   |   \---dist
+|   |       \---browser
+|   +---json-parse-even-better-errors
+|   +---json-schema-traverse
+|   |   +---.github
+|   |   |   \---workflows
+|   |   \---spec
+|   |       \---fixtures
+|   +---json5
+|   |   +---dist
+|   |   \---lib
+|   +---jsonc-parser
+|   |   \---lib
+|   |       +---esm
+|   |       |   \---impl
+|   |       \---umd
+|   |           \---impl
+|   +---jsonfile
+|   +---jsonwebtoken
+|   |   \---lib
+|   +---jwa
+|   +---jws
+|   |   \---lib
+|   +---libphonenumber-js
+|   |   +---build
+|   |   |   +---findNumbers
+|   |   |   +---helpers
+|   |   |   |   \---extension
+|   |   |   +---legacy
+|   |   |   \---tools
+|   |   +---bundle
+|   |   +---core
+|   |   |   \---es6
+|   |   +---es6
+|   |   |   +---findNumbers
+|   |   |   +---helpers
+|   |   |   |   \---extension
+|   |   |   +---legacy
+|   |   |   \---tools
+|   |   +---es6-modern
+|   |   |   +---findNumbers
+|   |   |   +---helpers
+|   |   |   |   \---extension
+|   |   |   +---legacy
+|   |   |   \---tools
+|   |   +---index.es6.exports
+|   |   +---max
+|   |   |   +---es6
+|   |   |   |   \---exports
+|   |   |   +---exports
+|   |   |   \---metadata
+|   |   +---min
+|   |   |   +---es6
+|   |   |   |   \---exports
+|   |   |   +---exports
+|   |   |   \---metadata
+|   |   +---mobile
+|   |   |   +---es6
+|   |   |   |   \---exports
+|   |   |   +---examples
+|   |   |   +---exports
+|   |   |   \---metadata
+|   |   \---source
+|   |       +---findNumbers
+|   |       +---helpers
+|   |       |   \---extension
+|   |       +---legacy
+|   |       \---tools
+|   +---lines-and-columns
+|   |   \---build
+|   +---load-esm
+|   +---loader-runner
+|   |   \---lib
+|   +---lodash
+|   |   \---fp
+|   +---lodash.includes
+|   +---lodash.isboolean
+|   +---lodash.isinteger
+|   +---lodash.isnumber
+|   +---lodash.isplainobject
+|   +---lodash.isstring
+|   +---lodash.once
+|   +---log-symbols
+|   +---lru-cache
+|   |   \---dist
+|   |       +---commonjs
+|   |       |   +---browser
+|   |       |   \---node
+|   |       \---esm
+|   |           +---browser
+|   |           \---node
+|   +---luxon
+|   |   +---build
+|   |   |   +---amd
+|   |   |   +---cjs-browser
+|   |   |   +---es6
+|   |   |   +---global
+|   |   |   \---node
+|   |   \---src
+|   |       +---impl
+|   |       \---zones
+|   +---magic-string
+|   |   \---dist
+|   +---make-error
+|   |   \---dist
+|   +---marked
+|   |   +---bin
+|   |   +---lib
+|   |   \---man
+|   +---math-intrinsics
+|   |   +---.github
+|   |   +---constants
+|   |   \---test
+|   +---media-typer
+|   +---memfs
+|   |   \---lib
+|   |       \---internal
+|   +---merge-descriptors
+|   +---merge-stream
+|   +---mime-db
+|   +---mime-types
+|   +---mimic-fn
+|   +---minimatch
+|   +---minimist
+|   |   +---.github
+|   |   +---example
+|   |   \---test
+|   +---minipass
+|   |   \---dist
+|   |       +---commonjs
+|   |       \---esm
+|   +---ms
+|   +---multer
+|   |   +---lib
+|   |   +---node_modules
+|   |   |   +---media-typer
+|   |   |   +---mime-db
+|   |   |   +---mime-types
+|   |   |   \---type-is
+|   |   \---storage
+|   +---mute-stream
+|   |   \---lib
+|   +---nanoid
+|   |   +---async
+|   |   +---bin
+|   |   +---non-secure
+|   |   \---url-alphabet
+|   +---negotiator
+|   |   +---lib
+|   |   \---node_modules
+|   |       \---content-type
+|   |           \---dist
+|   +---neo-async
+|   +---node-abort-controller
+|   |   +---.github
+|   |   |   \---workflows
+|   |   \---__tests__
+|   +---node-addon-api
+|   |   \---tools
+|   +---node-emoji
+|   |   +---.github
+|   |   +---lib
+|   |   \---test
+|   +---node-fetch-native
+|   |   +---dist
+|   |   |   +---chunks
+|   |   |   \---shared
+|   |   \---lib
+|   +---node-gyp-build
+|   +---node-releases
+|   |   \---data
+|   |       +---processed
+|   |       \---release-schedule
+|   +---nodemailer
+|   |   \---dist
+|   |       +---cjs
+|   |       |   +---addressparser
+|   |       |   +---base64
+|   |       |   +---dkim
+|   |       |   +---fetch
+|   |       |   +---json-transport
+|   |       |   +---mail-composer
+|   |       |   +---mailer
+|   |       |   +---mime-funcs
+|   |       |   +---mime-node
+|   |       |   +---punycode
+|   |       |   +---qp
+|   |       |   +---sendmail-transport
+|   |       |   +---ses-transport
+|   |       |   +---shared
+|   |       |   +---smtp-connection
+|   |       |   +---smtp-pool
+|   |       |   +---smtp-transport
+|   |       |   +---stream-transport
+|   |       |   +---well-known
+|   |       |   \---xoauth2
+|   |       +---esm
+|   |       |   +---addressparser
+|   |       |   +---base64
+|   |       |   +---dkim
+|   |       |   +---fetch
+|   |       |   +---json-transport
+|   |       |   +---mail-composer
+|   |       |   +---mailer
+|   |       |   +---mime-funcs
+|   |       |   +---mime-node
+|   |       |   +---punycode
+|   |       |   +---qp
+|   |       |   +---sendmail-transport
+|   |       |   +---ses-transport
+|   |       |   +---shared
+|   |       |   +---smtp-connection
+|   |       |   +---smtp-pool
+|   |       |   +---smtp-transport
+|   |       |   +---stream-transport
+|   |       |   +---well-known
+|   |       |   \---xoauth2
+|   |       \---well-known
+|   +---nypm
+|   |   +---dist
+|   |   \---node_modules
+|   |       \---citty
+|   |           \---dist
+|   |               \---_chunks
+|   |                   \---libs
+|   +---object-assign
+|   +---object-hash
+|   |   \---dist
+|   +---object-inspect
+|   |   +---.github
+|   |   +---example
+|   |   \---test
+|   |       \---browser
+|   +---ohash
+|   |   \---dist
+|   |       +---crypto
+|   |       |   +---js
+|   |       |   \---node
+|   |       +---utils
+|   |       \---_chunks
+|   +---on-finished
+|   +---once
+|   +---onetime
+|   +---ora
+|   +---parent-module
+|   +---parse-cache-control
+|   +---parse-json
+|   +---parseurl
+|   +---passport
+|   |   +---etc
+|   |   +---lib
+|   |   |   +---errors
+|   |   |   +---framework
+|   |   |   +---http
+|   |   |   +---middleware
+|   |   |   \---strategies
+|   |   \---sponsors
+|   +---passport-jwt
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---docs
+|   |   +---lib
+|   |   |   \---helpers
+|   |   \---test
+|   +---passport-strategy
+|   |   \---lib
+|   +---path-scurry
+|   |   \---dist
+|   |       +---commonjs
+|   |       \---esm
+|   +---path-to-regexp
+|   |   \---dist
+|   +---path-type
+|   +---pathe
+|   |   \---dist
+|   |       \---shared
+|   +---pause
+|   +---perfect-debounce
+|   |   \---dist
+|   +---picocolors
+|   +---picomatch
+|   |   \---lib
+|   +---pkg-types
+|   |   +---dist
+|   |   \---node_modules
+|   |       \---confbox
+|   |           \---dist
+|   |               \---_chunks
+|   |                   \---libs
+|   +---pluralize
+|   +---postcss
+|   |   \---lib
+|   +---prisma
+|   |   +---build
+|   |   |   \---public
+|   |   |       +---assets
+|   |   |       +---http
+|   |   |       \---pages
+|   |   |           \---http
+|   |   +---dist
+|   |   |   \---cli
+|   |   |       \---src
+|   |   +---preinstall
+|   |   +---prisma-client
+|   |   |   +---generator-build
+|   |   |   +---runtime
+|   |   |   \---scripts
+|   |   \---scripts
+|   +---progress
+|   |   \---lib
+|   +---proxy-addr
+|   +---punycode
+|   +---pure-rand
+|   |   \---lib
+|   |       +---distribution
+|   |       |   \---internals
+|   |       +---esm
+|   |       |   +---distribution
+|   |       |   |   \---internals
+|   |       |   +---generator
+|   |       |   \---types
+|   |       |       +---distribution
+|   |       |       |   \---internals
+|   |       |       \---generator
+|   |       +---generator
+|   |       \---types
+|   |           +---distribution
+|   |           |   \---internals
+|   |           \---generator
+|   +---qs
+|   |   +---.github
+|   |   +---dist
+|   |   +---lib
+|   |   \---test
+|   +---range-parser
+|   +---raw-body
+|   +---rc9
+|   |   \---dist
+|   +---readable-stream
+|   |   \---lib
+|   |       \---internal
+|   |           \---streams
+|   +---readdirp
+|   |   \---esm
+|   +---redis-errors
+|   |   \---lib
+|   +---redis-parser
+|   |   \---lib
+|   +---reflect-metadata
+|   +---require-from-string
+|   +---resolve-from
+|   +---restore-cursor
+|   |   \---node_modules
+|   |       \---signal-exit
+|   +---rollup
+|   |   \---dist
+|   |       +---bin
+|   |       +---es
+|   |       |   \---shared
+|   |       \---shared
+|   +---router
+|   |   \---lib
+|   +---rxjs
+|   |   +---ajax
+|   |   +---dist
+|   |   |   +---bundles
+|   |   |   +---cjs
+|   |   |   |   +---ajax
+|   |   |   |   +---fetch
+|   |   |   |   +---internal
+|   |   |   |   |   +---ajax
+|   |   |   |   |   +---observable
+|   |   |   |   |   |   \---dom
+|   |   |   |   |   +---operators
+|   |   |   |   |   +---scheduled
+|   |   |   |   |   +---scheduler
+|   |   |   |   |   +---symbol
+|   |   |   |   |   +---testing
+|   |   |   |   |   \---util
+|   |   |   |   +---operators
+|   |   |   |   +---testing
+|   |   |   |   \---webSocket
+|   |   |   +---esm
+|   |   |   |   +---ajax
+|   |   |   |   +---fetch
+|   |   |   |   +---internal
+|   |   |   |   |   +---ajax
+|   |   |   |   |   +---observable
+|   |   |   |   |   |   \---dom
+|   |   |   |   |   +---operators
+|   |   |   |   |   +---scheduled
+|   |   |   |   |   +---scheduler
+|   |   |   |   |   +---symbol
+|   |   |   |   |   +---testing
+|   |   |   |   |   \---util
+|   |   |   |   +---operators
+|   |   |   |   +---testing
+|   |   |   |   \---webSocket
+|   |   |   +---esm5
+|   |   |   |   +---ajax
+|   |   |   |   +---fetch
+|   |   |   |   +---internal
+|   |   |   |   |   +---ajax
+|   |   |   |   |   +---observable
+|   |   |   |   |   |   \---dom
+|   |   |   |   |   +---operators
+|   |   |   |   |   +---scheduled
+|   |   |   |   |   +---scheduler
+|   |   |   |   |   +---symbol
+|   |   |   |   |   +---testing
+|   |   |   |   |   \---util
+|   |   |   |   +---operators
+|   |   |   |   +---testing
+|   |   |   |   \---webSocket
+|   |   |   \---types
+|   |   |       +---ajax
+|   |   |       +---fetch
+|   |   |       +---internal
+|   |   |       |   +---ajax
+|   |   |       |   +---observable
+|   |   |       |   |   \---dom
+|   |   |       |   +---operators
+|   |   |       |   +---scheduled
+|   |   |       |   +---scheduler
+|   |   |       |   +---symbol
+|   |   |       |   +---testing
+|   |   |       |   \---util
+|   |   |       +---operators
+|   |   |       +---testing
+|   |   |       \---webSocket
+|   |   +---fetch
+|   |   +---operators
+|   |   +---src
+|   |   |   +---ajax
+|   |   |   +---fetch
+|   |   |   +---internal
+|   |   |   |   +---ajax
+|   |   |   |   +---observable
+|   |   |   |   |   \---dom
+|   |   |   |   +---operators
+|   |   |   |   +---scheduled
+|   |   |   |   +---scheduler
+|   |   |   |   +---symbol
+|   |   |   |   +---testing
+|   |   |   |   \---util
+|   |   |   +---operators
+|   |   |   +---testing
+|   |   |   \---webSocket
+|   |   +---testing
+|   |   \---webSocket
+|   +---safe-buffer
+|   +---safer-buffer
+|   +---sass
+|   |   +---node_modules
+|   |   |   +---chokidar
+|   |   |   \---readdirp
+|   |   \---types
+|   |       +---legacy
+|   |       +---logger
+|   |       +---util
+|   |       \---value
+|   +---schema-utils
+|   |   +---declarations
+|   |   |   +---keywords
+|   |   |   \---util
+|   |   +---dist
+|   |   |   +---keywords
+|   |   |   \---util
+|   |   \---node_modules
+|   |       +---ajv
+|   |       |   +---dist
+|   |       |   +---lib
+|   |       |   |   +---compile
+|   |       |   |   +---dot
+|   |       |   |   +---dotjs
+|   |       |   |   \---refs
+|   |       |   \---scripts
+|   |       +---ajv-keywords
+|   |       |   \---keywords
+|   |       |       +---dot
+|   |       |       \---dotjs
+|   |       \---json-schema-traverse
+|   |           \---spec
+|   |               \---fixtures
+|   +---semver
+|   |   +---bin
+|   |   +---classes
+|   |   +---functions
+|   |   +---internal
+|   |   \---ranges
+|   +---send
+|   +---serve-static
+|   +---setprototypeof
+|   |   \---test
+|   +---sharp
+|   |   +---dist
+|   |   +---install
+|   |   +---lib
+|   |   \---src
+|   +---shell-quote
+|   |   +---.github
+|   |   \---test
+|   +---side-channel
+|   |   +---.github
+|   |   \---test
+|   +---side-channel-list
+|   |   +---.github
+|   |   \---test
+|   +---side-channel-map
+|   |   +---.github
+|   |   \---test
+|   +---side-channel-weakmap
+|   |   +---.github
+|   |   \---test
+|   +---signal-exit
+|   |   \---dist
+|   |       +---cjs
+|   |       \---mjs
+|   +---socket.io
+|   |   +---client-dist
+|   |   +---dist
+|   |   \---node_modules
+|   |       +---accepts
+|   |       +---mime-db
+|   |       +---mime-types
+|   |       \---negotiator
+|   |           \---lib
+|   +---socket.io-adapter
+|   |   \---dist
+|   |       \---contrib
+|   +---socket.io-client
+|   |   +---build
+|   |   |   +---cjs
+|   |   |   |   \---contrib
+|   |   |   +---esm
+|   |   |   |   \---contrib
+|   |   |   \---esm-debug
+|   |   |       \---contrib
+|   |   \---dist
+|   +---socket.io-parser
+|   |   \---build
+|   |       +---cjs
+|   |       +---esm
+|   |       \---esm-debug
+|   +---source-map
+|   |   +---dist
+|   |   \---lib
+|   +---source-map-js
+|   |   \---lib
+|   +---source-map-support
+|   |   \---node_modules
+|   |       \---source-map
+|   |           +---dist
+|   |           \---lib
+|   +---standard-as-callback
+|   |   \---built
+|   +---statuses
+|   +---streamsearch
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---lib
+|   |   \---test
+|   +---string-width
+|   +---string_decoder
+|   |   \---lib
+|   +---strip-ansi
+|   +---strip-bom
+|   +---strtok3
+|   |   \---lib
+|   |       \---stream
+|   +---supports-color
+|   +---swagger-ui-dist
+|   +---symbol-observable
+|   |   +---es
+|   |   \---lib
+|   +---tapable
+|   |   \---lib
+|   +---terser
+|   |   +---bin
+|   |   +---dist
+|   |   +---lib
+|   |   |   +---compress
+|   |   |   \---utils
+|   |   +---node_modules
+|   |   |   \---commander
+|   |   |       \---typings
+|   |   \---tools
+|   +---terser-webpack-plugin
+|   |   +---dist
+|   |   +---node_modules
+|   |   |   +---ajv
+|   |   |   |   +---dist
+|   |   |   |   |   +---compile
+|   |   |   |   |   |   +---codegen
+|   |   |   |   |   |   +---jtd
+|   |   |   |   |   |   \---validate
+|   |   |   |   |   +---refs
+|   |   |   |   |   |   +---json-schema-2019-09
+|   |   |   |   |   |   |   \---meta
+|   |   |   |   |   |   \---json-schema-2020-12
+|   |   |   |   |   |       \---meta
+|   |   |   |   |   +---runtime
+|   |   |   |   |   +---standalone
+|   |   |   |   |   +---types
+|   |   |   |   |   \---vocabularies
+|   |   |   |   |       +---applicator
+|   |   |   |   |       +---core
+|   |   |   |   |       +---discriminator
+|   |   |   |   |       +---dynamic
+|   |   |   |   |       +---format
+|   |   |   |   |       +---jtd
+|   |   |   |   |       +---unevaluated
+|   |   |   |   |       \---validation
+|   |   |   |   \---lib
+|   |   |   |       +---compile
+|   |   |   |       |   +---codegen
+|   |   |   |       |   +---jtd
+|   |   |   |       |   \---validate
+|   |   |   |       +---refs
+|   |   |   |       |   +---json-schema-2019-09
+|   |   |   |       |   |   \---meta
+|   |   |   |       |   \---json-schema-2020-12
+|   |   |   |       |       \---meta
+|   |   |   |       +---runtime
+|   |   |   |       +---standalone
+|   |   |   |       +---types
+|   |   |   |       \---vocabularies
+|   |   |   |           +---applicator
+|   |   |   |           +---core
+|   |   |   |           +---discriminator
+|   |   |   |           +---dynamic
+|   |   |   |           +---format
+|   |   |   |           +---jtd
+|   |   |   |           +---unevaluated
+|   |   |   |           \---validation
+|   |   |   \---schema-utils
+|   |   |       +---declarations
+|   |   |       |   +---keywords
+|   |   |       |   \---util
+|   |   |       \---dist
+|   |   |           +---keywords
+|   |   |           \---util
+|   |   \---types
+|   +---tinyexec
+|   |   \---dist
+|   +---tinyglobby
+|   |   \---dist
+|   +---toidentifier
+|   +---token-types
+|   |   \---lib
+|   +---tree-kill
+|   +---ts-node
+|   |   +---dist
+|   |   |   +---child
+|   |   |   \---transpilers
+|   |   +---dist-raw
+|   |   +---esm
+|   |   +---node10
+|   |   +---node12
+|   |   +---node14
+|   |   +---node16
+|   |   +---register
+|   |   \---transpilers
+|   +---tsconfig-paths
+|   |   +---lib
+|   |   |   \---__tests__
+|   |   |       \---data
+|   |   \---src
+|   |       \---__tests__
+|   |           \---data
+|   +---tsconfig-paths-webpack-plugin
+|   |   +---.github
+|   |   |   \---workflows
+|   |   +---.husky
+|   |   +---coverage
+|   |   |   \---lcov-report
+|   |   +---examples
+|   |   |   \---referenceExample
+|   |   +---lib
+|   |   |   \---__tests__
+|   |   \---temp
+|   +---tslib
+|   |   \---modules
+|   +---tsx
+|   |   +---dist
+|   |   |   +---cjs
+|   |   |   |   \---api
+|   |   |   \---esm
+|   |   |       \---api
+|   |   \---node_modules
+|   |       +---.bin
+|   |       +---@esbuild
+|   |       |   \---win32-x64
+|   |       \---esbuild
+|   |           +---bin
+|   |           \---lib
+|   +---type-is
+|   |   \---node_modules
+|   |       \---content-type
+|   |           \---dist
+|   +---typedarray
+|   |   +---example
+|   |   \---test
+|   |       \---server
+|   +---typescript
+|   |   +---bin
+|   |   \---lib
+|   |       +---cs
+|   |       +---de
+|   |       +---es
+|   |       +---fr
+|   |       +---it
+|   |       +---ja
+|   |       +---ko
+|   |       +---pl
+|   |       +---pt-br
+|   |       +---ru
+|   |       +---tr
+|   |       +---zh-cn
+|   |       \---zh-tw
+|   +---uid
+|   |   +---dist
+|   |   +---secure
+|   |   \---single
+|   +---uint8array-extras
+|   +---undici-types
+|   +---universalify
+|   +---unpipe
+|   +---update-browserslist-db
+|   +---uri-js
+|   |   \---dist
+|   |       +---es5
+|   |       \---esnext
+|   |           \---schemes
+|   +---util-deprecate
+|   +---utils-merge
+|   +---v8-compile-cache-lib
+|   +---validator
+|   |   +---es
+|   |   |   \---lib
+|   |   |       \---util
+|   |   \---lib
+|   |       \---util
+|   +---vary
+|   +---vite
+|   |   +---bin
+|   |   +---dist
+|   |   |   +---client
+|   |   |   +---node
+|   |   |   |   \---chunks
+|   |   |   \---node-cjs
+|   |   +---misc
+|   |   \---types
+|   |       \---internal
+|   +---watchpack
+|   |   +---lib
+|   |   |   \---util
+|   |   \---types
+|   |       \---util
+|   +---wcwidth
+|   |   +---docs
+|   |   \---test
+|   +---webpack
+|   |   +---bin
+|   |   +---hot
+|   |   +---lib
+|   |   |   +---asset
+|   |   |   +---async-modules
+|   |   |   +---cache
+|   |   |   +---config
+|   |   |   +---container
+|   |   |   +---css
+|   |   |   +---debug
+|   |   |   +---dependencies
+|   |   |   +---electron
+|   |   |   +---errors
+|   |   |   +---esm
+|   |   |   +---hmr
+|   |   |   +---ids
+|   |   |   +---javascript
+|   |   |   +---json
+|   |   |   +---library
+|   |   |   +---logging
+|   |   |   +---node
+|   |   |   +---optimize
+|   |   |   +---performance
+|   |   |   +---prefetch
+|   |   |   +---rules
+|   |   |   +---runtime
+|   |   |   +---schemes
+|   |   |   +---serialization
+|   |   |   +---sharing
+|   |   |   +---stats
+|   |   |   +---url
+|   |   |   +---util
+|   |   |   |   \---hash
+|   |   |   +---wasm
+|   |   |   +---wasm-async
+|   |   |   +---wasm-sync
+|   |   |   +---web
+|   |   |   \---webworker
+|   |   +---node_modules
+|   |   |   +---ajv
+|   |   |   |   +---dist
+|   |   |   |   |   +---compile
+|   |   |   |   |   |   +---codegen
+|   |   |   |   |   |   +---jtd
+|   |   |   |   |   |   \---validate
+|   |   |   |   |   +---refs
+|   |   |   |   |   |   +---json-schema-2019-09
+|   |   |   |   |   |   |   \---meta
+|   |   |   |   |   |   \---json-schema-2020-12
+|   |   |   |   |   |       \---meta
+|   |   |   |   |   +---runtime
+|   |   |   |   |   +---standalone
+|   |   |   |   |   +---types
+|   |   |   |   |   \---vocabularies
+|   |   |   |   |       +---applicator
+|   |   |   |   |       +---core
+|   |   |   |   |       +---discriminator
+|   |   |   |   |       +---dynamic
+|   |   |   |   |       +---format
+|   |   |   |   |       +---jtd
+|   |   |   |   |       +---unevaluated
+|   |   |   |   |       \---validation
+|   |   |   |   \---lib
+|   |   |   |       +---compile
+|   |   |   |       |   +---codegen
+|   |   |   |       |   +---jtd
+|   |   |   |       |   \---validate
+|   |   |   |       +---refs
+|   |   |   |       |   +---json-schema-2019-09
+|   |   |   |       |   |   \---meta
+|   |   |   |       |   \---json-schema-2020-12
+|   |   |   |       |       \---meta
+|   |   |   |       +---runtime
+|   |   |   |       +---standalone
+|   |   |   |       +---types
+|   |   |   |       \---vocabularies
+|   |   |   |           +---applicator
+|   |   |   |           +---core
+|   |   |   |           +---discriminator
+|   |   |   |           +---dynamic
+|   |   |   |           +---format
+|   |   |   |           +---jtd
+|   |   |   |           +---unevaluated
+|   |   |   |           \---validation
+|   |   |   \---schema-utils
+|   |   |       +---declarations
+|   |   |       |   +---keywords
+|   |   |       |   \---util
+|   |   |       \---dist
+|   |   |           +---keywords
+|   |   |           \---util
+|   |   \---schemas
+|   |       \---plugins
+|   |           +---asset
+|   |           +---container
+|   |           +---css
+|   |           +---debug
+|   |           +---ids
+|   |           +---json
+|   |           +---optimize
+|   |           +---schemes
+|   |           \---sharing
+|   +---webpack-node-externals
+|   +---webpack-sources
+|   |   \---lib
+|   |       \---helpers
+|   +---which
+|   |   \---bin
+|   +---wrap-ansi
+|   +---wrappy
+|   +---ws
+|   |   \---lib
+|   +---xmlhttprequest-ssl
+|   |   \---lib
+|   +---y18n
+|   |   \---build
+|   |       \---lib
+|   |           \---platform-shims
+|   +---yargs
+|   |   +---build
+|   |   |   \---lib
+|   |   |       +---typings
+|   |   |       \---utils
+|   |   +---helpers
+|   |   +---lib
+|   |   |   \---platform-shims
+|   |   +---locales
+|   |   \---node_modules
+|   |       +---ansi-regex
+|   |       +---emoji-regex
+|   |       +---string-width
+|   |       +---strip-ansi
+|   |       \---yargs-parser
+|   |           \---build
+|   |               \---lib
+|   +---yargs-parser
+|   |   \---build
+|   |       \---lib
+|   +---yn
+|   \---yoctocolors-cjs
++---PMCompany-API
+|   +---prisma
+|   |   \---migrations
+|   |       +---20260920094433_init
+|   |       +---20260921070959_add_pages
+|   |       +---20260921095824_add_forum
+|   |       +---20260921134342_add_classifieds
+|   |       +---20260922154450_add_chat
+|   |       +---20260923143239_add_notification_type
+|   |       +---20260928044640_add_organizations
+|   |       +---20260928122621_add_chat_attachments
+|   |       +---20260928124355_chat_message_content_optional
+|   |       +---20260929112834_add_user_avatar
+|   |       +---20261005091441_add_tickets
+|   |       \---20261008102830_add_composite_indexes_tickets_listings
+|   \---src
+|       +---common
+|       |   +---decorators
+|       |   +---dto
+|       |   +---filters
+|       |   +---guards
+|       |   \---utils
+|       +---config
+|       +---mail
+|       +---modules
+|       |   +---auth
+|       |   |   +---dto
+|       |   |   +---guards
+|       |   |   +---strategies
+|       |   |   \---types
+|       |   +---chat
+|       |   |   \---dto
+|       |   +---classifieds
+|       |   |   \---dto
+|       |   +---dashboard
+|       |   |   \---dto
+|       |   +---forum
+|       |   |   \---dto
+|       |   +---health
+|       |   +---notifications
+|       |   |   \---dto
+|       |   +---organizations
+|       |   |   \---dto
+|       |   +---pages
+|       |   |   \---dto
+|       |   +---rbac
+|       |   |   \---dto
+|       |   +---tickets
+|       |   |   \---dto
+|       |   \---users
+|       |       \---dto
+|       +---prisma
+|       +---redis
+|       \---types
++---PMCompany-WEB
+|   +---prisma
+|   |   \---migrations
+|   |       +---20260920094433_init
+|   |       +---20260921070959_add_pages
+|   |       +---20260921095824_add_forum
+|   |       +---20260921134342_add_classifieds
+|   |       +---20260922154450_add_chat
+|   |       +---20260923143239_add_notification_type
+|   |       +---20260928044640_add_organizations
+|   |       +---20260928122621_add_chat_attachments
+|   |       +---20260928124355_chat_message_content_optional
+|   |       +---20260929112834_add_user_avatar
+|   |       +---20261005091441_add_tickets
+|   |       \---20261008102830_add_composite_indexes_tickets_listings
+|   \---src
+|       +---common
+|       |   +---decorators
+|       |   +---dto
+|       |   +---filters
+|       |   +---guards
+|       |   \---utils
+|       +---config
+|       +---mail
+|       +---modules
+|       |   +---auth
+|       |   |   +---dto
+|       |   |   +---guards
+|       |   |   +---strategies
+|       |   |   \---types
+|       |   +---chat
+|       |   |   \---dto
+|       |   +---classifieds
+|       |   |   \---dto
+|       |   +---dashboard
+|       |   |   \---dto
+|       |   +---forum
+|       |   |   \---dto
+|       |   +---health
+|       |   +---notifications
+|       |   |   \---dto
+|       |   +---organizations
+|       |   |   \---dto
+|       |   +---pages
+|       |   |   \---dto
+|       |   +---rbac
+|       |   |   \---dto
+|       |   +---tickets
+|       |   |   \---dto
+|       |   \---users
+|       |       \---dto
+|       +---prisma
+|       +---redis
+|       \---types
+\---z_archives
