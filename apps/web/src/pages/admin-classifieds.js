@@ -5,7 +5,7 @@ import {
 } from '../lib/api.js';
 import { requirePermission } from '../lib/guard.js';
 import { toast } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout  } from '../lib/layout.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { promptDialog } from '../lib/prompt.js';
@@ -13,6 +13,7 @@ import {
   formatPrice,
   formatDateTime,
   formatUserName,
+  escapeHtml,
 } from '../lib/format.js';
 import {
   LISTING_STATUS,

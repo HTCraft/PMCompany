@@ -7,11 +7,11 @@ import {
 import { requirePermission } from '../lib/guard.js';
 import { getCurrentUser } from '../lib/auth.js';
 import { toast, withLoading } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { Modal } from 'bootstrap';
-import { formatDateTime, formatRelative, formatUserName } from '../lib/format.js';
+import { formatDateTime, formatRelative, formatUserName, escapeHtml } from '../lib/format.js';
 import { renderAvatar } from '../lib/avatar.js';
 import { renderMarkdown } from '../lib/markdown.js';
 

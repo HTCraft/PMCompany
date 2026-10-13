@@ -1,13 +1,14 @@
 import { apiGet } from '../lib/api.js';
 import { requirePermission } from '../lib/guard.js';
 import { getCurrentUser } from '../lib/auth.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import {
   formatDateTime,
   formatRelative,
   formatUserName,
 } from '../lib/format.js';
 import { renderAvatar } from '../lib/avatar.js';
+import { escapeHtml } from '../lib/format.js';
 
 // Chart.js
 import {

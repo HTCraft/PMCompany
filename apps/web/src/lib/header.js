@@ -114,6 +114,29 @@ function renderUserMenu() {
   }
 
   return `
+    <li><h6 class="dropdown-header">Новое</h6></li>
+    <li>
+      <a class="dropdown-item d-flex align-items-center" href="/chat.html">
+        <i class="bi bi-chat-dots me-2"></i>
+        <span>Сообщения чата</span>
+        <span class="badge text-bg-primary ms-auto" id="counter-chat" style="display: none;">0</span>
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item d-flex align-items-center" href="/forum.html">
+        <i class="bi bi-chat-square-text me-2"></i>
+        <span>Новые темы форума</span>
+        <span class="badge text-bg-primary ms-auto" id="counter-forum" style="display: none;">0</span>
+      </a>
+    </li>
+    <li>
+      <a class="dropdown-item d-flex align-items-center" href="/classifieds.html">
+        <i class="bi bi-megaphone me-2"></i>
+        <span>Новые объявления</span>
+        <span class="badge text-bg-primary ms-auto" id="counter-classifieds" style="display: none;">0</span>
+      </a>
+    </li>
+    <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="/profile.html">
       <i class="bi bi-person me-2"></i> Профиль
     </a></li>
@@ -139,11 +162,7 @@ export async function bindHeaderEvents(root = document) {
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async (e) => {
       e.preventDefault();
-      try {
-        await apiPost('/auth/logout', {});
-      } catch {
-        // игнорируем
-      }
+      try { await apiPost('/auth/logout', {}); } catch { /* ignore */ }
       window.location.href = '/login.html';
     });
   }
@@ -151,25 +170,41 @@ export async function bindHeaderEvents(root = document) {
   root.querySelectorAll('[data-bs-toggle="dropdown"]').forEach((el) => {
     if (Dropdown.getInstance(el)) return;
     const dd = new Dropdown(el);
-    el.addEventListener(
-      'click',
-      (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        dd.toggle();
-      },
-      true,
-    );
+    el.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      dd.toggle();
+    }, true);
   });
 
-  // Колокольчик уведомлений
   try {
     await initNotificationsWidget();
   } catch (e) {
     console.warn('Не удалось инициализировать уведомления:', e);
   }
+
+  // Счётчики «Новое» для дропдауна. Пока — заглушка 0,
+  // скрывающая бейджи. Этап 2.2 подключит GET /api/me/counters.
+  try {
+    await refreshCounters();
+  } catch (e) {
+    console.warn('Не удалось обновить счётчики:', e);
+  }
 }
 
+/**
+ * Загружает счётчики «Новое» и обновляет бейджи.
+ * Сейчас — заглушка. В этапе 2.2 заменим на apiGet('/me/counters').
+ */
+export async function refreshCounters() {
+  if (!isAuthenticated()) {
+    applyCounters({ chat: 0, forum: 0, classifieds: 0 });
+    return;
+  }
+  // TODO(этап 2.2): const data = await apiGet('/me/counters');
+  const data = { chat: 0, forum: 0, classifieds: 0 };
+  applyCounters(data);
+}
 /**
  * Восстанавливает сессию, если есть cookie.
  */
@@ -181,6 +216,31 @@ export async function restoreSession() {
       setCurrentUser(me);
     } catch {
       // игнорируем
+    }
+  }
+}
+
+/**
+ * Обновляет бейджи «Новое» в дропдауне пользователя.
+ * Скрывает бейдж, если значение 0 или отсутствует.
+ *
+ * @param {{ chat?: number, forum?: number, classifieds?: number }} counters
+ */
+export function applyCounters(counters = {}) {
+  const map = {
+    chat: 'counter-chat',
+    forum: 'counter-forum',
+    classifieds: 'counter-classifieds',
+  };
+  for (const [key, id] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const value = Number(counters[key] ?? 0);
+    if (value > 0) {
+      el.textContent = value > 99 ? '99+' : String(value);
+      el.style.display = '';
+    } else {
+      el.style.display = 'none';
     }
   }
 }

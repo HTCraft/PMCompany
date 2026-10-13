@@ -1,8 +1,9 @@
 import { apiGet, apiPost, apiPatch } from '../lib/api.js';
 import { requirePermission } from '../lib/guard.js';
 import { toast, withLoading } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { renderMarkdown } from '../lib/markdown.js';
+import { escapeHtml } from '../lib/format.js';
 
 const state = {
   id: null,        // null = создание, иначе редактирование

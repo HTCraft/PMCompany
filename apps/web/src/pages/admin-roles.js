@@ -6,10 +6,11 @@ import {
 } from '../lib/api.js';
 import { requirePermission } from '../lib/guard.js';
 import { toast, withLoading } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { Modal } from 'bootstrap';
+import { escapeHtml } from '../lib/format.js';
 
 // ============================================================
 // Состояние

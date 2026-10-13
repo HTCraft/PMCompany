@@ -1,12 +1,13 @@
 import { apiGet, apiDelete } from '../lib/api.js';
 import { requireAuth } from '../lib/guard.js';
 import { toast } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import {
   formatPrice,
   formatDateTime,
+  escapeHtml,
 } from '../lib/format.js';
 import {
   LISTING_STATUS,

@@ -7,11 +7,11 @@ import {
 } from '../lib/api.js';
 import { requireAuth } from '../lib/guard.js';
 import { toast, withLoading } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { renderMarkdown } from '../lib/markdown.js';
-import { formatPrice } from '../lib/format.js';
+import { formatPrice, escapeHtml } from '../lib/format.js';
 
 const state = {
   id: null,         // null = создание, иначе редактирование

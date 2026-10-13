@@ -6,8 +6,9 @@ import {
 } from '../lib/api.js';
 import { requirePermission } from '../lib/guard.js';
 import { toast, withLoading } from '../lib/ui.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
 import { Modal } from 'bootstrap';
+import { escapeHtml } from '../lib/format.js';
 
 const state = {
   categories: [],

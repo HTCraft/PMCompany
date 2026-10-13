@@ -1,6 +1,6 @@
 import { apiGet } from '../lib/api.js';
 import { renderMarkdown } from '../lib/markdown.js';
-import { escapeHtml } from '../lib/ui.js';
+import { formatDateTime, formatRelative, formatUserName, escapeHtml} from '../lib/format.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 
 (async function init() {
