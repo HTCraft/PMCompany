@@ -99,7 +99,7 @@ async function bootstrap() {
         description: 'Введите access-токен',
         in: 'header',
       },
-      'access-token',
+      'bearer',
     )
     .addCookieAuth('pmc_refresh', {
       type: 'apiKey',
