@@ -168,6 +168,46 @@ export class NotificationsService {
     });
   }
 
+    /**
+   * Счётчики «Новое» для бейджей в дропдауне пользователя.
+   * Агрегирует непрочитанные уведомления по группам.
+   */
+  async getMyCounters(userId: string) {
+    const rows = await this.prisma.notification.groupBy({
+      by: ['type'],
+      where: { userId, isRead: false },
+      _count: { _all: true },
+    });
+
+    const byType: Record<string, number> = Object.fromEntries(
+      rows.map((r) => [r.type, r._count._all]),
+    );
+
+    const chat =
+      (byType[NotificationType.CHAT_MESSAGE] ?? 0) +
+      (byType[NotificationType.CHAT_MENTION] ?? 0);
+
+    const forum =
+      (byType[NotificationType.FORUM_REPLY] ?? 0) +
+      (byType[NotificationType.FORUM_TOPIC_CREATED] ?? 0);
+
+    const classifieds =
+      (byType[NotificationType.LISTING_APPROVED] ?? 0) +
+      (byType[NotificationType.LISTING_REJECTED] ?? 0) +
+      (byType[NotificationType.LISTING_SOLD] ?? 0) +
+      (byType[NotificationType.LISTING_EXPIRED] ?? 0);
+
+    const system = byType[NotificationType.SYSTEM] ?? 0;
+
+    return {
+      chat,
+      forum,
+      classifieds,
+      system,
+      total: chat + forum + classifieds + system,
+    };
+  }
+
   // ============================================================
   // Изменение состояния
   // ============================================================

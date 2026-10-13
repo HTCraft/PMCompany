@@ -42,6 +42,11 @@ export class NotificationsController {
     return { count };
   }
 
+  @Get('me/counters')
+  getMyCounters(@CurrentUser('sub') userId: string) {
+    return this.notifications.getMyCounters(userId);
+  }
+
   // ============================================================
   // Отметки прочтения
   // ============================================================
