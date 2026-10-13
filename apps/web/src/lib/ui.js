@@ -1,5 +1,5 @@
 import { Toast } from 'bootstrap';
-
+import { escapeHtml } from '../lib/format.js';
 /**
  * Уведомления в стиле AdminLTE (toast).
  */
@@ -41,15 +41,6 @@ function mapType(type) {
     case 'warning': return 'warning';
     default: return 'primary';
   }
-}
-
-export function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 /**

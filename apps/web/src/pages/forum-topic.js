@@ -15,6 +15,7 @@ import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { promptDialog } from '../lib/prompt.js';
 import { renderPublicNav } from '../lib/public-nav.js';
+import { escapeHtml } from '../lib/format.js';
 
 const state = {
   slug: null,
@@ -687,15 +688,6 @@ function formatDate(value) {
 
 function truncate(str, n) {
   return str.length > n ? str.slice(0, n) + '…' : str;
-}
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 

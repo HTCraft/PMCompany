@@ -1,11 +1,27 @@
 import { apiGet } from '../lib/api.js';
 import { renderPublicNav } from '../lib/public-nav.js';
+import { renderSidebar } from '../lib/layout.js';
+import { getCurrentUser } from '../lib/auth.js';
+import { escapeHtml } from '../lib/format.js';
 
 (async function init() {
-  await renderPublicNav({ active: 'forum' });   // или 'forum', 'home'
+  await renderPublicNav({
+    active: 'forum',
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
+
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());
+  }
+
   await loadCategories();
+
+  await renderFooter();
 })();
 
+// дальше — без изменений: loadCategories, renderCategoryRow, escapeHtml
 async function loadCategories() {
   const container = document.getElementById('categories-container');
 
@@ -57,11 +73,4 @@ function renderCategoryRow(category) {
   `;
 }
 
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+

@@ -1,11 +1,23 @@
 import { renderPublicNav } from '../lib/public-nav.js';
+import { renderSidebar } from '../lib/layout.js';
 import { isAuthenticated, getCurrentUser } from '../lib/auth.js';
+import { escapeHtml } from '../lib/format.js';
 
 (async function init() {
-  // Единый navbar
-  await renderPublicNav({ active: 'home' });
+  // Верхний тулбар. Флаги: гамбургер + AdminLTE-стилистика.
+  await renderPublicNav({
+    active: 'home',
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
 
-  // Обновляем блок «Быстрый старт» — он зависит от авторизации
+  // Сайдбар — тот же, что на внутренних страницах, фильтруется по правам.
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    const user = getCurrentUser();
+    sidebarBox.outerHTML = renderSidebar('home', user);
+  }
+
   renderQuickStart();
 })();
 
@@ -36,11 +48,3 @@ function renderQuickStart() {
   }
 }
 
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}

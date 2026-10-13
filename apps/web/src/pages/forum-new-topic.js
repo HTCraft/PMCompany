@@ -6,6 +6,7 @@ import {
 import { renderMarkdown } from '../lib/markdown.js';
 import { toast, withLoading } from '../lib/ui.js';
 import { renderPublicNav } from '../lib/public-nav.js';
+import { escapeHtml } from '../lib/format.js';
 
 const state = {
   categorySlug: null,
@@ -139,11 +140,3 @@ function showFatal(message, showLoginLink = false) {
   `;
 }
 
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}

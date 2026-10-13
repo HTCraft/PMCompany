@@ -1,3 +1,4 @@
+import { escapeHtml } from '../lib/format.js';
 /**
  * Возвращает URL аватара пользователя.
  *
@@ -90,13 +91,4 @@ export function renderAvatar(user, options = {}) {
       ${escapeHtml(initials)}
     </div>
   `;
-}
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }

@@ -6,78 +6,91 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <title>Проект — Главная</title>
 </head>
-<body class="layout-fixed bg-body-tertiary">
-  <div id="main-nav"></div>
-  <main class="container py-5">
-    <div class="row">
-      <div class="col-lg-8">
-        <h1 class="mb-3">Добро пожаловать в Проект</h1>
-        <p class="lead">
-          Информационный сайт, доска объявлений, форум и чат с разграничением доступа
-          по группам пользователей.
-        </p>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <div id="main-nav"></div>
+    <div id="main-sidebar"></div>
 
-        <div class="row g-3 mt-4">
-          <div class="col-md-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h5 class="card-title">
-                  <i class="bi bi-megaphone me-2 text-primary"></i>
-                  Доска объявлений
-                </h5>
-                <p class="card-text small text-muted">
-                  Публикуйте и находите объявления по категориям.
-                </p>
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <h3 class="mb-0">Главная</h3>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-8">
+              <h1 class="mb-3">Добро пожаловать в Проект</h1>
+              <p class="lead">
+                Информационный сайт, доска объявлений, форум и чат с разграничением доступа
+                по группам пользователей.
+              </p>
+
+              <div class="row g-3 mt-4">
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        <i class="bi bi-megaphone me-2 text-primary"></i>
+                        Доска объявлений
+                      </h5>
+                      <p class="card-text small text-muted">
+                        Публикуйте и находите объявления по категориям.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        <i class="bi bi-chat-square-text me-2 text-success"></i>
+                        Форум
+                      </h5>
+                      <p class="card-text small text-muted">
+                        Обсуждайте темы, задавайте вопросы, делитесь опытом.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        <i class="bi bi-chat-dots me-2 text-info"></i>
+                        Чат
+                      </h5>
+                      <p class="card-text small text-muted">
+                        Общайтесь в реальном времени в группах по интересам.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h5 class="card-title">
-                  <i class="bi bi-chat-square-text me-2 text-success"></i>
-                  Форум
-                </h5>
-                <p class="card-text small text-muted">
-                  Обсуждайте темы, задавайте вопросы, делитесь опытом.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card h-100">
-              <div class="card-body">
-                <h5 class="card-title">
-                  <i class="bi bi-chat-dots me-2 text-info"></i>
-                  Чат
-                </h5>
-                <p class="card-text small text-muted">
-                  Общайтесь в реальном времени в группах по интересам.
-                </p>
+
+            <div class="col-lg-4">
+              <div class="card">
+                <div class="card-header">
+                  <h5 class="card-title mb-0">Быстрый старт</h5>
+                </div>
+                <div class="card-body" id="quick-start">
+                  <!-- Заполняется из JS -->
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </main>
 
-      <div class="col-lg-4">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="card-title mb-0">Быстрый старт</h5>
-          </div>
-          <div class="card-body" id="quick-start">
-            <!-- Заполняется из JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="border-top py-3 mt-5">
-    <div class="container text-center text-muted small">
-      &copy; 2026 Проект. Все права защищены.
-    </div>
-  </footer>
+    <footer class="app-footer">
+      <div class="float-end d-none d-sm-inline">v0.1.0</div>
+      <strong>&copy; 2026 Проект.</strong>
+    </footer>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/pages/home.js"></script>

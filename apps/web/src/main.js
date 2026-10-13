@@ -16,5 +16,8 @@ import { initTheme, initThemeToggle } from './lib/theme.js';
 // Chat
 import './styles/chat.css';
 
+// Custom
+import './styles/app.css';
+
 initTheme();
 document.addEventListener('DOMContentLoaded', initThemeToggle);

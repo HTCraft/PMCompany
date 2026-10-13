@@ -1,7 +1,8 @@
 import { apiGet, apiPatch, apiDelete, apiPost } from '../lib/api.js';
 import { requireAuth } from '../lib/guard.js';
 import { getCurrentUser } from '../lib/auth.js';
-import { renderLayout, escapeHtml } from '../lib/layout.js';
+import { renderLayout } from '../lib/layout.js';
+import { escapeHtml } from '../lib/format.js';
 import { initDropdowns } from '../lib/dropdown-init.js';
 import { confirmDialog } from '../lib/confirm.js';
 import { toast, withLoading } from '../lib/ui.js';

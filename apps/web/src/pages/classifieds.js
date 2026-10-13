@@ -1,7 +1,8 @@
 import { apiGet, apiPost } from '../lib/api.js';
-import { isAuthenticated } from '../lib/auth.js';
+import { isAuthenticated, getCurrentUser } from '../lib/auth.js';
 import { formatPrice, formatRelative, pluralize, escapeHtml } from '../lib/format.js';
 import { renderPublicNav } from '../lib/public-nav.js';
+import { renderSidebar } from '../lib/layout.js';
 
 const state = {
   page: 1,
@@ -9,8 +10,6 @@ const state = {
   total: 0,
   pages: 0,
   categories: [],
-
-  // Фильтры
   search: '',
   categorySlug: '',
   priceMin: '',
@@ -19,7 +18,17 @@ const state = {
 };
 
 (async function init() {
-  await renderPublicNav({ active: 'classifieds' });
+  await renderPublicNav({
+    active: 'classifieds',
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
+
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    sidebarBox.outerHTML = renderSidebar('classifieds', getCurrentUser());
+  }
+
   updateNewListingButton();
   bindFilters();
   await Promise.all([loadCategories(), loadListings()]);

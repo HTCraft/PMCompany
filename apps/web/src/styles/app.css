@@ -1,0 +1,9 @@
+/* ============================================================
+   PMCompany — кастомные стили поверх AdminLTE/Bootstrap.
+   Подключается последним, чтобы переопределять вендорный CSS.
+   ============================================================ */
+
+[data-bs-theme=light] .navbar {
+  color: var(--bs-primary-text-emphasis) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+}

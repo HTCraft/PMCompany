@@ -1,6 +1,7 @@
 import { apiGet } from '../lib/api.js';
 import { isAuthenticated, hasPermission } from '../lib/auth.js';
 import { renderPublicNav } from '../lib/public-nav.js';
+import { escapeHtml } from '../lib/format.js';
 
 const state = {
   categorySlug: null,
@@ -233,13 +234,4 @@ function formatRelativeTime(value) {
     month: '2-digit',
     day: '2-digit',
   });
-}
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
