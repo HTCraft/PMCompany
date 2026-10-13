@@ -195,19 +195,6 @@ export async function bindHeaderEvents(root = document) {
 }
 
 /**
- * Загружает счётчики «Новое» и обновляет бейджи.
- * Сейчас — заглушка. В этапе 2.2 заменим на apiGet('/me/counters').
- */
-export async function refreshCounters() {
-  if (!isAuthenticated()) {
-    applyCounters({ chat: 0, forum: 0, classifieds: 0 });
-    return;
-  }
-  // TODO(этап 2.2):
-  const data = await apiGet('/me/counters');
-  applyCounters(data);
-}
-/**
  * Восстанавливает сессию, если есть cookie.
  */
 export async function restoreSession() {
