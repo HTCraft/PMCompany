@@ -5,6 +5,7 @@ import { initThemeToggle } from './theme.js';
 import { Dropdown } from 'bootstrap';
 import { renderNotificationsBell, initNotificationsWidget  } from './notifications-widget.js';
 import { renderAvatar } from './avatar.js';
+import { refreshCounters } from './counters.js';
 
 /**
  * Возвращает HTML верхнего header.
@@ -157,6 +158,7 @@ function renderUserMenu() {
  */
 export async function bindHeaderEvents(root = document) {
   initThemeToggle();
+  await refreshCounters();
 
   const logoutBtn = root.querySelector('#nav-logout');
   if (logoutBtn) {
@@ -201,8 +203,8 @@ export async function refreshCounters() {
     applyCounters({ chat: 0, forum: 0, classifieds: 0 });
     return;
   }
-  // TODO(этап 2.2): const data = await apiGet('/me/counters');
-  const data = { chat: 0, forum: 0, classifieds: 0 };
+  // TODO(этап 2.2):
+  const data = await apiGet('/me/counters');
   applyCounters(data);
 }
 /**

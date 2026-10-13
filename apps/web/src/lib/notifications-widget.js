@@ -6,6 +6,7 @@ import {
 } from './notifications-socket.js';
 import { escapeHtml, formatRelative } from './format.js';
 import { toast } from './ui.js';
+import { refreshCounters } from './counters.js';
 
 const state = {
   unreadCount: 0,
@@ -95,6 +96,7 @@ export async function initNotificationsWidget() {
     connectNotificationsSocket();
     onNotification('notification:new', (notification) => {
       state.unreadCount += 1;
+      refreshCounters().catch(() => {});
       updateBadge();
       // Перезагружаем список, если dropdown открыт
       const menu = bell.querySelector('.dropdown-menu');
