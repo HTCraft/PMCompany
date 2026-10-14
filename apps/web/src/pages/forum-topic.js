@@ -18,12 +18,7 @@ import { renderPublicNav } from '../lib/public-nav.js';
 import { escapeHtml } from '../lib/format.js';
 import { renderSidebar } from '../lib/layout.js';
 
-// в начале init():
-await renderPublicNav({
-  active: 'forum',           // или 'classifieds' — по смыслу страницы
-  withSidebarToggle: true,
-  withAppHeader: true,
-});
+
 
 const sidebarBox = document.getElementById('main-sidebar');
 if (sidebarBox) {
