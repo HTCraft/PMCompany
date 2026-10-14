@@ -7,3 +7,7 @@
   color: var(--bs-primary-text-emphasis) !important;
   background-color: var(--bs-primary-bg-subtle) !important;
 }
+
+.app-content {
+  padding-top: 1rem;
+}

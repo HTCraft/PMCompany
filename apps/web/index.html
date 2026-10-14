@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <title>Меридиан — Главная</title>
+  <title>Главная — Меридиан</title>
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
   <div class="app-wrapper">
@@ -12,76 +12,59 @@
     <div id="main-sidebar"></div>
 
     <main class="app-main">
-      <div class="app-content-header">
-        <div class="container-fluid">
-          <h3 class="mb-0">Главная</h3>
-        </div>
-      </div>
-
       <div class="app-content">
         <div class="container-fluid">
-          <div class="row">
-            <div class="col-lg-8">
-              <h1 class="mb-3">Добро пожаловать в Меридиан</h1>
-              <p class="lead">
-                Информационный сайт, доска объявлений, форум и чат с разграничением доступа
-                по группам пользователей.
-              </p>
 
-              <div class="row g-3 mt-4">
-                <div class="col-md-4">
-                  <div class="card h-100">
-                    <div class="card-body">
-                      <h5 class="card-title">
-                        <i class="bi bi-megaphone me-2 text-primary"></i>
-                        Доска объявлений
-                      </h5>
-                      <p class="card-text small text-muted">
-                        Публикуйте и находите объявления по категориям.
-                      </p>
-                    </div>
-                  </div>
+          <!-- Hero -->
+          <div id="home-hero" class="card mb-4">
+            <div class="card-body">
+              <div class="text-center text-muted py-3">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок «Ваше» (только авторизованным) -->
+          <div id="home-your" class="row g-3 mb-4"></div>
+
+          <!-- Разделы -->
+          <div class="row g-3 mb-4" id="home-sections"></div>
+
+          <!-- Ленты -->
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">
+                    <i class="bi bi-megaphone me-2"></i> Последние объявления
+                  </h5>
+                  <a href="/classifieds.html" class="small text-decoration-none">Все →</a>
                 </div>
-                <div class="col-md-4">
-                  <div class="card h-100">
-                    <div class="card-body">
-                      <h5 class="card-title">
-                        <i class="bi bi-chat-square-text me-2 text-success"></i>
-                        Форум
-                      </h5>
-                      <p class="card-text small text-muted">
-                        Обсуждайте темы, задавайте вопросы, делитесь опытом.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="card h-100">
-                    <div class="card-body">
-                      <h5 class="card-title">
-                        <i class="bi bi-chat-dots me-2 text-info"></i>
-                        Чат
-                      </h5>
-                      <p class="card-text small text-muted">
-                        Общайтесь в реальном времени в группах по интересам.
-                      </p>
-                    </div>
+                <div class="card-body" id="home-listings">
+                  <div class="text-center text-muted py-4">
+                    <div class="spinner-border spinner-border-sm" role="status"></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-4">
-              <div class="card">
-                <div class="card-header">
-                  <h5 class="card-title mb-0">Быстрый старт</h5>
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">
+                    <i class="bi bi-chat-square-text me-2"></i> Последние темы форума
+                  </h5>
+                  <a href="/forum.html" class="small text-decoration-none">Все →</a>
                 </div>
-                <div class="card-body" id="quick-start">
-                  <!-- Заполняется из JS -->
+                <div class="card-body" id="home-topics">
+                  <div class="text-center text-muted py-4">
+                    <div class="spinner-border spinner-border-sm" role="status"></div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </main>
