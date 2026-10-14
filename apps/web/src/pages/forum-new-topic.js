@@ -2,11 +2,13 @@ import { apiGet, apiPost } from '../lib/api.js';
 import {
   isAuthenticated,
   hasPermission,
+  getCurrentUser,
 } from '../lib/auth.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { toast, withLoading } from '../lib/ui.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 import { escapeHtml } from '../lib/format.js';
+import { renderSidebar } from '../lib/layout.js';
 
 const state = {
   categorySlug: null,
@@ -22,7 +24,17 @@ const state = {
     return;
   }
 
-  await renderPublicNav({ active: 'forum-new-topic' });
+  // в начале init():
+  await renderPublicNav({
+    active: 'forum',           // 'forum' для forum-new-topic, null/'forum' для page, 'classifieds' для classifieds-listing
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
+
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());   // active по странице
+  }
 
   // Проверка прав
   if (!isAuthenticated()) {

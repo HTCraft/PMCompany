@@ -1,7 +1,8 @@
 import { apiGet } from '../lib/api.js';
-import { isAuthenticated, hasPermission } from '../lib/auth.js';
+import { isAuthenticated, hasPermission, getCurrentUser } from '../lib/auth.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 import { escapeHtml } from '../lib/format.js';
+import { renderSidebar } from '../lib/layout.js';
 
 const state = {
   categorySlug: null,
@@ -20,7 +21,16 @@ const state = {
     return;
   }
 
-  await renderPublicNav({ active: 'forum-category' });
+  await renderPublicNav({
+  active: 'forum',           // или 'classifieds' — по смыслу страницы
+  withSidebarToggle: true,
+  withAppHeader: true,
+});
+
+const sidebarBox = document.getElementById('main-sidebar');
+if (sidebarBox) {
+  sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());
+}
 
   bindSearch();
   updateNewTopicButton();

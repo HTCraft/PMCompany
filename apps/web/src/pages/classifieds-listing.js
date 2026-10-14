@@ -11,7 +11,7 @@ import {
 } from '../lib/format.js';
 import { renderMarkdown } from '../lib/markdown.js';
 import { renderPublicNav } from '../lib/public-nav.js';
-
+import { renderSidebar } from '../lib/layout.js';
 
 const state = {
   slug: null,
@@ -28,7 +28,17 @@ const state = {
     return;
   }
 
-  await renderPublicNav({ active: 'classifieds' });
+  // в начале init():
+  await renderPublicNav({
+    active: 'classifieds',           // или 'classifieds' — по смыслу страницы
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
+
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());
+  }
 
   try {
     state.listing = await apiGet(

@@ -16,6 +16,19 @@ import { confirmDialog } from '../lib/confirm.js';
 import { promptDialog } from '../lib/prompt.js';
 import { renderPublicNav } from '../lib/public-nav.js';
 import { escapeHtml } from '../lib/format.js';
+import { renderSidebar } from '../lib/layout.js';
+
+// в начале init():
+await renderPublicNav({
+  active: 'forum',           // или 'classifieds' — по смыслу страницы
+  withSidebarToggle: true,
+  withAppHeader: true,
+});
+
+const sidebarBox = document.getElementById('main-sidebar');
+if (sidebarBox) {
+  sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());
+}
 
 const state = {
   slug: null,
@@ -32,7 +45,16 @@ const state = {
   const params = new URLSearchParams(window.location.search);
   state.slug = params.get('slug');
 
-  await renderPublicNav({ active: 'forum-topic' });
+  await renderPublicNav({
+    active: 'forum',
+    withSidebarToggle: true,
+    withAppHeader: true,
+  });
+
+  const sidebarBox = document.getElementById('main-sidebar');
+  if (sidebarBox) {
+    sidebarBox.outerHTML = renderSidebar('forum', getCurrentUser());
+  }
 
   if (!state.slug) {
     showFatal('Не указана тема');

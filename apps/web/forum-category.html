@@ -6,45 +6,56 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <title>Категория — Проект</title>
 </head>
-<body class="layout-fixed bg-body-tertiary">
-  <div id="main-nav"></div>
-  <main class="container py-5">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/forum.html">Форум</a></li>
-        <li class="breadcrumb-item active" id="breadcrumb-category">...</li>
-      </ol>
-    </nav>
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <div class="app-wrapper">
+    <div id="main-nav"></div>
+    <div id="main-sidebar"></div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h1 class="mb-1" id="category-title">Загрузка...</h1>
-        <p class="text-muted mb-0" id="category-description"></p>
-      </div>
-      <button type="button" id="new-topic-btn" class="btn btn-primary" style="display: none;">
-        <i class="bi bi-plus-lg me-1"></i> Новая тема
-      </button>
-    </div>
+    <main class="app-main">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+              <li class="breadcrumb-item"><a href="/forum.html">Форум</a></li>
+              <li class="breadcrumb-item active" id="breadcrumb-category">...</li>
+            </ol>
+          </nav>
 
-    <div class="card">
-      <div class="card-header">
-        <input type="search" id="search-input" class="form-control form-control-sm"
-               placeholder="Поиск по темам..." />
-      </div>
-      <div id="topics-container">
-        <div class="text-center text-muted py-5">
-          <div class="spinner-border" role="status"></div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h3 class="mb-1" id="category-title">Загрузка...</h3>
+              <p class="text-muted mb-0" id="category-description"></p>
+            </div>
+            <button type="button" id="new-topic-btn" class="btn btn-primary" style="display: none;">
+              <i class="bi bi-plus-lg me-1"></i> Новая тема
+            </button>
+          </div>
         </div>
       </div>
-      <div class="card-footer" id="pagination-container"></div>
-    </div>
-  </main>
 
-  <footer class="border-top py-3 mt-5">
-    <div class="container text-center text-muted small">
-      &copy; 2026 Проект.
-    </div>
-  </footer>
+      <div class="app-content">
+        <div class="container-fluid">
+          <div class="card">
+            <div class="card-header">
+              <input type="search" id="search-input" class="form-control form-control-sm"
+                     placeholder="Поиск по темам..." />
+            </div>
+            <div id="topics-container">
+              <div class="text-center text-muted py-5">
+                <div class="spinner-border" role="status"></div>
+              </div>
+            </div>
+            <div class="card-footer" id="pagination-container"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="float-end d-none d-sm-inline">v0.1.0</div>
+      <strong>&copy; 2026 Проект.</strong>
+    </footer>
+  </div>
 
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/pages/forum-category.js"></script>
