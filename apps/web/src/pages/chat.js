@@ -476,23 +476,13 @@ function renderMessage(message, currentUserId) {
             ? renderEditForm(message)
             : `
           <div class="p-2 rounded ${isOwn ? 'bg-primary text-white' : 'bg-body-secondary'}">
-            ${
-              !isDeleted && message.attachments && message.attachments.length > 0
-                ? `<div class="mb-2">${message.attachments.map((a) => renderAttachment(a, isOwn)).join('')}</div>`
-                : ''
-            }
-            ${
-              isDeleted
-                ? '<div><em>[Сообщение удалено]</em></div>'
-                : message.content
-                  ? `<div style="white-space: pre-wrap; word-wrap: break-word;">${escapeHtml(message.content)}</div>`
-                  : ''
-            }
+            <div class="mb-2">${message.attachments.map((a) => renderAttachment(a, isOwn)).join('')}</div>
+            <div style="white-space: pre-wrap; word-wrap: break-word;">${escapeHtml(message.content)}</div>
           </div>
         `
         }
         ${
-          !isDeleted && !isEditing && isOwn
+          !isEditing && isOwn
             ? `
           <div class="small mt-1 ${isOwn ? 'text-end' : ''}">
             <button type="button" class="btn btn-link btn-sm p-0 text-muted"
@@ -920,15 +910,7 @@ function setupSocketListeners() {
 
   on('message:deleted', ({ roomId, messageId }) => {
     if (roomId !== state.currentRoomId) return;
-    const idx = state.messages.findIndex((m) => m.id === messageId);
-    if (idx !== -1) {
-      state.messages[idx] = {
-        ...state.messages[idx],
-        isDeleted: true,
-        content: '[Сообщение удалено]',
-        author: null,
-      };
-    }
+    state.messages = state.messages.filter((m) => m.id !== messageId);
     renderMessages();
   });
 

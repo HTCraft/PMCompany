@@ -150,7 +150,7 @@ export class ChatService {
     const limit = Math.min(100, Math.max(1, query.limit ?? 50));
     const skip = (page - 1) * limit;
 
-    const where: Prisma.ChatMessageWhereInput = { roomId };
+    const where: Prisma.ChatMessageWhereInput = { roomId, isDeleted: false  };
 
     // Загрузка «вверх» — до указанного сообщения
     if (query.beforeId) {
