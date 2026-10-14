@@ -14,7 +14,7 @@ import { escapeHtml } from './format.js';
 export function renderLayout({ title, activeMenu, contentHtml }) {
   const user = getCurrentUser();
 
-  document.title = `${title} — Проект`;
+  document.title = `${title} — Меридиан`;
 
   document.body.className = 'layout-fixed sidebar-expand-lg bg-body-tertiary';
   document.body.innerHTML = `
@@ -306,7 +306,7 @@ export function renderSidebar(activeMenu, user) {
     <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
       <div class="sidebar-brand">
         <a href="/" class="brand-link">
-          <span class="brand-text fw-light">Проект</span>
+          <span class="brand-text fw-light">Меридиан</span>
         </a>
       </div>
       <div class="sidebar-wrapper">
@@ -407,7 +407,7 @@ function renderFooter() {
   return `
     <footer class="app-footer">
       <div class="float-end d-none d-sm-inline">v0.1.0</div>
-      <strong>&copy; 2026 Проект.</strong>
+      <strong>&copy; 2026 Меридиан.</strong>
     </footer>
   `;
 }

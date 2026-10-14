@@ -44,7 +44,7 @@ const state = {
     state.listing = await apiGet(
       `/classifieds/by-slug/${encodeURIComponent(state.slug)}`,
     );
-    document.title = `${state.listing.title} — Проект`;
+    document.title = `${state.listing.title} — Меридиан`;
     renderListing();
   } catch (e) {
     if (e.message?.includes('404') || e.message?.includes('не найдено')) {

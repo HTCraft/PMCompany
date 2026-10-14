@@ -26,7 +26,7 @@ import { renderPublicNav } from '../lib/public-nav.js';
 })();
 
 function renderPage(page) {
-  document.title = `${page.metaTitle || page.title} — Проект`;
+  document.title = `${page.metaTitle || page.title} — Меридиан`;
 
   // Обновляем meta-теги для SEO
   setMeta('description', page.metaDescription || page.excerpt || '');

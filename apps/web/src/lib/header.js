@@ -44,7 +44,7 @@ export function buildHeaderHtml({
         <ul class="navbar-nav">
           ${sidebarToggle}
           <li class="nav-item">
-            <a class="navbar-brand" href="/"><strong>Проект</strong></a>
+            <a class="navbar-brand" href="/"><strong>${BRAND}</strong></a>
           </li>
         </ul>
 
