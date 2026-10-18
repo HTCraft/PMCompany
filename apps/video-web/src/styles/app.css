@@ -1,0 +1,18 @@
+/* ============================================================
+   video-web — кастомные стили поверх AdminLTE/Bootstrap.
+   Подключается последним (после adminlte.min.css).
+   Копия ключевых override из apps/web/src/styles/app.css.
+   Секция sidebar-collapse НЕ копируется — сайдбара нет.
+   ============================================================ */
+
+/* AdminLTE ставит data-bs-theme на несколько уровней, не только <html>.
+   Поэтому селектор — [data-bs-theme=light] <компонент>, БЕЗ :root, с !important.
+   Иначе тема «поедет» (грабли из п. 8 контекста). */
+[data-bs-theme=light] .navbar {
+  color: var(--bs-primary-text-emphasis) !important;
+  background-color: var(--bs-primary-bg-subtle) !important;
+}
+
+.app-content {
+  padding-top: 1rem;
+}

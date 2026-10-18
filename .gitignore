@@ -15,3 +15,5 @@ apps/api/uploads/
 docs/
 PMCompany-WEB
 *.txt
+api/.env
+web/.env
