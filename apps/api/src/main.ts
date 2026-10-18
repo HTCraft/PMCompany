@@ -118,6 +118,7 @@ async function bootstrap() {
     .addTag('Organizations', 'Оргструктура')
     .addTag('Tickets', 'Система заявок')
     .addTag('Dashboard', 'Дашборд')
+    .addTag('Video', 'Видеоконференции')
     .build();
 
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);

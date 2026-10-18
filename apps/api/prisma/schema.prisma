@@ -60,6 +60,11 @@ model User {
   ticketsAssigned Ticket[]        @relation("TicketAssignee")
   ticketComments  TicketComment[] @relation("TicketCommentAuthor")
 
+  // Видеоконференции
+  videoRoomsCreated       VideoRoom[]              @relation("VideoRoomCreator")
+  videoParticipants       VideoParticipant[]
+  videoTranscriptSegments VideoTranscriptSegment[] @relation("VideoTranscriptSpeaker")
+
   @@map("users")
 }
 
@@ -513,6 +518,10 @@ enum NotificationType {
 
   // Системные
   SYSTEM // общее системное уведомление
+
+  // Видеоконференции
+  VIDEO_INVITE
+  VIDEO_CALL_STARTED
 }
 
 model Notification {
@@ -826,4 +835,124 @@ model TicketComment {
   @@index([ticketId])
   @@index([authorId])
   @@map("ticket_comments")
+}
+
+// ============================================================
+// Видеоконференции
+// ============================================================
+
+model VideoRoom {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  displayName String   @map("display_name")
+  description String?  @db.Text
+
+  status VideoRoomStatus @default(SCHEDULED)
+
+  creatorId String @map("creator_id") @db.Uuid
+  creator   User   @relation("VideoRoomCreator", fields: [creatorId], references: [id], onDelete: Restrict)
+
+  scheduledAt DateTime? @map("scheduled_at")
+  startedAt   DateTime? @map("started_at")
+  endedAt     DateTime? @map("ended_at")
+
+  maxParticipants Int     @default(10) @map("max_participants")
+  isRecording     Boolean @default(false) @map("is_recording")
+  isLocked        Boolean @default(false) @map("is_locked")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  participants VideoParticipant[]
+  transcripts  VideoTranscript[]
+
+  @@index([creatorId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@map("video_rooms")
+}
+
+enum VideoRoomStatus {
+  SCHEDULED
+  ACTIVE
+  ENDED
+  CANCELLED
+}
+
+model VideoParticipant {
+  id     String @id @default(uuid()) @db.Uuid
+  roomId String @map("room_id") @db.Uuid
+  userId String @map("user_id") @db.Uuid
+
+  role VideoParticipantRole @default(PARTICIPANT)
+
+  joinedAt DateTime? @map("joined_at")
+  leftAt   DateTime? @map("left_at")
+
+  ipAddress String? @map("ip_address")
+  userAgent String? @map("user_agent")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  room VideoRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@index([userId])
+  @@map("video_participants")
+}
+
+enum VideoParticipantRole {
+  HOST
+  CO_HOST
+  PARTICIPANT
+  VIEWER
+}
+
+model VideoTranscript {
+  id     String @id @default(uuid()) @db.Uuid
+  roomId String @map("room_id") @db.Uuid
+
+  language String @default("ru")
+  model    String @default("nova-3")
+
+  startedAt DateTime  @default(now()) @map("started_at")
+  endedAt   DateTime? @map("ended_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  room     VideoRoom               @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  segments VideoTranscriptSegment[]
+
+  @@index([roomId])
+  @@index([startedAt])
+  @@map("video_transcripts")
+}
+
+model VideoTranscriptSegment {
+  id           String @id @default(uuid()) @db.Uuid
+  transcriptId String @map("transcript_id") @db.Uuid
+
+  speakerId String? @map("speaker_id") @db.Uuid
+  speaker   User?   @relation("VideoTranscriptSpeaker", fields: [speakerId], references: [id], onDelete: SetNull)
+
+  speakerLabel Int? @map("speaker_label")
+
+  content String @db.Text
+
+  startMs Int @map("start_ms")
+  endMs   Int @map("end_ms")
+
+  confidence Float?
+
+  isFinal Boolean @default(true) @map("is_final")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  transcript VideoTranscript @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+
+  @@index([transcriptId, startMs])
+  @@index([speakerId])
+  @@map("video_transcript_segments")
 }

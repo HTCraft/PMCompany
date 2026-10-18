@@ -144,6 +144,11 @@ const PERMISSIONS: Array<{ name: string; displayName: string }> = [
     displayName: 'Управление статусами заявок',
   },
 
+  // Video
+  { name: 'video.view',         displayName: 'Просмотр видеоконференций' },
+  { name: 'video.room.manage',  displayName: 'Управление комнатами видеоконференций' },
+  { name: 'video.moderate',     displayName: 'Модерация видеоконференций' },
+
 ];
 
 // ============================================================
@@ -180,6 +185,8 @@ const ROLES: Array<{
       'chat.view',
       'chat.moderate',
       'chat.message.delete.any',
+      'video.view',
+      'video.moderate',
     ],
   },
     {
@@ -192,6 +199,7 @@ const ROLES: Array<{
       'organizations.member.manage',
       'users.view',
       'users.update',
+      'video.view',
     ],
   },
     {
@@ -208,6 +216,7 @@ const ROLES: Array<{
       'tickets.update.status',
       'tickets.comment.internal',
       'tickets.close',
+      'video.view',
     ],
   },
   {
@@ -233,6 +242,7 @@ const ROLES: Array<{
       'tickets.view.own',
       'tickets.create',
       'tickets.comment.own',
+      'video.view',
     ],
   },
 ];

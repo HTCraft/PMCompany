@@ -96,6 +96,15 @@ export function renderSidebar(activeMenu, user) {
       show: hasPermission('chat.view'),
     },
     {
+      key: 'video',
+      href: import.meta.env.VITE_VIDEO_WEB_URL || '#',
+      icon: 'bi-camera-video',
+      label: 'Видеоконференции',
+      show:
+        hasPermission('video.view') &&
+        Boolean(import.meta.env.VITE_VIDEO_WEB_URL),
+    },
+    {
       key: 'tickets',
       href: '/tickets.html',
       icon: 'bi-ticket-perforated',

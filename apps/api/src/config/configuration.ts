@@ -70,4 +70,24 @@ export default () => ({
     bindPassword: process.env.AD_BIND_PASSWORD,
     userSearchFilter: process.env.AD_USER_SEARCH_FILTER,
   },
+
+  video: {
+    webUrl: process.env.VIDEO_WEB_URL ?? 'http://localhost:5174',
+    turnUrl: process.env.TURN_URL ?? '',
+    turnSecret: process.env.TURN_SECRET ?? '',
+    turnTtl: parseInt(process.env.TURN_TTL ?? '3600', 10),
+
+    stunUrls: (process.env.STUN_URLS ?? 'stun:stun.l.google.com:19302')
+      .split(',')
+      .map((s) => s.trim()),
+  },
+
+  deepgram: {
+    apiKey: process.env.DEEPGRAM_API_KEY ?? '',
+    model: process.env.DEEPGRAM_MODEL ?? 'nova-3',
+    language: process.env.DEEPGRAM_LANGUAGE ?? 'ru',
+    diarize: process.env.DEEPGRAM_DIARIZE === 'true',
+    utterances: process.env.DEEPGRAM_UTTERANCES !== 'false',
+  },
+
 });
