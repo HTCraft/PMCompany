@@ -59,4 +59,15 @@ export default () => ({
     pass: process.env.SMTP_PASS,
     from: process.env.SMTP_FROM ?? 'no-reply@localhost',
   },
+
+  ad: {
+    mode: process.env.AD_MODE ?? 'mock',
+    mockUsers: process.env.AD_MOCK_USERS ?? '',
+    mockPassword: process.env.AD_MOCK_PASSWORD ?? 'test123',
+    url: process.env.AD_URL,
+    baseDn: process.env.AD_BASE_DN,
+    bindDn: process.env.AD_BIND_DN,
+    bindPassword: process.env.AD_BIND_PASSWORD,
+    userSearchFilter: process.env.AD_USER_SEARCH_FILTER,
+  },
 });

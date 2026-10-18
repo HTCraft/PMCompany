@@ -6,6 +6,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { AdModule } from './ad/ad.module';
 
 @Module({
   imports: [
@@ -18,9 +19,10 @@ import { JwtStrategy } from './strategies/jwt.strategy';
       signOptions: {
         expiresIn: (config.get<string>('jwt.accessExpiresIn') ??
           '15m') as SignOptions['expiresIn'],
-      },
+        },
+      }),
     }),
-  }),
+    AdModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],

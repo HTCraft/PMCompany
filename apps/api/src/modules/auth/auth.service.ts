@@ -3,6 +3,7 @@ import {
   UnauthorizedException,
   ConflictException,
   ForbiddenException,
+  Logger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
@@ -23,14 +24,17 @@ import {
   REFRESH_TOKEN_TTL_DAYS,
 } from './auth.constants';
 import type { SignOptions } from 'jsonwebtoken';
+import { AdService } from './ad/ad.service';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
     private readonly rbac: RbacService,
+    private readonly ad: AdService,
   ) {}
 
   // ============================================================
@@ -190,6 +194,51 @@ export class AuthService {
       roles,
       permissions,
     };
+  }
+
+  async loginViaAd(
+    dto: { username: string; password: string },
+    meta: { userAgent?: string; ipAddress?: string },
+  ): Promise<AuthResult> {
+    const adUser = await this.ad.authenticate(dto.username, dto.password);
+
+    if (!adUser) {
+      throw new UnauthorizedException('Неверный корпоративный логин или пароль');
+    }
+
+    // Ищем или создаём пользователя по email
+    let user = await this.prisma.user.findUnique({
+      where: { email: adUser.email },
+    });
+
+    if (!user) {
+      user = await this.prisma.user.create({
+        data: {
+          email: adUser.email,
+          passwordHash: 'AD_NO_PASSWORD',   // локальный вход для таких — запрещён
+          firstName: adUser.firstName ?? null,
+          lastName: adUser.lastName ?? null,
+        },
+      });
+
+      await this.rbac.assignRole(user.id, 'user');
+      await this.rbac.addToGroup(user.id, 'everyone', 'MEMBER');
+
+      this.logger.log(`Создан пользователь из AD: ${user.email}`);
+    } else {
+      if (!user.isActive) {
+        throw new ForbiddenException('Учётная запись заблокирована');
+      }
+      // Обновим имя/фамилию, если пришло из AD и в БД пусто
+      const patch: { firstName?: string; lastName?: string } = {};
+      if (!user.firstName && adUser.firstName) patch.firstName = adUser.firstName;
+      if (!user.lastName && adUser.lastName) patch.lastName = adUser.lastName;
+      if (Object.keys(patch).length) {
+        user = await this.prisma.user.update({ where: { id: user.id }, data: patch });
+      }
+    }
+
+    return this.issueTokensAndBuildResult(user.id, meta);
   }
 
   // ============================================================

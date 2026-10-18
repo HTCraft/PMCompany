@@ -11,3 +11,44 @@
 .app-content {
   padding-top: 1rem;
 }
+
+/* ============================================================
+   Sidebar-collapse: сжимаем сайдбар до иконок,
+   а не уводим за экран (AdminLTE по умолчанию ставит margin-left: -250px).
+   Работает только на десктопе (>= 992px), на мобильных — стандартное скрытие.
+   ============================================================ */
+@media (min-width: 992px) {
+  body.sidebar-collapse .app-sidebar {
+    margin-left: 0 !important;
+    width: 4.5rem !important;
+    min-width: 4.5rem !important;
+    max-width: 4.5rem !important;
+    transform: none !important;
+  }
+
+  /* Скрываем текст пунктов и бренд — остаются только иконки */
+  body.sidebar-collapse .app-sidebar .sidebar-brand,
+  body.sidebar-collapse .app-sidebar .nav-link p,
+  body.sidebar-collapse .app-sidebar .nav-arrow {
+    display: none !important;
+  }
+
+  /* Центрируем иконки по горизонтали */
+  body.sidebar-collapse .app-sidebar .nav-link {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Иконка не «съезжает» — задаём единый размер */
+  body.sidebar-collapse .app-sidebar .nav-icon {
+    margin-right: 0 !important;
+  }
+
+  /* Ширина <main> и <header> подстраивается под сжатый сайдбар.
+     У AdminLTE это делается через CSS-переменную --lte-sidebar-width,
+     но на всякий случай добавим margin-left для .app-main. */
+  body.sidebar-collapse .app-main {
+    margin-left: 4.5rem !important;
+  }
+}
