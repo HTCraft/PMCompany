@@ -8,6 +8,7 @@ export function getAccessToken() {
 
 export function setAccessToken(token) {
   accessToken = token;
+  notifyAuthChange();
 }
 
 export function getCurrentUser() {
@@ -35,4 +36,22 @@ export function hasPermission(permission) {
 export function hasRole(role) {
   if (!currentUser?.roles) return false;
   return currentUser.roles.includes(role);
+}
+
+// ============================================================
+// Подписка на изменение auth-состояния (токен появился/обновился).
+// Нужна для bindVideoLink: при первом рендере токена может ещё не быть
+// (restoreSession async), после refresh — обновить href.
+// ============================================================
+const authListeners = new Set();
+
+export function onAuthChange(cb) {
+  authListeners.add(cb);
+  return () => authListeners.delete(cb);
+}
+
+function notifyAuthChange() {
+  for (const cb of authListeners) {
+    try { cb(); } catch (e) { console.warn('auth listener:', e); }
+  }
 }

@@ -22,6 +22,7 @@ import { TicketsModule } from './modules/tickets/tickets.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { HealthModule } from './modules/health/health.module';
+import { VideoModule } from './modules/video/video.module';
 
 @Module({
   imports: [
@@ -61,6 +62,7 @@ import { HealthModule } from './modules/health/health.module';
     TicketsModule,
     DashboardModule,
     HealthModule,
+    VideoModule,
   ],
   providers: [
     // {

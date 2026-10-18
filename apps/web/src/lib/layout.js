@@ -1,4 +1,4 @@
-import { getCurrentUser, isAuthenticated } from './auth.js';
+import { getCurrentUser, isAuthenticated, getAccessToken, onAuthChange } from './auth.js';
 import { buildHeaderHtml, bindHeaderEvents } from './header.js';
 import { escapeHtml } from './format.js';
 
@@ -56,6 +56,9 @@ export function renderLayout({ title, activeMenu, contentHtml }) {
   bindHeaderEvents(document).catch((e) =>
     console.warn('bindHeaderEvents:', e),
   );
+
+  // Кнопка «Видеоконференции» — открывает video-web с #token= + #theme=
+  bindVideoLink(document);
 }
 
 export function renderSidebar(activeMenu, user) {
@@ -97,12 +100,13 @@ export function renderSidebar(activeMenu, user) {
     },
     {
       key: 'video',
-      href: import.meta.env.VITE_VIDEO_WEB_URL || '#',
+      href: '#',
       icon: 'bi-camera-video',
       label: 'Видеоконференции',
       show:
         hasPermission('video.view') &&
         Boolean(import.meta.env.VITE_VIDEO_WEB_URL),
+      external: true,
     },
     {
       key: 'tickets',
@@ -400,11 +404,13 @@ function renderNode(node, activeMenu) {
     `;
   }
 
-  // Лист — обычная ссылка.
+    // Лист — обычная ссылка.
   const activeClass = isActive ? 'active' : '';
+  const externalAttr =
+    node.external && node.key === 'video' ? 'data-video-link' : '';
   return `
     <li class="nav-item">
-      <a href="${node.href}" class="nav-link ${activeClass}">
+      <a href="${node.href}" class="nav-link ${activeClass}" ${externalAttr}>
         <i class="nav-icon bi ${node.icon}"></i>
         <p>${escapeHtml(node.label)}</p>
       </a>
@@ -419,4 +425,42 @@ function renderFooter() {
       <strong>&copy; 2026 Меридиан.</strong>
     </footer>
   `;
+}
+
+/**
+ * Открывает video-web с access-токеном и темой в #hash.
+ * Cookie pmc_refresh (path=/api/auth) между origin'ами не ходит,
+ * поэтому токен передаём явно — это основной способ входа в video-web.
+ */
+function bindVideoLink(root) {
+  const link = root.querySelector('[data-video-link]');
+  if (!link) return;
+
+  const apply = () => {
+    const token = getAccessToken();
+    const base = import.meta.env.VITE_VIDEO_WEB_URL;
+
+    if (!token || !base) {
+      link.setAttribute('href', '#');
+      return;
+    }
+
+    const theme = localStorage.getItem('pmc-theme') || 'light';
+    link.setAttribute(
+      'href',
+      `${base}/#token=${encodeURIComponent(token)}&theme=${theme}`,
+    );
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+  };
+
+  apply();
+  onAuthChange(apply);
+
+  link.addEventListener('click', (e) => {
+    if (!getAccessToken()) {
+      e.preventDefault();
+      window.location.href = '/login.html';
+    }
+  });
 }
