@@ -6,6 +6,7 @@ import { PeerConnection } from '../lib/webrtc';
 import { VideoTile } from '../components/VideoTile';
 import { getCurrentUser } from '../lib/auth';
 import type { VideoRoom } from './RoomsPage';
+import { showToast } from '../lib/toast';
 
 interface Props {
   roomId: string;
@@ -19,7 +20,7 @@ export function RoomPage({ roomId }: Props) {
   const [connected, setConnected] = useState(false);
   const [micOn, setMicOn] = useState(true);
   const [camOn, setCamOn] = useState(true);
-  const [mediaError, setMediaError] = useState<string | null>(null);
+  const [mediaError] = useState<string | null>(null);
 
   const peersRef = useRef<Map<string, PeerConnection>>(new Map());
   const localStreamRef = useRef<MediaStream | null>(null);
@@ -43,11 +44,59 @@ export function RoomPage({ roomId }: Props) {
           audio: true,
         });
       } catch (e) {
-        setMediaError(
-          'Не удалось получить доступ к камере/микрофону. Проверьте разрешения браузера.',
-        );
-        return;
+        const err = e as DOMException;
+        if (err.name === 'NotFoundError' || err.name === 'NotReadableError') {
+          // Камера не найдена/занята — пробуем только аудио
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: false,
+              audio: true,
+            });
+            showToast({
+              variant: 'warning',
+              title: 'Камера не найдена',
+              body: 'Включён аудио-режим. Для видео подключите камеру и обновите страницу.',
+              delay: 8000,
+            });
+          } catch (e2) {
+            const err2 = e2 as DOMException;
+            if (err2.name === 'NotFoundError') {
+              showToast({
+                variant: 'warning',
+                title: 'Ни камера, ни микрофон не найдены.',
+                body: 'Подключите устройства и обновите страницу.',
+                delay: 8000,
+              });
+            } else if (err2.name === 'NotReadableError') {
+              showToast({
+                variant: 'warning',
+                title: 'Устройство занято',
+                body: 'Закройте Zoom/Teams/Skype и обновите страницу.',
+              });
+            } else {
+              showToast({
+                variant: 'warning',
+                title: 'Не удалось получить доступ к медиа.',
+                body: 'Подключите устройства и обновите страницу.',
+                delay: 8000,
+              });
+            }
+            return;
+          }
+        } else if (err.name === 'NotAllowedError') {
+          showToast({
+            variant: 'danger',
+            title: 'Доступ запрещён',
+            body: 'Разрешите камеру/микрофон в настройках браузера (иконка замка).',
+          });
+          return;
+        } else {
+          showToast({ variant: 'danger', title: 'Ошибка медиа', body: err.name });
+          return;
+        }
       }
+
+
       if (cancelled) {
         stream.getTracks().forEach((t) => t.stop());
         return;

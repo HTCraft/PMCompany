@@ -3,6 +3,7 @@ import { AppHeader } from './components/AppHeader';
 import { AppFooter } from './components/AppFooter';
 import { RoomsPage } from './pages/RoomsPage';
 import { RoomPage } from './pages/RoomPage';
+import { ToastContainer } from './components/ToastContainer';
 
 type Route = { name: 'rooms' } | { name: 'room'; id: string };
 
@@ -71,6 +72,7 @@ export function App() {
         </div>
       </main>
       <AppFooter />
+      <ToastContainer />
     </div>
   );
 }

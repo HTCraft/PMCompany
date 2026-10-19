@@ -3,6 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiGet, apiDelete } from '../lib/api';
 import { CreateRoomModal } from '../components/CreateRoomModal';
 import { getCurrentUser } from '../lib/auth';
+import { ConfirmModal } from '../components/ConfirmModal';
+import { showToast } from '../lib/toast';
 
 export interface VideoRoom {
   id: string;
@@ -27,6 +29,7 @@ export function RoomsPage() {
   const qc = useQueryClient();
   const user = getCurrentUser();
   const [modalOpen, setModalOpen] = useState(false);
+  const [confirmRoom, setConfirmRoom] = useState<VideoRoom | null>(null);
 
   const { data: rooms = [], isLoading, error } = useQuery({
     queryKey: ['video-rooms'],
@@ -35,7 +38,18 @@ export function RoomsPage() {
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => apiDelete(`/video/rooms/${id}`),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['video-rooms'] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['video-rooms'] });
+      showToast({ variant: 'success', title: 'Комната удалена' });
+      setConfirmRoom(null);
+    },
+    onError: (e) => {
+      showToast({
+        variant: 'danger',
+        title: 'Не удалось удалить комнату',
+        body: (e as Error).message,
+      });
+    },
   });
 
   if (isLoading) {
@@ -114,11 +128,7 @@ export function RoomsPage() {
                     {(room.creatorId === user?.id || user?.permissions?.includes('video.room.manage')) && (
                       <button
                         className="btn btn-sm btn-outline-danger"
-                        onClick={() => {
-                          if (confirm(`Удалить комнату «${room.displayName}»?`)) {
-                            deleteMutation.mutate(room.id);
-                          }
-                        }}
+                        onClick={() => setConfirmRoom(room)}
                       >
                         <i className="bi bi-trash" />
                       </button>
@@ -131,13 +141,29 @@ export function RoomsPage() {
         </div>
       )}
 
-      <CreateRoomModal
+    <CreateRoomModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         onCreated={() => {
           setModalOpen(false);
           qc.invalidateQueries({ queryKey: ['video-rooms'] });
         }}
+      />
+
+      {/* ← ВОТ СЮДА, последним элементом во фрагменте */}
+      <ConfirmModal
+        open={!!confirmRoom}
+        title="Удалить комнату?"
+        body={
+          confirmRoom
+            ? `Комната «${confirmRoom.displayName}» будет удалена вместе с транскриптами. Это действие необратимо.`
+            : undefined
+        }
+        confirmText="Удалить"
+        variant="danger"
+        busy={deleteMutation.isPending}
+        onConfirm={() => confirmRoom && deleteMutation.mutate(confirmRoom.id)}
+        onCancel={() => setConfirmRoom(null)}
       />
     </>
   );
