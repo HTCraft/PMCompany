@@ -1,6 +1,7 @@
 export interface TranscriptionStartPayload {
   roomId: string;
   keyterms?: string[];
+  sampleRate?: number;   // ← добавить
 }
 
 export interface TranscriptSegmentEvent {

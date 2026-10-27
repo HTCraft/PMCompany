@@ -21,8 +21,10 @@
     "npm": ">=10.0.0"
   },
   "dependencies": {
-    "concurrently": "^10.0.6",
     "ldapts": "^9.2.0",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
   }
 }

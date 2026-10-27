@@ -39,7 +39,7 @@ export class TranscriptionService {
     return Boolean(this.apiKey);
   }
 
-  buildDeepgramUrl(keyterms: string[] = []): string {
+  buildDeepgramUrl(keyterms: string[] = [], sampleRate = 16000): string {
     const params = new URLSearchParams({
       model: this.model,
       language: this.language,
@@ -47,13 +47,15 @@ export class TranscriptionService {
       interim_results: 'true',
       utterances: 'true',
       diarize: this.diarize ? 'true' : 'false',
-      encoding: 'opus',
-      container: 'webm',
+      endpointing: '10',
+      encoding: 'linear16',
+      sample_rate: String(sampleRate),
+      channels: '1',
     });
 
-    // keyterms — до 100 штук, каждый до 40 символов
-    const unique = Array.from(new Set(keyterms.filter((t) => t && t.length <= 40)))
-      .slice(0, 100);
+    const unique = Array.from(
+      new Set(keyterms.filter((t) => t && t.length <= 40)),
+    ).slice(0, 100);
     unique.forEach((t) => params.append('keyterm', t));
 
     return `wss://api.deepgram.com/v1/listen?${params.toString()}`;
@@ -71,13 +73,17 @@ export class TranscriptionService {
     ws.on('message', (data) => {
       try {
         const parsed = JSON.parse(data.toString()) as DeepgramResult;
+        this.logger.log(`[DG] message type=${parsed.type} is_final=${parsed.is_final}`);
         onTranscript(parsed);
       } catch (e) {
         this.logger.warn(`Bad Deepgram message: ${(e as Error).message}`);
       }
     });
     ws.on('error', onError);
-    ws.on('close', onClose);
+      //ws.on('close', onClose);
+      ws.on('close', (code, reason) => {
+      this.logger.error(`[DG] closed code=${code} reason=${reason.toString()}`);
+    });
     return ws;
   }
 
