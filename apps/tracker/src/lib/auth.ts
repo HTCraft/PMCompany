@@ -1,7 +1,21 @@
+// export interface CurrentUser {
+//   id: string; email: string; firstName?: string | null; lastName?: string | null;
+//   permissions: string[]; roles: string[];
+// }
+
 export interface CurrentUser {
-  id: string; email: string; firstName?: string | null; lastName?: string | null;
-  permissions: string[]; roles: string[];
+  id: string;
+  email: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  middleName?: string | null;
+  avatarSmall?: string | null;   // ← добавить
+  avatarLarge?: string | null;   // ← добавить
+  permissions: string[];
+  roles: string[];
 }
+
+
 const ACCESS_TOKEN_KEY = 'pmc_tracker_access_token';
 const USER_KEY = 'pmc_tracker_user';
 let accessToken: string | null = null;
