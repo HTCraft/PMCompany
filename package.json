@@ -7,14 +7,16 @@
     "packages/*"
   ],
   "scripts": {
-    "api:dev": "npm run start:dev --workspace=apps/api",
+    "api:dev": "npm run dev --workspace=apps/api",
     "api:build": "npm run build --workspace=apps/api",
     "web:dev": "npm run dev --workspace=apps/web",
     "web:build": "npm run build --workspace=apps/web",
+    "tracker:dev": "npm run dev --workspace=apps/tracker",
+    "tracker:build": "npm run build --workspace=apps/tracker",
     "db:migrate": "npm run prisma:migrate --workspace=apps/api",
     "db:generate": "npm run prisma:generate --workspace=apps/api",
     "lint": "npm run lint --workspaces --if-present",
-    "dev": "concurrently -n api,web -c blue,green --kill-others \"npm:api:dev\" \"npm:web:dev\""
+    "dev": "concurrently -n api,web,tracker -c blue,green,gray --kill-others \"npm:api:dev\" \"npm:web:dev\" \"npm:tracker:dev\""
   },
   "engines": {
     "node": ">=22.0.0",

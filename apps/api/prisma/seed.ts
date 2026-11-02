@@ -149,6 +149,14 @@ const PERMISSIONS: Array<{ name: string; displayName: string }> = [
   { name: 'video.room.manage',  displayName: 'Управление комнатами видеоконференций' },
   { name: 'video.moderate',     displayName: 'Модерация видеоконференций' },
 
+  // Tasks (Трекер задач)
+  { name: 'tasks.view', displayName: 'Просмотр задач' },
+  { name: 'tasks.create', displayName: 'Создание задач' },
+  { name: 'tasks.update.own', displayName: 'Редактирование своих задач' },
+  { name: 'tasks.update.any', displayName: 'Редактирование любых задач' },
+  { name: 'tasks.delete.own', displayName: 'Удаление своих задач' },
+  { name: 'tasks.delete.any', displayName: 'Удаление любых задач' },
+  { name: 'tasks.moderate', displayName: 'Модерация задач' },
 ];
 
 // ============================================================
@@ -217,6 +225,27 @@ const ROLES: Array<{
       'tickets.comment.internal',
       'tickets.close',
       'video.view',
+    ],
+  },
+      {
+    name: 'reader',
+    displayName: 'Проверка интерфейса',
+    description: 'Тестирование сайта',
+    isSystem: true,
+    permissions: [
+      'rbac.role.view',
+      'rbac.permission.view',
+      'rbac.group.view',
+      'users.view',
+      'pages.view',
+      'classifieds.view',
+      'forum.view',
+      'chat.view',
+      'organizations.view',
+      'tickets.view.own',
+      'tickets.view.all',
+      'video.view',
+      'tasks.view',
     ],
   },
   {
@@ -491,6 +520,67 @@ async function main() {
     //console.log(`Пароль: ${supportPassword}`);
   } else {
     console.log(`SUPPORT-аккаунт уже существует: ${supportEmail}`);
+  }
+
+  // ============================================================
+  // 4.3 READER-аккаунт
+  // ============================================================
+  const readerEmail = 'reader@example.com';
+  const readerPassword = 'ChangeMe123!';
+
+  const existingReader = await prisma.user.findUnique({
+    where: { email: readerEmail },
+  });
+
+  if (!existingReader) {
+    const passwordHash = await bcrypt.hash(readerPassword, 10);
+
+    const readerUser = await prisma.user.create({
+      data: {
+        email: readerEmail,
+        passwordHash,
+        firstName: 'Тестирование интерфейса',
+      },
+    });
+
+    // Назначаем роль reader
+    const readerRole = await prisma.role.findUnique({
+      where: { name: 'reader' },
+    });
+    if (readerRole) {
+      await prisma.userRole.create({
+        data: { userId: readerUser.id, roleId: readerRole.id },
+      });
+    }
+
+    // Дополнительно назначаем базовую роль user
+    const userRoleForReader = await prisma.role.findUnique({
+      where: { name: 'user' },
+    });
+    if (userRoleForReader) {
+      await prisma.userRole.create({
+        data: { userId: readerUser.id, roleId: userRoleForReader.id },
+      });
+    }
+
+    // Добавляем в группу everyone
+    const everyoneGroup = await prisma.group.findUnique({
+      where: { name: 'everyone' },
+    });
+    if (everyoneGroup) {
+      await prisma.groupMember.create({
+        data: {
+          userId: readerUser.id,
+          groupId: everyoneGroup.id,
+          role: GroupMemberRole.MEMBER,
+        },
+      });
+    }
+
+    console.log(`reader-аккаунт создан: ${readerEmail}`);
+    //console.log(`Пароль: ${readerPassword}`);
+  } else {
+    console.log(`reader-аккаунт уже существует: ${readerEmail}`);
   }
 
 // 5. Стартовые категории форума
@@ -867,6 +957,68 @@ async function main() {
     });
   }
   console.log(`Статусов заявок: ${TICKET_STATUSES.length}`);
+
+    // 13. Трекер задач: доска по умолчанию
+  const mainBoard = await prisma.taskBoard.upsert({
+    where: { name: 'main' },
+    create: {
+      name: 'main',
+      displayName: 'Разработка',
+      description: 'Основная доска задач',
+    },
+    update: {},
+  });
+
+  // Колонки для доски
+  const columns = [
+    { name: 'Бэклог', order: 0, isDone: false },
+    { name: 'В работе', order: 1, isDone: false },
+    { name: 'Ревью', order: 2, isDone: false },
+    { name: 'Готово', order: 3, isDone: true },
+  ];
+
+  for (const col of columns) {
+    // Проверяем, есть ли уже колонка с таким именем на этой доске
+    const existing = await prisma.taskColumn.findFirst({
+      where: { boardId: mainBoard.id, name: col.name },
+    });
+    if (!existing) {
+      await prisma.taskColumn.create({
+        data: {
+          boardId: mainBoard.id,
+          name: col.name,
+          order: col.order,
+          isDone: col.isDone,
+        },
+      });
+    }
+  }
+
+  // Добавим тестовую задачу в "Бэклог" (если задач еще нет)
+  const backlogCol = await prisma.taskColumn.findFirst({
+    where: { boardId: mainBoard.id, name: 'Бэклог' },
+  });
+
+  if (backlogCol) {
+    const taskCount = await prisma.task.count({ where: { boardId: mainBoard.id } });
+    if (taskCount === 0) {
+      const adminUser = await prisma.user.findUnique({ where: { email: adminEmail } });
+      if (adminUser) {
+        await prisma.task.create({
+          data: {
+            boardId: mainBoard.id,
+            columnId: backlogCol.id,
+            title: 'Тестовая задача',
+            description: 'Проверка работы Kanban',
+            priority: 'MEDIUM',
+            authorId: adminUser.id,
+          },
+        });
+      }
+    }
+  }
+
+  console.log(`Доска задач: ${mainBoard.displayName} (колонок: ${columns.length})`);
 
   console.log('Seeding завершён.');
 }

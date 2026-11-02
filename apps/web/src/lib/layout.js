@@ -109,6 +109,16 @@ export function renderSidebar(activeMenu, user) {
       external: true,
     },
     {
+      key: 'tasks',
+      href: '#',
+      icon: 'bi-kanban',
+      label: 'Трекер задач',
+      show:
+        hasPermission('tasks.view') &&
+        Boolean(import.meta.env.VITE_TRACKER_WEB_URL),
+      external: true,
+    },
+    {
       key: 'tickets',
       href: '/tickets.html',
       icon: 'bi-ticket-perforated',
@@ -407,7 +417,13 @@ function renderNode(node, activeMenu) {
     // Лист — обычная ссылка.
   const activeClass = isActive ? 'active' : '';
   const externalAttr =
-    node.external && node.key === 'video' ? 'data-video-link' : '';
+    node.external && node.key === 'video'
+      ? 'data-video-link'
+      : node.external && node.key === 'tasks'
+      ? 'data-tasks-link'
+      : '';
+
+
   return `
     <li class="nav-item">
       <a href="${node.href}" class="nav-link ${activeClass}" ${externalAttr}>

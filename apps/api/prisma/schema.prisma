@@ -65,6 +65,11 @@ model User {
   videoParticipants       VideoParticipant[]
   videoTranscriptSegments VideoTranscriptSegment[] @relation("VideoTranscriptSpeaker")
 
+  // Трекер задач
+  tasksAuthored Task[] @relation("TaskAuthor")
+  tasksAssigned Task[] @relation("TaskAssignee")
+  taskComments  TaskComment[]
+
   @@map("users")
 }
 
@@ -955,4 +960,115 @@ model VideoTranscriptSegment {
   @@index([transcriptId, startMs])
   @@index([speakerId])
   @@map("video_transcript_segments")
+}
+
+// ============================================================
+// Трекер задач (Kanban / Gantt)
+// ============================================================
+
+model TaskBoard {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  displayName String   @map("display_name")
+  description String?  @db.Text
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  columns TaskColumn[]
+  tasks   Task[]
+
+  @@map("task_boards")
+}
+
+model TaskColumn {
+  id        String  @id @default(uuid()) @db.Uuid
+  boardId   String  @map("board_id") @db.Uuid
+  name      String
+  order     Int     @default(0)
+  isDone    Boolean @default(false) @map("is_done")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  board TaskBoard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@index([boardId, order])
+  @@map("task_columns")
+}
+
+model Task {
+  id          String       @id @default(uuid()) @db.Uuid
+  boardId     String       @map("board_id") @db.Uuid
+  columnId    String       @map("column_id") @db.Uuid
+
+  title       String
+  description String?      @db.Text
+  priority    TaskPriority @default(MEDIUM)
+  order       Int          @default(0)
+
+  assigneeId  String? @map("assignee_id") @db.Uuid
+  assignee    User?   @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  authorId    String @map("author_id") @db.Uuid
+  author      User   @relation("TaskAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+
+  startDate   DateTime? @map("start_date") @db.Date
+  dueDate     DateTime? @map("due_date") @db.Date
+  completedAt DateTime? @map("completed_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  board        TaskBoard        @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  column       TaskColumn       @relation(fields: [columnId], references: [id], onDelete: Restrict)
+  comments     TaskComment[]
+  dependencies TaskDependency[] @relation("TaskDependencyFrom")
+  dependents   TaskDependency[] @relation("TaskDependencyTo")
+
+  @@index([boardId, columnId, order])
+  @@index([assigneeId])
+  @@index([dueDate])
+  @@map("tasks")
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model TaskComment {
+  id       String   @id @default(uuid()) @db.Uuid
+  taskId   String   @map("task_id") @db.Uuid
+  authorId String   @map("author_id") @db.Uuid
+  content  String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([taskId])
+  @@map("task_comments")
+}
+
+model TaskDependency {
+  id        String @id @default(uuid()) @db.Uuid
+  fromId    String @map("from_id") @db.Uuid
+  toId      String @map("to_id") @db.Uuid
+  type      TaskDependencyType @default(FINISH_TO_START)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  from Task @relation("TaskDependencyFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to   Task @relation("TaskDependencyTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+  @@map("task_dependencies")
+}
+
+enum TaskDependencyType {
+  FINISH_TO_START
+  START_TO_START
+  FINISH_TO_FINISH
+  START_TO_FINISH
 }

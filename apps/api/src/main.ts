@@ -119,6 +119,7 @@ async function bootstrap() {
     .addTag('Tickets', 'Система заявок')
     .addTag('Dashboard', 'Дашборд')
     .addTag('Video', 'Видеоконференции')
+    .addTag('Tasks', 'Трекер задач (Kanban/Gantt)')
     .build();
 
   const swaggerDocument = SwaggerModule.createDocument(app, swaggerConfig);

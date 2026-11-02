@@ -23,6 +23,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { HealthModule } from './modules/health/health.module';
 import { VideoModule } from './modules/video/video.module';
+import { TasksModule } from './modules/tasks/tasks.module';
 
 @Module({
   imports: [
@@ -63,6 +64,7 @@ import { VideoModule } from './modules/video/video.module';
     DashboardModule,
     HealthModule,
     VideoModule,
+    TasksModule,
   ],
   providers: [
     // {
