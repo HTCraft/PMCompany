@@ -106,27 +106,55 @@ export class TasksService {
   }
 
   async getStats() {
-    // Агрегация для дашборда (Recharts)
-    const tasks = await this.prisma.task.findMany({
-      select: { priority: true, column: { select: { isDone: true } }, dueDate: true },
-    });
+  const tasks = await this.prisma.task.findMany({
+    include: {
+      column: { select: { isDone: true } },
+      assignee: { select: { id: true, firstName: true, lastName: true, email: true } },
+    },
+  });
 
-    const byStatus = { TODO: 0, DONE: 0 };
-    const byPriority = { LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 0 };
-    let overdue = 0;
-    const now = new Date();
+  const now = new Date();
+  const byStatus = { TODO: 0, DONE: 0 };
+  const byPriority: Record<string, number> = { LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 0 };
+  const byAssignee: Record<string, { name: string; count: number }> = {};
+  const timeline: Record<string, number> = {};
+  let overdue = 0;
 
-    tasks.forEach(t => {
-      if (t.column.isDone) byStatus.DONE++; else byStatus.TODO++;
-      if (t.priority) byPriority[t.priority]++;
-      if (t.dueDate && t.dueDate < now && !t.column.isDone) overdue++;
-    });
+  for (const t of tasks) {
+    if (t.column.isDone) byStatus.DONE++;
+    else byStatus.TODO++;
 
-    return {
-      byStatus: [{ name: 'В процессе', value: byStatus.TODO }, { name: 'Готово', value: byStatus.DONE }],
-      byPriority: Object.entries(byPriority).map(([name, value]) => ({ name, value })),
-      overdue,
-      total: tasks.length,
-    };
+    if (t.priority) byPriority[t.priority] = (byPriority[t.priority] ?? 0) + 1;
+
+    if (t.assignee) {
+      const key = t.assignee.id;
+      const name = [t.assignee.firstName, t.assignee.lastName].filter(Boolean).join(' ') || t.assignee.email;
+      if (!byAssignee[key]) byAssignee[key] = { name, count: 0 };
+      byAssignee[key].count++;
+    }
+
+    if (t.completedAt) {
+      const day = t.completedAt.toISOString().slice(0, 10);
+      timeline[day] = (timeline[day] ?? 0) + 1;
+    }
+
+    if (t.dueDate && t.dueDate < now && !t.column.isDone) overdue++;
   }
+
+  const timelineArr = Object.entries(timeline)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, count]) => ({ date, count }));
+
+  return {
+    byStatus: [
+      { name: 'В процессе', value: byStatus.TODO },
+      { name: 'Готово', value: byStatus.DONE },
+    ],
+    byPriority: Object.entries(byPriority).map(([name, value]) => ({ name, value })),
+    byAssignee: Object.values(byAssignee),
+    timeline: timelineArr,
+    overdue,
+    total: tasks.length,
+  };
+}
 }

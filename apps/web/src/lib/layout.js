@@ -58,7 +58,10 @@ export function renderLayout({ title, activeMenu, contentHtml }) {
   );
 
   // Кнопка «Видеоконференции» — открывает video-web с #token= + #theme=
-  bindVideoLink(document);
+  //bindVideoLink(document);
+  // Кнопки внешних приложений (передают #token= и #theme=)
+  bindExternalLink(document, '[data-video-link]', 'VITE_VIDEO_WEB_URL');
+  bindExternalLink(document, '[data-tasks-link]', 'VITE_TRACKER_WEB_URL');
 }
 
 export function renderSidebar(activeMenu, user) {
@@ -99,16 +102,6 @@ export function renderSidebar(activeMenu, user) {
       show: hasPermission('chat.view'),
     },
     {
-      key: 'video',
-      href: '#',
-      icon: 'bi-camera-video',
-      label: 'Видеоконференции',
-      show:
-        hasPermission('video.view') &&
-        Boolean(import.meta.env.VITE_VIDEO_WEB_URL),
-      external: true,
-    },
-    {
       key: 'tasks',
       href: '#',
       icon: 'bi-kanban',
@@ -116,6 +109,16 @@ export function renderSidebar(activeMenu, user) {
       show:
         hasPermission('tasks.view') &&
         Boolean(import.meta.env.VITE_TRACKER_WEB_URL),
+      external: true,
+    },
+    {
+      key: 'video',
+      href: '#',
+      icon: 'bi-camera-video',
+      label: 'Видеоконференции',
+      show:
+        hasPermission('video.view') &&
+        Boolean(import.meta.env.VITE_VIDEO_WEB_URL),
       external: true,
     },
     {
@@ -416,14 +419,11 @@ function renderNode(node, activeMenu) {
 
     // Лист — обычная ссылка.
   const activeClass = isActive ? 'active' : '';
-  const externalAttr =
-    node.external && node.key === 'video'
-      ? 'data-video-link'
-      : node.external && node.key === 'tasks'
-      ? 'data-tasks-link'
-      : '';
-
-
+  let externalAttr = '';
+  if (node.external) {
+    if (node.key === 'video') externalAttr = 'data-video-link';
+    if (node.key === 'tasks') externalAttr = 'data-tasks-link';
+  }
   return `
     <li class="nav-item">
       <a href="${node.href}" class="nav-link ${activeClass}" ${externalAttr}>
@@ -444,17 +444,17 @@ function renderFooter() {
 }
 
 /**
- * Открывает video-web с access-токеном и темой в #hash.
+ * Открывает внешнее приложение (video-web / tracker) с access-токеном и темой в #hash.
  * Cookie pmc_refresh (path=/api/auth) между origin'ами не ходит,
- * поэтому токен передаём явно — это основной способ входа в video-web.
+ * поэтому токен передаём явно — это основной способ входа.
  */
-function bindVideoLink(root) {
-  const link = root.querySelector('[data-video-link]');
+function bindExternalLink(root, selector, envVar) {
+  const link = root.querySelector(selector);
   if (!link) return;
 
   const apply = () => {
     const token = getAccessToken();
-    const base = import.meta.env.VITE_VIDEO_WEB_URL;
+    const base = import.meta.env[envVar];
 
     if (!token || !base) {
       link.setAttribute('href', '#');
