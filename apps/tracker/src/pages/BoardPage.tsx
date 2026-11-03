@@ -14,6 +14,7 @@ import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { apiGet, apiPatch } from '../lib/api';
 import { getCurrentUser } from '../lib/auth';
+import { CreateTaskModal } from '../components/CreateTaskModal';
 
 interface Task { id: string; title: string; description?: string; priority: string; order: number; }
 interface Column { id: string; name: string; isDone: boolean; order: number; tasks: Task[]; }
@@ -76,6 +77,7 @@ export function BoardPage() {
   // ЛОКАЛЬНОЕ СОСТОЯНИЕ (главный буфер для рендера)
   const [localColumns, setLocalColumns] = useState<Column[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
   const [boardName, setBoardName] = useState('');
 
   const { data: boards, isLoading, error } = useQuery({
@@ -179,8 +181,24 @@ export function BoardPage() {
           <div className="d-flex gap-3" style={{ overflowX: 'auto', paddingBottom: '1rem' }}>
             {localColumns.map((col) => <KanbanColumn key={col.id} column={col} tasks={col.tasks} canEdit={canEdit} />)}
           </div>
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <h3 className="mb-0">{boardName}</h3>
+            {canEdit && (
+              <button className="btn btn-primary" onClick={() => setModalOpen(true)}>
+                <i className="bi bi-plus-lg me-1" /> Создать задачу
+              </button>
+            )}
+          </div>
           <DragOverlay>{activeTask ? <TaskCardOverlay task={activeTask} /> : null}</DragOverlay>
         </DndContext>
+        {canEdit && (
+          <CreateTaskModal
+            open={modalOpen}
+            onClose={() => setModalOpen(false)}
+            boardId={boards?.[0]?.id ?? ''}
+            columns={localColumns.map((c) => ({ id: c.id, name: c.name }))}
+          />
+        )}
       </div>
     </div>
   );

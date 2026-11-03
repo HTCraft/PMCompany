@@ -453,22 +453,22 @@ function bindExternalLink(root, selector, envVar) {
   if (!link) return;
 
   const apply = () => {
-    const token = getAccessToken();
-    const base = import.meta.env[envVar];
+  const token = getAccessToken();
+  const base = import.meta.env[envVar];
+  console.log('[bindExternalLink]', envVar, { token: !!token, base });
+  if (!token || !base) {
+    link.setAttribute('href', '#');
+    return;
+  }
 
-    if (!token || !base) {
-      link.setAttribute('href', '#');
-      return;
-    }
-
-    const theme = localStorage.getItem('pmc-theme') || 'light';
-    link.setAttribute(
-      'href',
-      `${base}/#token=${encodeURIComponent(token)}&theme=${theme}`,
-    );
-    link.setAttribute('target', '_blank');
-    link.setAttribute('rel', 'noopener');
-  };
+  const theme = localStorage.getItem('pmc-theme') || 'light';
+  link.setAttribute(
+    'href',
+    `${base}/#token=${encodeURIComponent(token)}&theme=${theme}`,
+  );
+  link.setAttribute('target', '_blank');
+  link.setAttribute('rel', 'noopener');
+};
 
   apply();
   onAuthChange(apply);
