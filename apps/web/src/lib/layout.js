@@ -443,40 +443,26 @@ function renderFooter() {
   `;
 }
 
-/**
- * Открывает внешнее приложение (video-web / tracker) с access-токеном и темой в #hash.
- * Cookie pmc_refresh (path=/api/auth) между origin'ами не ходит,
- * поэтому токен передаём явно — это основной способ входа.
- */
 function bindExternalLink(root, selector, envVar) {
   const link = root.querySelector(selector);
   if (!link) return;
 
   const apply = () => {
-  const token = getAccessToken();
-  const base = import.meta.env[envVar];
-  console.log('[bindExternalLink]', envVar, { token: !!token, base });
-  if (!token || !base) {
-    link.setAttribute('href', '#');
-    return;
-  }
-
-  const theme = localStorage.getItem('pmc-theme') || 'light';
-  link.setAttribute(
-    'href',
-    `${base}/#token=${encodeURIComponent(token)}&theme=${theme}`,
-  );
-  link.setAttribute('target', '_blank');
-  link.setAttribute('rel', 'noopener');
-};
+    const token = getAccessToken();
+    const base = import.meta.env[envVar];
+    if (!token || !base) return;
+    const theme = localStorage.getItem('pmc-theme') || 'light';
+    link.setAttribute('href', `${base}/#token=${encodeURIComponent(token)}&theme=${theme}`);
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+  };
 
   apply();
   onAuthChange(apply);
 
-  link.addEventListener('click', (e) => {
-    if (!getAccessToken()) {
-      e.preventDefault();
-      window.location.href = '/login.html';
-    }
-  });
+  let tries = 0;
+  const interval = setInterval(() => {
+    apply();
+    if (getAccessToken() || ++tries > 20) clearInterval(interval);
+  }, 500);
 }
