@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>PMCompany («Меридиан») — Презентация</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #e9ecef;
+    color: #212529;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 20px auto;
+    background: #ffffff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+  .slide-content {
+    flex: 1;
+    padding: 50px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  h1 { font-size: 64px; font-weight: 700; line-height: 1.1; }
+  h2 { font-size: 36px; font-weight: 700; margin-bottom: 20px; color: #0d6efd; }
+  h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #212529; }
+  p  { font-size: 18px; line-height: 1.5; color: #495057; margin-bottom: 12px; }
+  .subtitle { font-size: 24px; color: #6c757d; }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .badge-blue { background: #0d6efd; color: white; }
+  .badge-green { background: #198754; color: white; }
+  .badge-yellow { background: #ffc107; color: #212529; }
+  .badge-red { background: #dc3545; color: white; }
+  .bg-gradient-blue {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+  }
+  .bg-gradient-green {
+    background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+    color: white;
+  }
+  .bg-light { background: #f8f9fa; }
+  .bg-white { background: #ffffff; }
+  .center { text-align: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .card {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .card-primary { border-color: #0d6efd; border-width: 2px; }
+  .card-success { border-color: #198754; border-width: 2px; }
+  .card-warning { border-color: #ffc107; border-width: 2px; }
+  .table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; }
+  .table th { background: #f8f9fa; font-weight: 700; }
+  .check { color: #198754; font-size: 20px; font-weight: 700; }
+  .cross { color: #dc3545; font-size: 20px; font-weight: 700; }
+  .warn { color: #ffc107; font-size: 20px; font-weight: 700; }
+  ul { padding-left: 24px; }
+  li { font-size: 17px; line-height: 1.7; margin-bottom: 6px; color: #495057; }
+  .footer {
+    position: absolute;
+    bottom: 20px;
+    right: 40px;
+    font-size: 13px;
+    color: #adb5bd;
+  }
+  .price-tag {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0d6efd;
+  }
+  .price-tag-small {
+    font-size: 16px;
+    color: #6c757d;
+    font-weight: 400;
+  }
+  .nav-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+  }
+  .nav-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0d6efd;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .nav-buttons button:hover { background: #0a58ca; }
+  .nav-buttons button:disabled { background: #adb5bd; cursor: not-allowed; }
+  .nav-info {
+    position: fixed;
+    bottom: 24px;
+    left: 20px;
+    font-size: 14px;
+    color: #6c757d;
+    font-weight: 600;
+    z-index: 1000;
+  }
+
+  @media print {
+    html, body { background: white; }
+    .slide { margin: 0; box-shadow: none; page-break-after: always; }
+    .nav-buttons, .nav-info { display: none; }
+    .slide-content { padding: 40px 60px; }
+  }
+  @page { size: landscape; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ==================== СЛАЙД 1: ТИТУЛЬНЫЙ ==================== -->
+<div class="slide bg-gradient-blue" data-slide="1">
+  <div class="slide-content center" style="color: white;">
+    <h1>Меридиан</h1>
+    <p class="subtitle" style="color: rgba(255,255,255,0.9); margin-top: 16px;">
+      Единое цифровое пространство для IT-команды
+    </p>
+    <div style="width: 200px; height: 2px; background: rgba(255,255,255,0.5); margin: 30px auto;"></div>
+    <p style="color: rgba(255,255,255,0.85); font-size: 20px;">
+      Задачи · Общение · Знания · Звонки — в одном окне
+    </p>
+    <p style="color: rgba(255,255,255,0.7); font-size: 16px; margin-top: 60px;">
+      PMCompany · 2026
+    </p>
+  </div>
+  <div class="footer" style="color: rgba(255,255,255,0.6);">1 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 2: ПРОБЛЕМА ==================== -->
+<div class="slide bg-light" data-slide="2">
+  <div class="slide-content">
+    <h2 class="center">Проблема: IT-команда тонет в сервисах</h2>
+    <p class="center" style="color: #dc3545; font-weight: 600; margin-bottom: 30px;">
+      5–7 подписок · ~90 000 ₽/мес · знания теряются
+    </p>
+    <svg viewBox="0 0 1200 380" width="100%" style="max-height: 420px;">
+      <circle cx="600" cy="190" r="70" fill="#0d6efd"/>
+      <text x="600" y="180" text-anchor="middle" fill="#fff" font-family="Arial" font-size="17" font-weight="bold">Сотрудник</text>
+      <text x="600" y="205" text-anchor="middle" fill="#fff" font-family="Arial" font-size="13">1,5 ч/день</text>
+      <g font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">
+        <circle cx="180" cy="90" r="48" fill="#229ED9"/><text x="180" y="95" fill="#fff">Telegram</text>
+        <circle cx="600" cy="70" r="48" fill="#0052CC"/><text x="600" y="75" fill="#fff">Jira</text>
+        <circle cx="1020" cy="90" r="48" fill="#2D8CFF"/><text x="1020" y="95" fill="#fff">Zoom</text>
+        <circle cx="180" cy="290" r="48" fill="#FC3F1D"/><text x="180" y="295" fill="#fff">Яндекс</text>
+        <circle cx="600" cy="310" r="48" fill="#000"/><text x="600" y="315" fill="#fff">Notion</text>
+        <circle cx="1020" cy="290" r="48" fill="#4A154B"/><text x="1020" y="295" fill="#fff">Slack</text>
+      </g>
+      <g stroke="#dc3545" stroke-width="2" stroke-dasharray="6,6" fill="none">
+        <line x1="230" y1="115" x2="540" y2="155"/>
+        <line x1="600" y1="120" x2="600" y2="125"/>
+        <line x1="970" y1="115" x2="660" y2="155"/>
+        <line x1="230" y1="265" x2="540" y2="225"/>
+        <line x1="600" y1="260" x2="600" y2="255"/>
+        <line x1="970" y1="265" x2="660" y2="225"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer">2 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 3: РЕШЕНИЕ ==================== -->
+<div class="slide bg-light" data-slide="3">
+  <div class="slide-content">
+    <h2 class="center">Решение: «Меридиан» — всё в одном окне</h2>
+    <p class="center" style="color: #198754; font-weight: 600; margin-bottom: 30px;">
+      ~5–10 тыс. ₽/мес · знания сохраняются · один вход
+    </p>
+    <svg viewBox="0 0 1200 400" width="100%" style="max-height: 440px;">
+      <circle cx="600" cy="200" r="85" fill="#0d6efd"/>
+      <circle cx="600" cy="200" r="75" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+      <text x="600" y="195" text-anchor="middle" fill="#fff" font-family="Arial" font-size="22" font-weight="bold">Меридиан</text>
+      <text x="600" y="220" text-anchor="middle" fill="#fff" font-family="Arial" font-size="12" fill-opacity="0.9">единый портал</text>
+      <g font-family="Arial" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold">
+        <circle cx="600" cy="45" r="42" fill="#198754"/><text x="600" y="50">Трекер</text>
+        <circle cx="600" cy="355" r="42" fill="#198754"/><text x="600" y="360">Форум</text>
+        <circle cx="270" cy="105" r="42" fill="#198754"/><text x="270" y="110">Чат</text>
+        <circle cx="930" cy="105" r="42" fill="#198754"/><text x="930" y="110">Видео</text>
+        <circle cx="270" cy="295" r="42" fill="#198754"/><text x="270" y="300">Заявки</text>
+        <circle cx="930" cy="295" r="42" fill="#198754"/><text x="930" y="300">Объявл.</text>
+        <circle cx="100" cy="200" r="42" fill="#198754"/><text x="100" y="205">База</text>
+        <circle cx="1100" cy="200" r="42" fill="#198754"/><text x="1100" y="205">Оргстр.</text>
+      </g>
+      <g stroke="#198754" stroke-width="2" stroke-opacity="0.4" fill="none">
+        <line x1="600" y1="87" x2="600" y2="115"/>
+        <line x1="600" y1="285" x2="600" y2="313"/>
+        <line x1="310" y1="125" x2="520" y2="160"/>
+        <line x1="890" y1="125" x2="680" y2="160"/>
+        <line x1="310" y1="275" x2="520" y2="240"/>
+        <line x1="890" y1="275" x2="680" y2="240"/>
+        <line x1="142" y1="200" x2="515" y2="200"/>
+        <line x1="1058" y1="200" x2="685" y2="200"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer">3 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 4: СРАВНЕНИЕ С КОНКУРЕНТАМИ ==================== -->
+<div class="slide bg-white" data-slide="4">
+  <div class="slide-content">
+    <h2 class="center">Почему «Меридиан» выгоднее</h2>
+    <table class="table" style="margin-top: 20px;">
+      <thead>
+        <tr>
+          <th>Критерий</th>
+          <th style="color: #0d6efd;">Меридиан</th>
+          <th>Bitrix24</th>
+          <th>Teams / Slack</th>
+          <th>Jira / Tracker</th>
+          <th>Zoom</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Единое окно</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+        <tr><td>On-premise</td><td class="check">✓</td><td class="warn">~</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+        <tr><td>Открытый код</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+        <tr><td>Трекер (Kanban + Gantt)</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✕</td><td class="check">✓</td><td class="cross">✕</td></tr>
+        <tr><td>Видеозвонки</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✕</td><td class="check">✓</td></tr>
+        <tr><td style="font-weight: 700;">Окупаемость 3–6 мес.</td><td class="check">✓</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td><td class="cross">✕</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">4 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 5: ТЕХНОЛОГИИ ==================== -->
+<div class="slide bg-light" data-slide="5">
+  <div class="slide-content">
+    <h2 class="center">Технологическая надёжность</h2>
+    <p class="center" style="color: #6c757d; margin-bottom: 20px;">Промышленный стек, проверенный на высоких нагрузках</p>
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="card">
+        <h3>NestJS</h3>
+        <p style="font-size: 14px;">Backend framework</p>
+        <ul style="font-size: 14px;">
+          <li>PostgreSQL</li>
+          <li>Redis</li>
+          <li>Swagger</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>React 18</h3>
+        <p style="font-size: 14px;">+ Vite + TypeScript</p>
+        <ul style="font-size: 14px;">
+          <li>Bootstrap 5.3 + AdminLTE</li>
+          <li>Responsive UI</li>
+          <li>Тёмная / светлая тема</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>WebSocket</h3>
+        <p style="font-size: 14px;">Socket.io</p>
+        <ul style="font-size: 14px;">
+          <li>Чат real-time</li>
+          <li>Уведомления</li>
+          <li>Обновления задач</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>WebRTC</h3>
+        <p style="font-size: 14px;">P2P видеозвонки</p>
+        <ul style="font-size: 14px;">
+          <li>Без внешних серверов</li>
+          <li>STUN / TURN (опц.)</li>
+          <li>До 4 участников (MVP)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>PostgreSQL</h3>
+        <p style="font-size: 14px;">+ Prisma ORM</p>
+        <ul style="font-size: 14px;">
+          <li>Надёжное хранение</li>
+          <li>Миграции</li>
+          <li>Резервное копирование</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Гибрид</h3>
+        <p style="font-size: 14px;">Облако / On-premise</p>
+        <ul style="font-size: 14px;">
+          <li>Render / AWS / Azure</li>
+          <li>Docker</li>
+          <li>CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer">5 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 6: ДЛЯ КОГО ==================== -->
+<div class="slide bg-light" data-slide="6">
+  <div class="slide-content">
+    <h2 class="center">Для кого</h2>
+    <div class="grid-3" style="margin-top: 30px;">
+      <div class="card card-primary center">
+        <div style="font-size: 56px; margin-bottom: 12px;">👥</div>
+        <h3>IT-компании</h3>
+        <p>30–300 человек</p>
+        <p style="font-size: 14px; color: #6c757d;">Продуктовые, аутсорс, стартапы</p>
+      </div>
+      <div class="card card-success center">
+        <div style="font-size: 56px; margin-bottom: 12px;">💻</div>
+        <h3>Тесно в Jira + Slack</h3>
+        <p>Нужен один портал</p>
+        <p style="font-size: 14px; color: #6c757d;">Вместо трёх сервисов</p>
+      </div>
+      <div class="card card-warning center">
+        <div style="font-size: 56px; margin-bottom: 12px;">🔒</div>
+        <h3>Безопасность</h3>
+        <p>On-premise, SSO/AD</p>
+        <p style="font-size: 14px; color: #6c757d;">Данные внутри контура</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">6 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 7: ТАРИФЫ ==================== -->
+<div class="slide bg-light" data-slide="7">
+  <div class="slide-content">
+    <h2 class="center">Варианты внедрения</h2>
+    <p class="center" style="color: #6c757d; margin-bottom: 20px;">Выберите формат сотрудничества под задачи вашей компании</p>
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="card" style="border-color: #6c757d; border-width: 2px;">
+        <h3 style="color: #6c757d;">A. As Is</h3>
+        <div class="price-tag">150 000 ₽</div>
+        <p class="price-tag-small">единоразово · до 50 сотрудников</p>
+        <ul style="font-size: 14px; margin-top: 12px;">
+          <li>✓ Развёртывание по инструкции</li>
+          <li>✓ Все модули</li>
+          <li>✓ Документация</li>
+          <li>✓ Обновления по запросу</li>
+        </ul>
+        <p style="font-size: 13px; color: #6c757d; font-style: italic; margin-top: 12px;">Для компаний со своим IT</p>
+        <p style="font-size: 13px; color: #6c757d; font-style: italic;">Срок: 1–3 дня</p>
+      </div>
+      <div class="card card-primary" style="position: relative;">
+        <span class="badge badge-yellow" style="position: absolute; top: -14px; right: 16px;">★ РЕКОМЕНДУЕМ</span>
+        <h3 style="color: #0d6efd;">B. Внедрение</h3>
+        <div class="price-tag">450 000 ₽</div>
+        <p class="price-tag-small">внедрение + лицензия</p>
+        <ul style="font-size: 14px; margin-top: 12px;">
+          <li>✓ Всё из «A»</li>
+          <li>✓ Аудит процессов</li>
+          <li>✓ SSO/AD интеграция</li>
+          <li>✓ Импорт данных</li>
+          <li>✓ Обучение сотрудников</li>
+          <li>✓ Гарантия 1 месяц</li>
+        </ul>
+        <p style="font-size: 13px; color: #6c757d; font-style: italic; margin-top: 12px;">«Под ключ»</p>
+        <p style="font-size: 13px; color: #6c757d; font-style: italic;">Срок: 2–4 недели</p>
+      </div>
+      <div class="card card-success">
+        <h3 style="color: #198754;">C. Внедрение + SLA</h3>
+        <div class="price-tag" style="color: #198754;">300 000 ₽</div>
+        <p class="price-tag-small">внедрение</p>
+        <p style="font-size: 18px; font-weight: 700; color: #198754;">+ от 50 000 ₽ / мес</p>
+        <ul style="font-size: 14px; margin-top: 12px;">
+          <li>✓ Всё из «B»</li>
+          <li>✓ SLA: 2 часа / 1 день</li>
+          <li>✓ Мониторинг 24/7</li>
+          <li>✓ Доработки 20–40 ч/мес</li>
+          <li>✓ Обновления ежемесячно</li>
+          <li>✓ Резервное копирование</li>
+        </ul>
+        <p style="font-size: 13px; color: #6c757d; font-style: italic; margin-top: 12px;">Для критичной инфраструктуры</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">7 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 8: СРАВНЕНИЕ ВАРИАНТОВ ==================== -->
+<div class="slide bg-white" data-slide="8">
+  <div class="slide-content">
+    <h2 class="center">Сравнение вариантов</h2>
+    <table class="table" style="margin-top: 20px;">
+      <thead>
+        <tr>
+          <th>Функция</th>
+          <th>A. As Is</th>
+          <th style="color: #0d6efd;">B. Внедрение</th>
+          <th style="color: #198754;">C. + SLA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Развёртывание</td><td class="cross">Самостоятельно</td><td class="check">✓ Мы</td><td class="check">✓ Мы</td></tr>
+        <tr><td>SSO/AD</td><td class="cross">✕</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Импорт данных</td><td class="cross">✕</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Обучение</td><td class="cross">✕</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Гарантийная поддержка</td><td class="cross">✕</td><td>1 месяц</td><td class="check">Постоянно</td></tr>
+        <tr><td>SLA (реакция)</td><td class="cross">✕</td><td class="cross">✕</td><td class="check">2 ч / 1 день</td></tr>
+        <tr><td>Мониторинг 24/7</td><td class="cross">✕</td><td class="cross">✕</td><td class="check">✓</td></tr>
+        <tr style="font-weight: 700;"><td>Цена (старт)</td><td>от 150 000 ₽</td><td style="color: #0d6efd;">от 450 000 ₽</td><td style="color: #198754;">от 300 000 ₽ + 50к/мес</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">8 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 9: ЭКОНОМИКА ==================== -->
+<div class="slide bg-white" data-slide="9">
+  <div class="slide-content">
+    <h2 class="center">Экономия (на 50 сотрудников)</h2>
+    <p class="center" style="color: #6c757d;">Затраты на инструменты, ₽/мес</p>
+    <svg viewBox="0 0 1200 480" width="100%" style="max-height: 500px;">
+      <line x1="200" y1="400" x2="1000" y2="400" stroke="#6c757d" stroke-width="2"/>
+      <line x1="200" y1="40" x2="200" y2="400" stroke="#6c757d" stroke-width="2"/>
+      <g stroke="#e9ecef" stroke-width="1" stroke-dasharray="3,3">
+        <line x1="200" y1="340" x2="1000" y2="340"/>
+        <line x1="200" y1="270" x2="1000" y2="270"/>
+        <line x1="200" y1="200" x2="1000" y2="200"/>
+        <line x1="200" y1="130" x2="1000" y2="130"/>
+      </g>
+      <g font-family="Arial" font-size="13" fill="#6c757d">
+        <text x="190" y="405" text-anchor="end">0</text>
+        <text x="190" y="345" text-anchor="end">30к</text>
+        <text x="190" y="275" text-anchor="end">60к</text>
+        <text x="190" y="205" text-anchor="end">90к</text>
+        <text x="190" y="135" text-anchor="end">120к</text>
+      </g>
+      <rect x="400" y="160" width="180" height="240" fill="#dc3545" rx="6"/>
+      <text x="490" y="148" text-anchor="middle" fill="#dc3545" font-family="Arial" font-size="24" font-weight="bold">90 000</text>
+      <text x="490" y="440" text-anchor="middle" fill="#212529" font-family="Arial" font-size="17" font-weight="bold">Без «Меридиана»</text>
+      <text x="490" y="462" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="12">Slack + Jira + Zoom + Notion</text>
+      <rect x="720" y="380" width="180" height="20" fill="#198754" rx="6"/>
+      <text x="810" y="368" text-anchor="middle" fill="#198754" font-family="Arial" font-size="24" font-weight="bold">7 500</text>
+      <text x="810" y="440" text-anchor="middle" fill="#212529" font-family="Arial" font-size="17" font-weight="bold">С «Меридианом»</text>
+      <text x="810" y="462" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="12">только инфраструктура</text>
+      <text x="600" y="478" text-anchor="middle" fill="#0d6efd" font-family="Arial" font-size="14" font-weight="bold">Экономия ~82 500 ₽/мес · окупаемость 3–6 мес.</text>
+    </svg>
+  </div>
+  <div class="footer">9 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 10: ДОРОЖНАЯ КАРТА ==================== -->
+<div class="slide bg-light" data-slide="10">
+  <div class="slide-content">
+    <h2 class="center">Дорожная карта внедрения</h2>
+    <svg viewBox="0 0 1200 400" width="100%" style="max-height: 440px; margin-top: 20px;">
+      <line x1="100" y1="200" x2="1100" y2="200" stroke="#dee2e6" stroke-width="6"/>
+      <line x1="100" y1="200" x2="1100" y2="200" stroke="#0d6efd" stroke-width="3" stroke-dasharray="12,12"/>
+      <polygon points="1100,200 1120,190 1120,210" fill="#0d6efd"/>
+      <g font-family="Arial">
+        <circle cx="160" cy="200" r="30" fill="#0d6efd"/>
+        <text x="160" y="208" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">1</text>
+        <text x="160" y="120" text-anchor="middle" fill="#212529" font-size="16" font-weight="bold">Неделя 1</text>
+        <text x="160" y="145" text-anchor="middle" fill="#6c757d" font-size="12">Аудит,</text>
+        <text x="160" y="162" text-anchor="middle" fill="#6c757d" font-size="12">развёртывание</text>
+        
+        <circle cx="380" cy="200" r="30" fill="#0d6efd"/>
+        <text x="380" y="208" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">2</text>
+        <text x="380" y="120" text-anchor="middle" fill="#212529" font-size="16" font-weight="bold">Неделя 2</text>
+        <text x="380" y="145" text-anchor="middle" fill="#6c757d" font-size="12">SSO/AD,</text>
+        <text x="380" y="162" text-anchor="middle" fill="#6c757d" font-size="12">импорт данных</text>
+        
+        <circle cx="600" cy="200" r="30" fill="#198754"/>
+        <text x="600" y="208" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">3</text>
+        <text x="600" y="120" text-anchor="middle" fill="#212529" font-size="16" font-weight="bold">Неделя 3</text>
+        <text x="600" y="145" text-anchor="middle" fill="#6c757d" font-size="12">Обучение,</text>
+        <text x="600" y="162" text-anchor="middle" fill="#6c757d" font-size="12">наполнение</text>
+        
+        <circle cx="820" cy="200" r="30" fill="#198754"/>
+        <text x="820" y="208" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">4</text>
+        <text x="820" y="120" text-anchor="middle" fill="#212529" font-size="16" font-weight="bold">Неделя 4</text>
+        <text x="820" y="145" text-anchor="middle" fill="#6c757d" font-size="12">Пилот на</text>
+        <text x="820" y="162" text-anchor="middle" fill="#6c757d" font-size="12">отделе</text>
+        
+        <circle cx="1040" cy="200" r="36" fill="#ffc107"/>
+        <text x="1040" y="212" text-anchor="middle" fill="#212529" font-size="24" font-weight="bold">🚀</text>
+        <text x="1040" y="120" text-anchor="middle" fill="#212529" font-size="16" font-weight="bold">Запуск</text>
+        <text x="1040" y="145" text-anchor="middle" fill="#6c757d" font-size="12">Полный</text>
+        <text x="1040" y="162" text-anchor="middle" fill="#6c757d" font-size="12">+ SLA</text>
+      </g>
+    </svg>
+  </div>
+  <div class="footer">10 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 11: БЕЗОПАСНОСТЬ ==================== -->
+<div class="slide bg-light" data-slide="11">
+  <div class="slide-content">
+    <h2 class="center">Безопасность и соответствие</h2>
+    <p class="center" style="color: #6c757d; margin-bottom: 30px;">Данные внутри вашего контура · аудит · соответствие требованиям</p>
+    <div class="grid-2">
+      <div class="card card-primary">
+        <h3>🔒 On-premise</h3>
+        <p style="font-size: 15px;">Развёртывание на ваших серверах — данные не покидают компанию.</p>
+      </div>
+      <div class="card card-primary">
+        <h3>🔑 SSO / AD</h3>
+        <p style="font-size: 15px;">Интеграция с Active Directory / LDAP — единый вход, централизованный контроль доступа.</p>
+      </div>
+      <div class="card card-success">
+        <h3>🛡 RBAC</h3>
+        <p style="font-size: 15px;">Гибкое разграничение прав — каждая роль видит только разрешённое.</p>
+      </div>
+      <div class="card card-success">
+        <h3>📋 Аудит</h3>
+        <p style="font-size: 15px;">Логирование действий: кто, что, когда. История изменений и доступ к ней.</p>
+      </div>
+      <div class="card card-warning">
+        <h3>🔐 Шифрование</h3>
+        <p style="font-size: 15px;">HTTPS / TLS, шифрование данных в PostgreSQL, безопасная передача токенов.</p>
+      </div>
+      <div class="card card-warning">
+        <h3>💾 Резервное копирование</h3>
+        <p style="font-size: 15px;">Ежедневный бэкап БД с проверкой восстановления — минимизация рисков потери данных.</p>
+      </div>
+    </div>
+    <p class="center" style="margin-top: 24px; font-size: 14px; color: #6c757d;">
+      Соответствие требованиям 152-ФЗ (при on-premise) · изоляция данных · контроль доступа
+    </p>
+  </div>
+  <div class="footer">11 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 12: ЧТО ДАЛЬШЕ ==================== -->
+<div class="slide bg-light" data-slide="12">
+  <div class="slide-content">
+    <h2 class="center">Что дальше</h2>
+    <div class="grid-3" style="margin-top: 30px; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+      <div class="card card-primary center">
+        <div style="font-size: 48px; margin-bottom: 8px;">▶</div>
+        <h3>Демо</h3>
+        <p style="font-size: 14px;">30–40 минут</p>
+        <p style="font-size: 13px; color: #6c757d;">живая система</p>
+      </div>
+      <div class="card card-success center">
+        <div style="font-size: 48px; margin-bottom: 8px;">🧪</div>
+        <h3>Пилот</h3>
+        <p style="font-size: 14px;">2–4 недели</p>
+        <p style="font-size: 13px; color: #6c757d;">10–20 сотрудников</p>
+      </div>
+      <div class="card card-warning center">
+        <div style="font-size: 48px; margin-bottom: 8px;">📄</div>
+        <h3>КП</h3>
+        <p style="font-size: 14px;">согласование</p>
+        <p style="font-size: 13px; color: #6c757d;">варианта A/B/C</p>
+      </div>
+      <div class="card card-success center">
+        <div style="font-size: 48px; margin-bottom: 8px;">🚀</div>
+        <h3>Запуск</h3>
+        <p style="font-size: 14px;">полный</p>
+        <p style="font-size: 13px; color: #6c757d;">+ поддержка</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">12 / 13</div>
+</div>
+
+<!-- ==================== СЛАЙД 13: КОНТАКТЫ ==================== -->
+<div class="slide bg-gradient-blue" data-slide="13">
+  <div class="slide-content center" style="color: white;">
+    <h1 style="font-size: 56px;">Меридиан</h1>
+    <p class="subtitle" style="color: rgba(255,255,255,0.95); margin-top: 16px;">
+      Единое пространство для IT-команды
+    </p>
+    <div style="width: 200px; height: 2px; background: rgba(255,255,255,0.4); margin: 30px auto;"></div>
+    <div style="font-size: 20px; line-height: 2; color: rgba(255,255,255,0.95);">
+      <div>📧 hightechnologycraft@gmail.com</div>
+      <div>📞 +7 (939) 847-07-28</div>
+      <div>🌐 pmcompany-web.onrender.com</div>
+    </div>
+    <p style="margin-top: 60px; font-style: italic; color: rgba(255,255,255,0.7); font-size: 16px;">
+      «Меридиан» — потому что все дороги компании ведут в одно окно.
+    </p>
+  </div>
+  <div class="footer" style="color: rgba(255,255,255,0.6);">13 / 13</div>
+</div>
+
+<!-- Навигация -->
+<div class="nav-info">
+  <span id="slide-counter">1 / 13</span>
+</div>
+<div class="nav-buttons">
+  <button id="prev-btn" onclick="changeSlide(-1)">← Назад</button>
+  <button id="next-btn" onclick="changeSlide(1)">Вперёд →</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => {
+      s.style.display = i === index ? 'flex' : 'none';
+    });
+    document.getElementById('slide-counter').textContent = `${index + 1} / ${totalSlides}`;
+    document.getElementById('prev-btn').disabled = index === 0;
+    document.getElementById('next-btn').disabled = index === totalSlides - 1;
+    window.scrollTo(0, 0);
+  }
+
+  function changeSlide(delta) {
+    currentSlide = Math.max(0, Math.min(totalSlides - 1, currentSlide + delta));
+    showSlide(currentSlide);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+
+  showSlide(0);
+</script>
+
+</body>
+</html>
