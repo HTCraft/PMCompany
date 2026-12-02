@@ -15,24 +15,28 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   constructor(private readonly config: ConfigService) {}
 
   onModuleInit() {
-    const host = this.config.get<string>('redis.host') ?? 'localhost';
-    const port = this.config.get<number>('redis.port') ?? 6379;
+  const url = process.env.REDIS_URL;
+  const host = this.config.get<string>('redis.host') ?? 'localhost';
+  const port = this.config.get<number>('redis.port') ?? 6379;
 
-    this.client = new Redis({
-      host,
-      port,
-      lazyConnect: false,
-      maxRetriesPerRequest: 3,
-    });
+  const options = {
+    lazyConnect: false,
+    maxRetriesPerRequest: 3,
+  };
 
-    this.client.on('connect', () => {
-      this.logger.log(`Redis подключён: ${host}:${port}`);
-    });
+  // На хостинге используем REDIS_URL, локально — REDIS_HOST/REDIS_PORT
+  this.client = url
+    ? new Redis(url, options)
+    : new Redis({ host, port, ...options });
 
-    this.client.on('error', (err) => {
-      this.logger.error(`Redis ошибка: ${err.message}`);
-    });
-  }
+  this.client.on('connect', () => {
+    this.logger.log(`Redis подключён: ${url ? 'через REDIS_URL' : `${host}:${port}`}`);
+  });
+
+  this.client.on('error', (err) => {
+    this.logger.error(`Redis ошибка: ${err.message}`);
+  });
+}
 
   async onModuleDestroy() {
     if (this.client) {
