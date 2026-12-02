@@ -17,6 +17,14 @@
     "db:generate": "npm run prisma:generate --workspace=apps/api",
     "lint": "npm run lint --workspaces --if-present",
     "dev": "concurrently -n api,web,tracker -c blue,green,gray --kill-others \"npm:api:dev\" \"npm:web:dev\" \"npm:tracker:dev\""
+	"prisma:generate": "npm run generate --workspace=packages/database",
+    "prisma:migrate": "npm run migrate:dev --workspace=packages/database",
+    "db:seed": "npm run seed --workspace=packages/database",
+    "build:packages": "npm run build -w packages/shared -w packages/database",
+    "build:api": "npm run generate -w packages/database && npm run build:packages && npm run build -w apps/api",
+    "build:web": "npm run build -w apps/web",
+    "start:api": "npm run migrate:deploy -w packages/database && node apps/api/dist/main.js",
+    "start:web": "npm run start -w apps/web"
   },
   "engines": {
     "node": ">=22.0.0",
