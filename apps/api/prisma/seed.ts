@@ -402,6 +402,8 @@ async function main() {
     console.log(`Администратор уже существует: ${adminEmail}`);
   }
 
+  // Демо-аккаунты (HR, SUPPORT, READER) — только для тестовых стендов: SEED_DEMO=true
+  if (process.env.SEED_DEMO === 'true') {
   // ============================================================
   // 4.1 HR-аккаунт
   // ============================================================
@@ -581,6 +583,7 @@ async function main() {
     //console.log(`Пароль: ${readerPassword}`);
   } else {
     console.log(`reader-аккаунт уже существует: ${readerEmail}`);
+  }
   }
 
 // 5. Стартовые категории форума
@@ -994,6 +997,8 @@ async function main() {
     }
   }
 
+  // Демо-задача — только при SEED_DEMO=true
+  if (process.env.SEED_DEMO === 'true') {
   // Добавим тестовую задачу в "Бэклог" (если задач еще нет)
   const backlogCol = await prisma.taskColumn.findFirst({
     where: { boardId: mainBoard.id, name: 'Бэклог' },
@@ -1016,6 +1021,7 @@ async function main() {
         });
       }
     }
+  }
   }
 
   console.log(`Доска задач: ${mainBoard.displayName} (колонок: ${columns.length})`);

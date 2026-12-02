@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "prisma generate && prisma migrate deploy && nest build",
+    "build": "prisma generate && nest build",
+    "start:prod": "prisma migrate deploy && ([ \"$RUN_SEED\" = \"true\" ] && prisma db seed || true) && node dist/main",
     "start": "nest start",
     "dev": "nest start --watch",
-    "start:prod": "node dist/main",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
@@ -27,6 +27,7 @@
     "@nestjs/throttler": "^6.7.1",
     "@nestjs/websockets": "^11.0.0",
     "@prisma/client": "^6.0.0",
+    "prisma": "^6.0.0",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
@@ -43,7 +44,8 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "sharp": "^0.35.5",
-    "ws": "^8.21.3"
+    "ws": "^8.21.3",
+    "tsx": "^4.23.13"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.0",
@@ -58,9 +60,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/passport-jwt": "^4.0.1",
     "@types/ws": "^8.18.2",
-    "prisma": "^6.0.0",
     "ts-node": "^10.9.2",
-    "tsx": "^4.23.13",
     "typescript": "^5.7.0"
   },
   "prisma": {
