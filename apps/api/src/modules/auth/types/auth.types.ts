@@ -25,3 +25,9 @@ export interface AuthResult extends AuthTokens {
     permissions: string[];
   };
 }
+
+export interface RegisterResult {
+  /** Аккаунт создан неактивным — нужно подтвердить email кодом из письма */
+  requiresVerification: true;
+  email: string;
+}

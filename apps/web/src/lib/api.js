@@ -126,7 +126,11 @@ async function parseResponse(res) {
 
   if (!res.ok) {
     const message = data?.message || `Ошибка ${res.status}`;
-    throw new Error(Array.isArray(message) ? message.join(', ') : message);
+    const err = new Error(Array.isArray(message) ? message.join(', ') : message);
+    err.status = res.status;
+    err.code = data?.code; // например, EMAIL_NOT_VERIFIED
+    err.data = data;
+    throw err;
   }
 
   return data;

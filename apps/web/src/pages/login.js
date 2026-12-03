@@ -43,6 +43,11 @@ form.addEventListener(
       toast('Вход выполнен', 'success');
       redirectAfterLogin();
     } catch (e) {
+      if (e.code === 'EMAIL_NOT_VERIFIED') {
+        // Пароль верный, но email не подтверждён — ведём на ввод кода
+        window.location.href = `/register.html?verify=${encodeURIComponent(email)}`;
+        return;
+      }
       showError(e.message || 'Не удалось войти');
     }
   }),
